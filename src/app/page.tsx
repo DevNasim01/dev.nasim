@@ -1,5 +1,4 @@
 import Loader from "@/components/loader";
-import { AnimatedBeam } from "@/components/magicui/animated-beam";
 import { Dock, DockIcon } from "@/components/magicui/dock";
 import Particles from "@/components/magicui/particles";
 import ShineBorder from "@/components/magicui/shine-border";
@@ -116,9 +115,6 @@ export default function Home() {
       </section>
 
       <Scene />
-      {/* <section className="h-40 bg-red-200 w-full flex items-center">
-            <h1 className="text-4xl">hello evry one , im treamnjn to enjoy hkj yui that hugihkjj</h1>
-      </section> */}
       
       <ParallaxSection />
     </>

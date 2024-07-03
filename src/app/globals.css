@@ -2,86 +2,25 @@
 @tailwind components;
 @tailwind utilities;
 
-html{
-    overflow-x: hidden;
-}
-.bg {
-  /* background: #abbaab;  /* fallback for old browsers 
-    background: -webkit-linear-gradient(to right, #ffffff, #abbaab);  
-    background: linear-gradient(to right, #ffffff, #abbaab); */
-
-  background: #8e9eab; /* fallback for old browsers */
-  background: -webkit-linear-gradient(
-    to right,
-    #eef2f3,
-    #8e9eab
-  ); /* Chrome 10-25, Safari 5.1-6 */
-  background: linear-gradient(
-    to right,
-    #eef2f3,
-    #8e9eab
-  ); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+html {
+  overflow-x: hidden;
 }
 
-.bg-glass {
-  background: rgba(255, 255, 255, 0.25);
-  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+.box1{
+  background-image: url('/img-2.jpg');
+  background-size: cover;
 }
 
-.bg-grad {
-  background: rgb(182, 208, 251);
-  background: radial-gradient(
-    circle,
-    rgba(182, 208, 251, 1) 7%,
-    rgba(244, 241, 232, 1) 46%,
-    rgba(244, 241, 232, 1) 95%,
-    rgba(244, 241, 232, 1) 100%
-  );
+.box2{
+  background-image: url('/img-3.jpg');
+  background-size: cover;
 }
 
-/* html {
-    overflow-y: scroll;
-    height: 100%;
-    -webkit-overflow-scrolling: touch;
-    overflow-scrolling: touch;
-  }
-  body {
-    overflow-y: visible;
-    position: relative;
-    overflow-x: hidden;
-  }
-  html,
-  body {
-    margin: 0;
-  } */
+.box3{
+  background-image: url('/img-3.jpg');
+  background-size: cover;
+}
 
-  .section {
-    height: 100vh;
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: white;
-    font-size: 2em;
-  }
-  
-  .section1 {
-    background-size: cover;
-    z-index: 1;
-  }
-  
-  .section2 {
-    background: rgba(0, 0, 0, 0.8);
-    z-index: 2;
-  }
-  
-  .containerr {
-    padding: 20px;
-    margin: 0 auto;
-    max-width: 1070px;
-    position: relative;
-  }
+::-webkit-scrollbar{
+  width: 0px;
+}
