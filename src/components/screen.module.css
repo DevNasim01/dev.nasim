@@ -1,0 +1,70 @@
+/* src/components/Scene.module.css */
+
+.container {
+    width: 300vw; /* 100vw per panel * 3 panels */
+    height: 100dvh;
+    display: flex;
+  }
+  
+  .lastContainer {
+    display: flex;
+    height: 100vh;
+    background: yellow;
+  }
+
+  .panel {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    will-change: transform;
+  }
+  
+  .blue {
+    background: blue;
+  }
+  
+  .red {
+    background: red;
+  }
+  
+  .orange {
+    background: orange;
+  }
+  
+  .purple {
+    background: purple;
+  }
+
+  .last-fixed{
+        position: fixed;
+        top: 0;
+        z-index: -10;
+  }
+  
+  /* Media queries for mobile responsiveness */
+  @media (max-width: 768px) {
+    .container {
+      width: 100vw; /* Adjust to stack panels vertically */
+      height: auto; /* Adjust height to fit content */
+      display: block; /* Stack panels vertically */
+    }
+  
+    .panel {
+      width: 100vw;
+      height: 100vh; /* Maintain full height for mobile */
+    }
+  
+    .firstContainer,
+    .lastContainer {
+      height: auto; /* Adjust height to fit content */
+      padding: 20px; /* Add padding for better readability */
+    }
+  
+    .panel h1 {
+      font-size: 4rem; /* Adjust font size for mobile */
+      text-align: center; /* Center text for better readability */
+    }
+  }
+  

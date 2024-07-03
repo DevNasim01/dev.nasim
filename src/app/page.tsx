@@ -1,113 +1,126 @@
-import Image from "next/image";
+import Loader from "@/components/loader";
+import { AnimatedBeam } from "@/components/magicui/animated-beam";
+import { Dock, DockIcon } from "@/components/magicui/dock";
+import Particles from "@/components/magicui/particles";
+import ShineBorder from "@/components/magicui/shine-border";
+import WordFadeIn from "@/components/magicui/word-fade-in";
+import Parallax from "@/components/Parallax";
+import ParallaxSection from "@/components/ParallaxSection";
+import Scene from "@/components/screen";
+import Skills from "@/components/skills-icon";
+import { Tools } from "@/components/tools";
+import { FlipWords } from "@/components/ui/flip-words";
+import { TracingBeam } from "@/components/ui/tracing-beam";
+import { WobbleCard } from "@/components/ui/wobble-card";
 
 export default function Home() {
+  const words = ["better", "cute", "beautiful", "modern"];
+  const tech = ["react.js", "next.js", "javascript", "typescript"];
+
   return (
-    <main className="flex min-h-screen flex-col items-center justify-between p-24">
-      <div className="z-10 w-full max-w-5xl items-center justify-between font-mono text-sm lg:flex">
-        <p className="fixed left-0 top-0 flex w-full justify-center border-b border-gray-300 bg-gradient-to-b from-zinc-200 pb-6 pt-8 backdrop-blur-2xl dark:border-neutral-800 dark:bg-zinc-800/30 dark:from-inherit lg:static lg:w-auto  lg:rounded-xl lg:border lg:bg-gray-200 lg:p-4 lg:dark:bg-zinc-800/30">
-          Get started by editing&nbsp;
-          <code className="font-mono font-bold">src/app/page.tsx</code>
-        </p>
-        <div className="fixed bottom-0 left-0 flex h-48 w-full items-end justify-center bg-gradient-to-t from-white via-white dark:from-black dark:via-black lg:static lg:size-auto lg:bg-none">
-          <a
-            className="pointer-events-none flex place-items-center gap-2 p-8 lg:pointer-events-auto lg:p-0"
-            href="https://vercel.com?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            By{" "}
-            <Image
-              src="/vercel.svg"
-              alt="Vercel Logo"
-              className="dark:invert"
-              width={100}
-              height={24}
-              priority
-            />
-          </a>
-        </div>
-      </div>
-
-      <div className="relative z-[-1] flex place-items-center before:absolute before:h-[300px] before:w-full before:-translate-x-1/2 before:rounded-full before:bg-gradient-radial before:from-white before:to-transparent before:blur-2xl before:content-[''] after:absolute after:-z-20 after:h-[180px] after:w-full after:translate-x-1/3 after:bg-gradient-conic after:from-sky-200 after:via-blue-200 after:blur-2xl after:content-[''] before:dark:bg-gradient-to-br before:dark:from-transparent before:dark:to-blue-700 before:dark:opacity-10 after:dark:from-sky-900 after:dark:via-[#0141ff] after:dark:opacity-40 sm:before:w-[480px] sm:after:w-[240px] before:lg:h-[360px]">
-        <Image
-          className="relative dark:drop-shadow-[0_0_0.3rem_#ffffff70] dark:invert"
-          src="/next.svg"
-          alt="Next.js Logo"
-          width={180}
-          height={37}
-          priority
+    <>
+      {/* <Loader time={5} /> */}
+      <section className="h-dvh bg-transparent w-full">
+        <Particles
+          className="absolute inset-0"
+          quantity={150}
+          ease={80}
+          color="#74d4d"
+          size={0.7}
+          refresh={true}
         />
-      </div>
 
-      <div className="mb-32 grid text-center lg:mb-0 lg:w-full lg:max-w-5xl lg:grid-cols-4 lg:text-left">
-        <a
-          href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          className="group rounded-lg border border-transparent px-5 py-4 transition-colors hover:border-gray-300 hover:bg-gray-100 hover:dark:border-neutral-700 hover:dark:bg-neutral-800/30"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2 className="mb-3 text-2xl font-semibold">
-            Docs{" "}
-            <span className="inline-block transition-transform group-hover:translate-x-1 motion-reduce:transform-none">
-              -&gt;
-            </span>
-          </h2>
-          <p className="m-0 max-w-[30ch] text-sm opacity-50">
-            Find in-depth information about Next.js features and API.
-          </p>
-        </a>
+        <Parallax />
+      </section>
 
-        <a
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          className="group rounded-lg border border-transparent px-5 py-4 transition-colors hover:border-gray-300 hover:bg-gray-100 hover:dark:border-neutral-700 hover:dark:bg-neutral-800/30"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2 className="mb-3 text-2xl font-semibold">
-            Learn{" "}
-            <span className="inline-block transition-transform group-hover:translate-x-1 motion-reduce:transform-none">
-              -&gt;
-            </span>
-          </h2>
-          <p className="m-0 max-w-[30ch] text-sm opacity-50">
-            Learn about Next.js in an interactive course with&nbsp;quizzes!
-          </p>
-        </a>
+      {/* Second page------------------------------- */}
+      <section className="h-dvh w-full flex bg-transparent border-y-2">
+        <div className="h-full w-[80%] flex items-center justify-center">
+          <div className="h-1/2 w-1/2 relative">
+            <ShineBorder
+              className="text-center text-2xl font-bold bg-transparent capitalize relative -top-5 -left-5 h-full w-full shadow-inner  "
+              color={["#A07CFE", "#FE8FB5", "#FFBE7B"]}
+              borderWidth={2}
+              borderRadius={0.75}
+            >
+              {" "}
+            </ShineBorder>
+            <WobbleCard containerClassName="h-full w-full absolute z-10 top-0 left-0 shadow-md cursor-pointer bg-transparent">
+              {""}
+            </WobbleCard>
+          </div>
+        </div>
 
-        <a
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          className="group rounded-lg border border-transparent px-5 py-4 transition-colors hover:border-gray-300 hover:bg-gray-100 hover:dark:border-neutral-700 hover:dark:bg-neutral-800/30"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2 className="mb-3 text-2xl font-semibold">
-            Templates{" "}
-            <span className="inline-block transition-transform group-hover:translate-x-1 motion-reduce:transform-none">
-              -&gt;
-            </span>
-          </h2>
-          <p className="m-0 max-w-[30ch] text-sm opacity-50">
-            Explore starter templates for Next.js.
-          </p>
-        </a>
+        <div className="w-full h-full flex flex-col justify-center gap-5 pr-16">
+          <div className="text-4xl font-normal text-neutral-600 dark:text-neutral-400">
+            Build
+            <FlipWords words={words} duration={3000} /> <br />
+            websites with <FlipWords words={tech} duration={3500} />
+          </div>
 
-        <a
-          href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          className="group rounded-lg border border-transparent px-5 py-4 transition-colors hover:border-gray-300 hover:bg-gray-100 hover:dark:border-neutral-700 hover:dark:bg-neutral-800/30"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2 className="mb-3 text-2xl font-semibold">
-            Deploy{" "}
-            <span className="inline-block transition-transform group-hover:translate-x-1 motion-reduce:transform-none">
-              -&gt;
-            </span>
-          </h2>
-          <p className="m-0 max-w-[30ch] text-balance text-sm opacity-50">
-            Instantly deploy your Next.js site to a shareable URL with Vercel.
+          <WordFadeIn
+            words="Lorem ipsum dolor sit amet consectetur adipisicing elit. Ducimus
+            corporis id quis quidem, eligendi fuga veniam earum animi
+            repellendus excepturi eos unde delectus. Veniam expedita,
+            praesentium blanditiis maiores non voluptas? Lorem ipsum dolor sit
+            amet consectetur adipisicing elit. Dolores, beatae dolorem nemo
+            magnam sunt fugit nesciunt quaerat numquam fuga odio rem recusandae
+            nobis eius iste debitis quis voluptas aspernatur porro."
+            className="text-xl tracking-wide leading-tight drop-shadow-sm"
+          />
+
+          <Dock>
+            <DockIcon>
+              <i className="fa-brands fa-github"></i>
+            </DockIcon>
+
+            <DockIcon>
+              <i className="fa-brands fa-linkedin"></i>
+            </DockIcon>
+
+            <DockIcon>
+              <i className="fa-brands fa-instagram"></i>
+            </DockIcon>
+          </Dock>
+        </div>
+      </section>
+
+      {/* Third page -------------------------------------------------------- */}
+
+      <section className="min-h-dvh w-full px-12 relative bg-transparent">
+        {/* <RadialGradient type="circle" size={size} origin="bottom right" from="#0e056d" to="#F6F5F2" className="h-full w-full transition-all duration-1000" /> */}
+        <div className="my-20 px-20">
+          <h1 className="text-4xl">Skills</h1>
+          <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Mollitia
+            exercitationem tenetur reprehenderit aspernatur nemo saepe magni
+            illum sint? Similique minus debitis nam sit facere nostrum magni
+            atque veritatis voluptas deserunt.
           </p>
-        </a>
-      </div>
-    </main>
+        </div>
+        <TracingBeam>
+          <Skills />
+        </TracingBeam>
+
+        <div className="my-20 px-20">
+          <h1 className="text-4xl">Skills</h1>
+          <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Mollitia
+            exercitationem tenetur reprehenderit aspernatur nemo saepe magni
+            illum sint? Similique minus debitis nam sit facere nostrum magni
+            atque veritatis voluptas deserunt.
+          </p>
+        </div>
+
+        <Tools />
+      </section>
+
+      <Scene />
+      {/* <section className="h-40 bg-red-200 w-full flex items-center">
+            <h1 className="text-4xl">hello evry one , im treamnjn to enjoy hkj yui that hugihkjj</h1>
+      </section> */}
+      
+      <ParallaxSection />
+    </>
   );
 }
