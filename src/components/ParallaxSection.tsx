@@ -122,7 +122,7 @@ const ParallaxOverlap = () => {
             </h1>
 
             <p className="w-[30%] text-xl">
-              Learn more about the projects we've successfully installed with
+              Learn more about the projects we&apos;ve successfully installed with
               our international network of specialized distributors.
             </p>
 
