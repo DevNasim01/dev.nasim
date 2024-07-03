@@ -40,6 +40,7 @@ export default function WordPullUp({
     >
       {words.split(" ").map((word, i) => (
         <motion.span
+          key={i}
           variants={framerProps}
           style={{ display: "inline-block", paddingRight: "8px" }}
         >
