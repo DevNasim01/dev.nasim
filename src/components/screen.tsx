@@ -95,7 +95,7 @@ export default function Scene() {
 
   return (
     <div className="App" ref={component}>
-      <div ref={slider} className={`${styles.container} bg-[#7A7D79]`}>
+      <div ref={slider} className={`${styles.container} bg-[#7A7D79] relative`}>
         <div className={`${styles.panel}`}>
           <section className="h-dvh flex flex-col justify-center gap-2 w-screen">
             <h1 className="text-8xl uppercase text-[#9B9E9B]">
