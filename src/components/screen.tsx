@@ -6,7 +6,6 @@ import { useLayoutEffect, useRef } from "react";
 import Image from "next/image";
 import React from "react";
 import { CardBody, CardContainer, CardItem } from "@/components/ui/3d-card";
-import Link from "next/link";
 import styles from "./screen.module.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -31,8 +30,13 @@ export default function Scene() {
         scrollTrigger: {
           trigger: slider.current!,
           pin: true,
-          scrub: 1,
-          snap: snapValues,
+          scrub: 1.2,
+          snap: {
+            snapTo: snapValues,
+            duration: { min: 0.2, max: 0.5 }, // Adjust duration for smoother snapping
+            ease: "power1.inOut",
+          },
+          start: "top top",
           end: () => "+=" + slider.current!.offsetWidth,
         },
       });
@@ -56,14 +60,15 @@ export default function Scene() {
           start: "left center",
           end: "right center",
           onLeave: () => {
-            if (i === 1) { // Change background color when leaving the second panel (index 1)
+            if (i === 1) {
+              // Change background color when leaving the second panel (index 1)
               gsap.to(slider.current, {
                 backgroundColor: "#6B99CD",
                 duration: 0.5,
                 ease: "ease",
               });
 
-              gsap.to(slider.current!.querySelectorAll('h1'), {
+              gsap.to(slider.current!.querySelectorAll(".heading"), {
                 color: "#90B3DA",
                 duration: 0.5,
                 ease: "ease",
@@ -71,21 +76,21 @@ export default function Scene() {
             }
           },
           onEnterBack: () => {
-            if (i === 1) { // Change background color when re-entering the second panel from the right
+            if (i === 1) {
+              // Change background color when re-entering the second panel from the right
               gsap.to(slider.current, {
                 backgroundColor: "#7A7D79",
                 duration: 0.5,
                 ease: "ease",
               });
 
-              gsap.to(slider.current!.querySelectorAll('h1'), {
+              gsap.to(slider.current!.querySelectorAll(".heading"), {
                 color: "#9B9E9B",
                 duration: 0.5,
                 ease: "ease",
               });
             }
           },
-
         });
       });
     }, component);
@@ -97,13 +102,15 @@ export default function Scene() {
     <div className="App" ref={component}>
       <div ref={slider} className={`${styles.container} bg-[#7A7D79] relative`}>
         <div className={`${styles.panel}`}>
-          <section className="h-dvh flex flex-col justify-center gap-2 w-screen">
-            <h1 className="text-8xl uppercase text-[#9B9E9B]">
-              Creating cool and modern websites
-            </h1>
-            <p className="text-8xl uppercase text-[#212321]">
-              with latest technology
-            </p>
+          <section className="h-dvh flex justify-center items-center w-screen ">
+            <div>
+              <h1 className="text-8xl uppercase text-[#9B9E9B] pb-4 heading">
+                building modern <br /> websites
+              </h1>
+              <h1 className="text-6xl uppercase text-[#212321]">
+                with latest technology
+              </h1>
+            </div>
           </section>
         </div>
         <div className={`${styles.panel} min-w-[100vw] flex gap-20`}>
@@ -170,14 +177,15 @@ export default function Scene() {
           </CardContainer>
         </div>
 
-
-        <div className={`${styles.panel}  min-w-[100vw] flex-col `}>
-        <h1 className="text-8xl uppercase text-[#9B9E9B]">
-              Creating cool and modern websites
+        <div className={`${styles.panel}  min-w-[100vw]`}>
+          <div>
+            <h1 className="text-8xl uppercase text-[#9B9E9B] pb-4 heading">
+              Creating cool <br /> websites
             </h1>
-            <p className="text-8xl uppercase text-[#212321]">
-              with latest technology
+            <p className="text-6xl uppercase text-[#212321]">
+              with leatest Animations
             </p>
+          </div>
         </div>
 
         <div className={`${styles.panel}  min-w-[100vw] gap-24`}>

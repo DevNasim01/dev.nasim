@@ -7,6 +7,7 @@ import Parallax from "@/components/Parallax";
 import ParallaxSection from "@/components/ParallaxSection";
 import Scene from "@/components/screen";
 import Skills from "@/components/skills-icon";
+import TextParallex from "@/components/text-parallax";
 import { Tools } from "@/components/tools";
 import { FlipWords } from "@/components/ui/flip-words";
 import { TracingBeam } from "@/components/ui/tracing-beam";
@@ -22,7 +23,7 @@ export default function Home() {
       <section className="h-dvh bg-transparent w-full">
         <Particles
           className="absolute inset-0"
-          quantity={150}
+          quantity={50}
           ease={80}
           color="#74d4d"
           size={0.7}
@@ -86,9 +87,9 @@ export default function Home() {
 
       {/* Third page -------------------------------------------------------- */}
 
-      <section className="min-h-dvh w-full px-12 relative bg-transparent">
+      <section className="min-h-dvh w-full px-28 relative">
         {/* <RadialGradient type="circle" size={size} origin="bottom right" from="#0e056d" to="#F6F5F2" className="h-full w-full transition-all duration-1000" /> */}
-        <div className="my-20 px-20">
+        <div className="py-20">
           <h1 className="text-4xl">Skills</h1>
           <p>
             Lorem ipsum dolor sit amet consectetur adipisicing elit. Mollitia
@@ -101,7 +102,7 @@ export default function Home() {
           <Skills />
         </TracingBeam>
 
-        <div className="my-20 px-20">
+        <div className="my-20">
           <h1 className="text-4xl">Skills</h1>
           <p>
             Lorem ipsum dolor sit amet consectetur adipisicing elit. Mollitia
@@ -113,9 +114,16 @@ export default function Home() {
 
         <Tools />
       </section>
+        <div className="py-10 px-28">
+        <h1 className="text-5xl font-bold tracking-widest ">
+        Parallax Text
+      </h1>
+      <span>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quam, aliquam.</span>
+        </div>
+      <TextParallex />
 
       <Scene />
-      
+
       <ParallaxSection />
     </>
   );

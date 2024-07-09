@@ -32,59 +32,49 @@ export function Tools() {
   const div6Ref = useRef<HTMLDivElement>(null);
 
   return (
-    <div className="relative flex h-dvh w-full  overflow-hidden px-20 my-16" ref={containerRef}>
+    <div className="relative flex h-dvh w-full  overflow-hidden px-20 py-16" ref={containerRef}>
       <div className="flex h-full w-full flex-row justify-between gap-10">
         <div className="flex flex-col justify-around items-start gap-2 w-full my-16">
           <Circle ref={div1Ref} className="relative left-0 sm:left-52">
-            <Image
+            <img
               src="/git.svg"
               alt="Git"
-              width={40}
-              height={40}
               className="h-10 w-10 border-r-2 px-1"
             />
             <p className="font-mono capitalize text-sm">Git</p>
           </Circle>
 
           <Circle ref={div2Ref} className="relative sm:top-0">
-            <Image
+            <img
               src="/vscode.svg"
               alt="vsCode"
-              width={40}
-              height={40}
               className="h-10 w-10 border-r-2 px-1"
             />
             <p className="font-mono text-sm">vsCode</p>
           </Circle>
 
           <Circle ref={div3Ref} className="relative left-0 sm:left-40">
-            <Image
+            <img
               src="/vercel.svg"
               alt="Vercel"
-              width={40}
-              height={40}
               className="h-10 w-10 border-r-2 px-1"
             />
             <p className="font-mono capitalize text-sm">Vercel</p>
           </Circle>
 
           <Circle ref={div4Ref} className="relative sm:top-8">
-            <Image
+            <img
               src="/vim.svg"
               alt="Vim"
-              width={40}
-              height={40}
               className="h-10 w-10 border-r-2 px-1"
             />
             <p className="font-mono capitalize text-sm">Vim</p>
           </Circle>
 
           <Circle ref={div5Ref} className="relative left-0 sm:left-64">
-            <Image
+            <img
               src="/intellij.svg"
               alt="IntelliJ"
-              width={40}
-              height={40}
               className="h-10 w-10 border-r-2 px-1"
             />
             <p className="font-mono capitalize text-sm">IntelliJ</p>

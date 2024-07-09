@@ -1,11 +1,22 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Baskervville+SC&display=swap');
 html {
   overflow-x: hidden;
+  width: 100vw !important;
 }
-
+h1{
+  font-family: "Bebas Neue", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+p{
+  font-family: "Overused Grotesk Light";
+  font-weight: 400;
+  font-style: normal;
+}
 .box1{
   background-image: url('/img-2.jpg');
   background-size: cover;
@@ -24,3 +35,4 @@ html {
 ::-webkit-scrollbar{
   width: 0px;
 }
+

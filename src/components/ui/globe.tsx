@@ -13,8 +13,8 @@ declare module "@react-three/fiber" {
 
 extend({ ThreeGlobe });
 
-const RING_PROPAGATION_SPEED = 3;
-const aspect = 1.2;
+const RING_PROPAGATION_SPEED = 4;
+const aspect = 2;
 const cameraZ = 380;
 
 type Position = {
@@ -75,19 +75,19 @@ export function Globe({ globeConfig, data }: WorldProps) {
   const globeRef = useRef<ThreeGlobe | null>(null);
 
   const defaultProps = {
-    pointSize: 1,
+    pointSize: 4,
     atmosphereColor: "#ffffff",
     showAtmosphere: true,
     atmosphereAltitude: 0.1,
     polygonColor: "rgba(255,255,255,0.7)",
     globeColor: "#1d072e",
     emissive: "#000000",
-    emissiveIntensity: 0.1,
+    emissiveIntensity: 0.5,
     shininess: 0.9,
     arcTime: 2000,
     arcLength: 0.9,
-    rings: 1,
-    maxRings: 3,
+    rings: 3,
+    maxRings: 6,
     ...globeConfig,
   };
 
