@@ -1,7 +1,7 @@
 "use client";
 import { useRef } from "react";
-import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
+import LetterPullup from "./LetterPullup";
 
 const ParallaxOverlap = () => {
 
@@ -42,9 +42,9 @@ const ParallaxOverlap = () => {
           </motion.div>
 
           <div className="absolute bottom-[23rem] left-28 z-50">
-            <motion.h1 style={{ y: md}} className="text-white font-bold text-9xl z-30">
-              INSPIRED BY <br />
-              NATURE
+            <motion.h1 style={{ y: md}} className="z-30">
+               <LetterPullup words="INSPIRED BY" className="text-white font-bold !text-9xl" />
+              <LetterPullup words=" NATURE" className="text-white font-bold !text-9xl"/>
             </motion.h1>
           </div>
         </div>
@@ -60,10 +60,10 @@ const ParallaxOverlap = () => {
       <section className="section section2 h-dvh relative z-10 ">
         <motion.div className="h-full w-full rounded-t-3xl relative -top-10 bg-[#FFFFFF]" style={{y: lg}}>
           <div className="w-full flex justify-center flex-col items-center h-dvh text-center gap-8">
-            <h1 className="text-8xl">
-              FEATURED <br />
-              PROJECTS
-            </h1>
+            <div className="flex flex-col text-center justify-start">
+            <LetterPullup words="FEATURED" className="font-bold !text-9xl" />
+            <LetterPullup words="PROJECTS" className="font-bold !text-9xl"/>
+            </div>
 
             <p className="w-[30%] text-xl">
               Learn more about the projects we&apos;ve successfully installed

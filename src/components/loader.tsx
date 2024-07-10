@@ -1,15 +1,15 @@
 "use client";
-import React, { useEffect } from 'react';
 import { gsap } from 'gsap';
 import RadialGradient from './magicui/radial-gradient';
+import { useGSAP } from '@gsap/react';
 interface Loader {
   time: number;
 }
 
 const Loader: React.FC<Loader> = ({ time }) => {
-  useEffect(() => {
-    // Ensure quantum is only registered on the client side
-    if (typeof window !== 'undefined') {
+  useGSAP(()=>{
+     // Ensure quantum is only registered on the client side
+     if (typeof window !== 'undefined') {
       import('ldrs').then((module) => {
         module.quantum.register();
       }).catch((err) => {
@@ -32,7 +32,7 @@ const Loader: React.FC<Loader> = ({ time }) => {
           ease: 'power2.out',
         }, "-=2");
     }
-  }, [time]);
+  },[time])
 
   return (
     <main className="absolute h-screen w-full bg-red-500 z-10 loader-main">

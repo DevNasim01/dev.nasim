@@ -1,10 +1,10 @@
 // components/MovingText.tsx
 "use client"
-import { useEffect } from 'react';
 import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
 
 const MovingText = () => {
-  useEffect(() => {
+  useGSAP(()=>{
     gsap.to("#movingText", {
       x: "-100%",
       duration: 10,
@@ -14,7 +14,7 @@ const MovingText = () => {
         x: gsap.utils.unitize((value) => parseFloat(value) % 100 + "%"),
       }
     });
-  }, []);
+  })
 
   return (
     <div className="moving-text" id="movingText">

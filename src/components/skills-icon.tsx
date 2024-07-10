@@ -6,7 +6,7 @@ export default function Skills() {
         <MagicCard
           size={250}
           spotlightColor="#0e056d"
-          className="flex w-full cursor-pointer flex-col items-center justify-center overflow-hidden p-8 shadow-2xl "
+          className="flex w-full pointer flex-col items-center justify-center overflow-hidden p-8 shadow-2xl "
         >
           <img
             src="/js.svg"
@@ -20,7 +20,7 @@ export default function Skills() {
         <MagicCard
           size={250}
           spotlightColor="#0e056d"
-          className="flex w-full cursor-pointer flex-col items-center justify-center overflow-hidden p-8 shadow-2xl "
+          className="flex w-full pointer flex-col items-center justify-center overflow-hidden p-8 shadow-2xl "
         >
           <img
             src="/typescript.svg"
@@ -34,7 +34,7 @@ export default function Skills() {
         <MagicCard
           size={250}
           spotlightColor="#0e056d"
-          className="flex w-full cursor-pointer flex-col items-center justify-center overflow-hidden p-8 shadow-2xl "
+          className="flex w-full pointer flex-col items-center justify-center overflow-hidden p-8 shadow-2xl "
         >
           <img
             src="/java.svg"
@@ -48,7 +48,7 @@ export default function Skills() {
         <MagicCard
           size={250}
           spotlightColor="#0e056d"
-          className="flex w-full cursor-pointer flex-col items-center justify-center overflow-hidden p-8 shadow-2xl "
+          className="flex w-full pointer flex-col items-center justify-center overflow-hidden p-8 shadow-2xl "
         >
           <img
             src="/python.svg"
@@ -64,7 +64,7 @@ export default function Skills() {
         <MagicCard
           size={250}
           spotlightColor="#0e056d"
-          className="flex w-full cursor-pointer flex-col items-center justify-center overflow-hidden p-8 shadow-2xl "
+          className="flex w-full pointer flex-col items-center justify-center overflow-hidden p-8 shadow-2xl "
         >
           <img
             src="/react.svg"
@@ -78,7 +78,7 @@ export default function Skills() {
         <MagicCard
           size={250}
           spotlightColor="#0e056d"
-          className="flex w-full cursor-pointer flex-col items-center justify-center overflow-hidden p-8 shadow-2xl "
+          className="flex w-full pointer flex-col items-center justify-center overflow-hidden p-8 shadow-2xl "
         >
           <img
             src="/nextjs.svg"
@@ -92,7 +92,7 @@ export default function Skills() {
         <MagicCard
           size={250}
           spotlightColor="#0e056d"
-          className="flex w-full cursor-pointer flex-col items-center justify-center overflow-hidden p-8 shadow-2xl "
+          className="flex w-full pointer flex-col items-center justify-center overflow-hidden p-8 shadow-2xl "
         >
           <img
             src="/nodejs.svg"
@@ -106,7 +106,7 @@ export default function Skills() {
         <MagicCard
           size={250}
           spotlightColor="#0e056d"
-          className="flex w-full cursor-pointer flex-col items-center justify-center overflow-hidden p-8 shadow-2xl "
+          className="flex w-full pointer flex-col items-center justify-center overflow-hidden p-8 shadow-2xl "
         >
           <img
             src="/express.svg"
@@ -122,7 +122,7 @@ export default function Skills() {
         <MagicCard
           size={250}
           spotlightColor="#0e056d"
-          className="flex w-full cursor-pointer flex-col items-center justify-center overflow-hidden p-8 shadow-2xl "
+          className="flex w-full pointer flex-col items-center justify-center overflow-hidden p-8 shadow-2xl "
         >
           <img
             src="/mongo-db.svg"
@@ -136,7 +136,7 @@ export default function Skills() {
         <MagicCard
           size={250}
           spotlightColor="#0e056d"
-          className="flex w-full cursor-pointer flex-col items-center justify-center overflow-hidden p-8 shadow-2xl "
+          className="flex w-full pointer flex-col items-center justify-center overflow-hidden p-8 shadow-2xl "
         >
           <img
             src="/firebase.svg"
@@ -150,7 +150,7 @@ export default function Skills() {
         <MagicCard
           size={250}
           spotlightColor="#0e056d"
-          className="flex w-full cursor-pointer flex-col items-center justify-center overflow-hidden p-8 shadow-2xl "
+          className="flex w-full pointer flex-col items-center justify-center overflow-hidden p-8 shadow-2xl "
         >
           <img
             src="/tailwind.svg"
@@ -164,7 +164,7 @@ export default function Skills() {
         <MagicCard
           size={250}
           spotlightColor="#0e056d"
-          className="flex w-full cursor-pointer flex-col items-center justify-center overflow-hidden p-8 shadow-2xl "
+          className="flex w-full pointer flex-col items-center justify-center overflow-hidden p-8 shadow-2xl "
         >
           <img
             src="/scss.svg"

@@ -1,3 +1,4 @@
+import AnimatedLine from "@/components/AnimatedLine";
 import Loader from "@/components/loader";
 import { Dock, DockIcon } from "@/components/magicui/dock";
 import Particles from "@/components/magicui/particles";
@@ -32,9 +33,9 @@ export default function Home() {
 
         <Parallax />
       </section>
-
+      <AnimatedLine />
       {/* Second page------------------------------- */}
-      <section className="h-dvh w-full flex bg-transparent border-y-2">
+      <section className="h-dvh w-full flex bg-transparent">
         <div className="h-full w-[80%] flex items-center justify-center">
           <div className="h-1/2 w-1/2 relative">
             <ShineBorder
@@ -45,7 +46,7 @@ export default function Home() {
             >
               {" "}
             </ShineBorder>
-            <WobbleCard containerClassName="h-full w-full absolute z-10 top-0 left-0 shadow-md cursor-pointer bg-transparent">
+            <WobbleCard containerClassName="h-full w-full absolute z-10 top-0 left-0 shadow-md pointer bg-transparent">
               {""}
             </WobbleCard>
           </div>
@@ -85,6 +86,7 @@ export default function Home() {
         </div>
       </section>
 
+      <AnimatedLine />
       {/* Third page -------------------------------------------------------- */}
 
       <section className="min-h-dvh w-full px-28 relative">
@@ -110,16 +112,18 @@ export default function Home() {
             illum sint? Similique minus debitis nam sit facere nostrum magni
             atque veritatis voluptas deserunt.
           </p>
-        </div>
-
         <Tools />
-      </section>
-        <div className="py-10 px-28">
-        <h1 className="text-5xl font-bold tracking-widest ">
-        Parallax Text
-      </h1>
-      <span>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quam, aliquam.</span>
         </div>
+      </section>
+
+      <AnimatedLine />
+      <div className="py-10 px-28">
+        <h1 className="text-5xl font-semibold tracking-wide capitalize">Other animation librays</h1>
+        <span>
+          Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quam,
+          aliquam.
+        </span>
+      </div>
       <TextParallex />
 
       <Scene />

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/smoothScroll";
+import Courser from "@/components/courser";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -27,7 +28,7 @@ export default function RootLayout({
         />
       </head>
       <body className={inter.className}>
-        <SmoothScroll>{children}</SmoothScroll>
+        <SmoothScroll><Courser />{children}</SmoothScroll>
         </body>
     </html>
   );

@@ -1,12 +1,13 @@
 "use client";
-import React, { useEffect, useRef } from 'react';
+import React, { useRef } from 'react';
 import { gsap } from 'gsap';
+import { useGSAP } from '@gsap/react';
 
 const Parallax: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const settersRef = useRef<any[]>([]);
 
-  useEffect(() => {
+  useGSAP(() =>{
     const container = containerRef.current;
     if (!container) return;
 
@@ -54,7 +55,7 @@ const Parallax: React.FC = () => {
     return () => {
       document.body.removeEventListener('mousemove', handleMouseMove);
     };
-  }, []);
+  })
 
   return (
     <section ref={containerRef} className="absolute h-full w-full">

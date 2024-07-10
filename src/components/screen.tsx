@@ -7,6 +7,8 @@ import Image from "next/image";
 import React from "react";
 import { CardBody, CardContainer, CardItem } from "@/components/ui/3d-card";
 import styles from "./screen.module.css";
+import { useGSAP } from "@gsap/react";
+import LetterPullup from "./LetterPullup";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -14,89 +16,83 @@ export default function Scene() {
   const component = useRef<HTMLDivElement>(null);
   const slider = useRef<HTMLDivElement>(null);
 
-  useLayoutEffect(() => {
-    let ctx = gsap.context(() => {
-      let panels = gsap.utils.toArray<HTMLElement>(`.${styles.panel}`);
-      let pauseRatio = 0.1;
-      let snapPauseRatio = pauseRatio / (pauseRatio * 2 + 1);
-      let snapPanelRatio = 1 / (panels.length - 1) / (pauseRatio * 2 + 1);
-      let snapValues = panels.map(
-        (_, i) => snapPauseRatio + i * snapPanelRatio
-      );
-      snapValues.unshift(0);
-      snapValues.push(1);
+  useGSAP(() => {
+    let panels = gsap.utils.toArray<HTMLElement>(`.${styles.panel}`);
+    let pauseRatio = 0.1;
+    let snapPauseRatio = pauseRatio / (pauseRatio * 2 + 1);
+    let snapPanelRatio = 1 / (panels.length - 1) / (pauseRatio * 2 + 1);
+    let snapValues = panels.map(
+      (_, i) => snapPauseRatio + i * snapPanelRatio
+    );
+    snapValues.unshift(0);
+    snapValues.push(1);
 
-      let tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: slider.current!,
-          pin: true,
-          scrub: 1.2,
-          snap: {
-            snapTo: snapValues,
-            duration: { min: 0.2, max: 0.5 }, // Adjust duration for smoother snapping
-            ease: "power1.inOut",
-          },
-          start: "top top",
-          end: () => "+=" + slider.current!.offsetWidth,
+    let tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: slider.current!,
+        pin: true,
+        scrub: 1.2,
+        snap: {
+          snapTo: snapValues,
+          duration: { min: 0.2, max: 0.5 },
+          ease: "power1.inOut",
+        },
+        start: "top top",
+        end: () => "+=" + slider.current!.offsetWidth,
+      },
+    });
+
+    tl.to(
+      panels,
+      {
+        xPercent: -100 * (panels.length - 1),
+        duration: 1,
+        ease: "none",
+      },
+      pauseRatio
+    );
+
+    tl.to({}, { duration: pauseRatio });
+
+    panels.forEach((panel, i) => {
+      ScrollTrigger.create({
+        trigger: panel,
+        containerAnimation: tl,
+        start: "left center",
+        end: "right center",
+        onLeave: () => {
+          if (i === 1) {
+            gsap.to(slider.current, {
+              backgroundColor: "#6B99CD",
+              duration: 0.5,
+              ease: "ease",
+            });
+
+            gsap.to(slider.current!.querySelectorAll(".heading"), {
+              color: "#90B3DA",
+              duration: 0.5,
+              ease: "ease",
+            });
+          }
+        },
+        onEnterBack: () => {
+          if (i === 1) {
+            gsap.to(slider.current, {
+              backgroundColor: "#7A7D79",
+              duration: 0.5,
+              ease: "ease",
+            });
+
+            gsap.to(slider.current!.querySelectorAll(".heading"), {
+              color: "#9B9E9B",
+              duration: 0.5,
+              ease: "ease",
+            });
+          }
         },
       });
-
-      tl.to(
-        panels,
-        {
-          xPercent: -100 * (panels.length - 1),
-          duration: 1,
-          ease: "none",
-        },
-        pauseRatio
-      );
-
-      tl.to({}, { duration: pauseRatio });
-
-      panels.forEach((panel, i) => {
-        ScrollTrigger.create({
-          trigger: panel,
-          containerAnimation: tl,
-          start: "left center",
-          end: "right center",
-          onLeave: () => {
-            if (i === 1) {
-              // Change background color when leaving the second panel (index 1)
-              gsap.to(slider.current, {
-                backgroundColor: "#6B99CD",
-                duration: 0.5,
-                ease: "ease",
-              });
-
-              gsap.to(slider.current!.querySelectorAll(".heading"), {
-                color: "#90B3DA",
-                duration: 0.5,
-                ease: "ease",
-              });
-            }
-          },
-          onEnterBack: () => {
-            if (i === 1) {
-              // Change background color when re-entering the second panel from the right
-              gsap.to(slider.current, {
-                backgroundColor: "#7A7D79",
-                duration: 0.5,
-                ease: "ease",
-              });
-
-              gsap.to(slider.current!.querySelectorAll(".heading"), {
-                color: "#9B9E9B",
-                duration: 0.5,
-                ease: "ease",
-              });
-            }
-          },
-        });
-      });
-    }, component);
-
-    return () => ctx.revert();
-  }, []);
+    });
+  });
 
   return (
     <div className="App" ref={component}>
@@ -104,12 +100,8 @@ export default function Scene() {
         <div className={`${styles.panel}`}>
           <section className="h-dvh flex justify-center items-center w-screen ">
             <div>
-              <h1 className="text-8xl uppercase text-[#9B9E9B] pb-4 heading">
-                building modern <br /> websites
-              </h1>
-              <h1 className="text-6xl uppercase text-[#212321]">
-                with latest technology
-              </h1>
+            <LetterPullup words={"building websites"} delay={0.015} className=" !text-[8vw] uppercase text-[#9B9E9B] heading"/>
+            <LetterPullup words={"with latest technology"} delay={0.015} className=" !text-[6vw] uppercase text-[#212321] tracking-normal"/>
             </div>
           </section>
         </div>
@@ -178,13 +170,13 @@ export default function Scene() {
         </div>
 
         <div className={`${styles.panel}  min-w-[100vw]`}>
-          <div>
-            <h1 className="text-8xl uppercase text-[#9B9E9B] pb-4 heading">
-              Creating cool <br /> websites
+          <div className="font-bold flex flex-col items-center justify-center ">
+            <h1 className="text-[7vw] uppercase text-[#9B9E9B] heading text-center tracking-[-0.02em] drop-shadow-sm md:leading-[5rem] font-bold">
+              Creating cool websites
             </h1>
-            <p className="text-6xl uppercase text-[#212321]">
+            <h1 className="text-[6vw] uppercase text-[#212321] text-center drop-shadow-sm md:leading-[5rem] font-bold">
               with leatest Animations
-            </p>
+            </h1>
           </div>
         </div>
 
