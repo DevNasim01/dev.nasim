@@ -18,7 +18,7 @@ export default function SmoothScroll({children}: any) {
 
   return (
     <ReactLenis root options={{
-        lerp: 0.02
+        lerp: 0.01
     }}>
       {children}
     </ReactLenis>

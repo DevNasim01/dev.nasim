@@ -54,19 +54,20 @@ export default function Home() {
         </div>
 
         <div className="w-full h-full flex flex-col justify-center gap-5 pr-16">
-          <div className="text-4xl font-normal text-neutral-600 dark:text-neutral-400 font-1">
-            build <FlipWords words={words} /><br />
+          <div className="text-[4vw] font-normal text-neutral-600 dark:text-neutral-400 font-1 leading-none">
+            Build <FlipWords words={words} />
+            <br />
             websites with <FlipWords words={tech} />
           </div>
 
-
           <WordPullup
             text="I am a dedicated and innovative web developer with extensive experience in front-end development, animation, and database management. With a strong command of programming languages such as Java, Python, and JavaScript, I excel at creating seamless and interactive user experiences. My passion for technology and attention to detail drive my commitment to delivering high-quality, dynamic websites and applications. By continuously expanding my skills in back-end development, I provide comprehensive and robust solutions to meet diverse project needs."
-            className="text-base tracking-wide leading-tight drop-shadow-sm text-justify"
+            className="text-base tracking-wide leading-snug drop-shadow-sm text-justify"
           />
-          <WordPullup text="Currently pursuing Bachelor&apos;s of Computer Applications (BCA), demonstrating my commitment to continuous learning and academic excellence in the field of technology."
-          className="text-xl font-bold drop-shadow-lg leading-tight"
-          delay={2}
+          <WordPullup
+            text="Currently pursuing Bachelor's of Computer Applications (BCA), demonstrating my commitment to continuous learning and academic excellence in the field of technology."
+            className="text-xl font-bold drop-shadow-lg leading-tight"
+            delay={2}
           />
 
           <Dock>
@@ -91,28 +92,49 @@ export default function Home() {
       <section className="min-h-dvh w-full px-28 relative">
         {/* <RadialGradient type="circle" size={size} origin="bottom right" from="#0e056d" to="#F6F5F2" className="h-full w-full transition-all duration-1000" /> */}
         <div className="py-20">
-          <LetterPullup words="Languages and Frameworks" className="text-[3vw] font-bold" stagger={0.01}/>
-          <WordPullup text="Languages and frameworks go beyond mere tools; they are catalysts for innovation and progress. They empower individuals and organizations to envision, create, and implement transformative solutions. With expertise in versatile programming languages and robust frameworks, I leverage their power to drive efficiency, scalability, and excellence. Integrating advanced tools with strategic vision, I propel projects forward to achieve impactful outcomes in today&apos;s dynamic digital landscape." className="text-base lowercase"  stagger={0.01}/>
+          <LetterPullup
+            words="Languages and Frameworks"
+            className="text-[4vw] font-bold"
+            stagger={0.01}
+          />
+          <WordPullup
+            text="Languages and frameworks go beyond mere tools; they are catalysts for innovation and progress. They empower individuals and organizations to envision, create, and implement transformative solutions. With expertise in versatile programming languages and robust frameworks, I leverage their power to drive efficiency, scalability, and excellence. Integrating advanced tools with strategic vision, I propel projects forward to achieve impactful outcomes in today's dynamic digital landscape."
+            className="text-lg leading-snug lowercase"
+            stagger={0.01}
+          />
         </div>
         <TracingBeam>
           <Skills />
         </TracingBeam>
 
         <div className="my-16">
-        <LetterPullup words="Technology and Tools" className="text-[3vw] font-bold" stagger={0.01}/>
-          <WordPullup text="In today&apos;s digital landscape, technology and tools form the backbone of efficient and innovative workflows. From versatile integrated development environments like VS Code to powerful version control systems such as Git, these tools are indispensable for driving productivity and ensuring seamless collaboration. By harnessing the power of these tools, professionals can accelerate development cycles, optimize resource utilization, and deliver transformative solutions that meet the demands of a dynamic global market." className="text-base lowercase"  stagger={0.01}/>
-        
-        <Tools />
+          <LetterPullup
+            words="Technology and Tools"
+            className="text-[4vw] font-bold"
+            stagger={0.01}
+          />
+          <WordPullup
+            text="In today's digital landscape, technology and tools form the backbone of efficient and innovative workflows. From versatile integrated development environments like VS Code to powerful version control systems such as Git, these tools are indispensable for driving productivity and ensuring seamless collaboration. By harnessing the power of these tools, professionals can accelerate development cycles, optimize resource utilization, and deliver transformative solutions that meet the demands of a dynamic global market."
+            className="text-lg leading-snug lowercase"
+            stagger={0.01}
+          />
+
+          <Tools />
         </div>
       </section>
 
       <AnimatedLine />
       <div className="py-10 px-28">
-        <h1 className="text-5xl font-semibold tracking-wide capitalize">Other animation librays</h1>
-        <span>
-          Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quam,
-          aliquam.
-        </span>
+        <LetterPullup
+          words="Other animation librays"
+          className="text-[4vw] font-bold"
+          stagger={0.01}
+        />
+        <WordPullup
+          text="Experience cutting-edge animations on our modern website, where we seamlessly integrate Lenis for smooth scrolling, GSAP for powerful animations, Framer Motion for dynamic transitions, and Locomotive Scroll for enhanced scroll interactions, creating an engaging and visually captivating experience."
+          className="text-lg leading-snug lowercase"
+          stagger={0.01}
+        />
       </div>
       <TextParallex />
 

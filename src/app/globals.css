@@ -1,8 +1,24 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Baskervville+SC&display=swap');
+
+@font-face {
+  font-family: 'Bebas Neue Pro';
+  src: url('/fonts/FONTSPRINGDEMO-BebasNeueProBold.woff2') format('woff2'),
+      url('/fonts/FONTSPRINGDEMO-BebasNeueProBold.woff') format('woff');
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Overused Grotesk';
+  src: url('/fonts/OverusedGrotesk-Light.woff2') format('woff2'),
+      url('/fonts/OverusedGrotesk-Light.woff') format('woff');
+  font-style: normal;
+  font-display: swap;
+}
+
+
 html {
   overflow-x: hidden;
   width: 100vw !important;
@@ -13,8 +29,7 @@ html {
   font-style: normal;
 }
 .font-2{
-  font-family: "Overused Grotesk Light";
-  font-weight: 400;
+  font-family: "Overused Grotesk";
   font-style: normal;
 }
 .box1{

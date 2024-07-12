@@ -70,12 +70,12 @@ const Slide = ({ src, direction, left, progress, text }: any) => {
 const Phrase = ({ src, text }: any) => {
   return (
     <div className={"px-5 flex gap-5 items-center uppercase"}>
-      <h1 className="text-[3vw]">{text}</h1>
+      <h1 className="text-[5vw] font-1 px-1 text-zinc-700">{text}</h1>
       <span className="relative h-[6vw] aspect-[1/1] overflow-hidden">
         <img
           src={src}
           alt="image"
-          className="rounded-3xl object-cover pointer"
+          className="rounded-3xl object-contain pointer h-full w-full"
         />
       </span>
     </div>

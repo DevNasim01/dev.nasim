@@ -2,6 +2,7 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import LetterPullup from "./LetterPullup";
+import WordPullup from "./wordPullup";
 
 const ParallaxOverlap = () => {
 
@@ -41,34 +42,33 @@ const ParallaxOverlap = () => {
           />
           </motion.div>
 
-          <div className="absolute bottom-[23rem] left-28 z-50">
+          <div className="absolute bottom-[18rem] left-52 z-50">
             <motion.h1 style={{ y: md}} className="z-30">
-               <LetterPullup words="INSPIRED BY" className="text-white font-bold !text-9xl" />
-              <LetterPullup words=" NATURE" className="text-white font-bold !text-9xl"/>
+               <LetterPullup words="INSPIRED BY" className="text-white font-bold text-[12.5vw] leading-none" stagger={0.02} />
+              <LetterPullup words="NATURE" className="text-white font-bold text-[12.5vw] relative -top-5 left-20" stagger={0.02}/>
             </motion.h1>
           </div>
         </div>
 
         <motion.div style={{x: md}} className="w-[30%] text-white mt-32">
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Soluta quod
-          earum voluptates eligendi illo quisquam neque corrupti laboriosam,
-          voluptate adipisci voluptas suscipit minus ipsa voluptatem, dolores
-          veritatis quis perspiciatis! Neque.
+          Lorem ipsum dolor sit amet consectetur, adipisicing elit. Explicabo consequatur deleniti ducimus hic saepe id, nostrum beatae fugit ea vitae molestias officia nesciunt voluptatem libero? Facere alias fuga atque voluptatibus.
         </motion.div>
       </section>
 
       <section className="section section2 h-dvh relative z-10 ">
         <motion.div className="h-full w-full rounded-t-3xl relative -top-10 bg-[#FFFFFF]" style={{y: lg}}>
           <div className="w-full flex justify-center flex-col items-center h-dvh text-center gap-8">
-            <div className="flex flex-col text-center justify-start">
-            <LetterPullup words="FEATURED" className="font-bold !text-9xl" />
-            <LetterPullup words="PROJECTS" className="font-bold !text-9xl"/>
+            <div>
+            <LetterPullup words="FEATURED" className="font-bold text-[12vw]"/>
+            <LetterPullup words="PROJECTS" className="font-bold text-[12vw] relative -top-10"/>
             </div>
 
-            <p className="w-[30%] text-xl">
-              Learn more about the projects we&apos;ve successfully installed
-              with our international network of specialized distributors.
-            </p>
+            <div className="w-[40%]">
+            <WordPullup text="Learn more about the projects we've successfully installed with our international network of specialized distributors.Lorem ipsum,  sint magnam nisi aliquam facilis nesciunt eveniet corporis quos, quia, optio quisquam aut dolores? Commodi."
+            className="!text-center text-xl"
+            centered
+             />
+            </div>
 
             <button className="px-6 py-2 rounded-md text-base bg-white">
               {" "}

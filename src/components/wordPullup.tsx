@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import { useRef, useEffect, useState } from "react";
 import { motion, useAnimation } from "framer-motion";
 import { useInView } from "react-intersection-observer";
@@ -10,6 +10,7 @@ interface WordPullupProps {
   stagger?: number;
   duration?: number;
   delay?: number;
+  centered?: boolean; // Prop to control horizontal alignment
 }
 
 const WordPullup: React.FC<WordPullupProps> = ({
@@ -18,6 +19,7 @@ const WordPullup: React.FC<WordPullupProps> = ({
   stagger = 0.02, // Adjusted stagger for words
   duration = 0.5,
   delay = 0,
+  centered = false, // Default to left-aligned
 }) => {
   const words = text.split(" ");
   const wordRefs = useRef<(HTMLSpanElement | null)[]>([]);
@@ -55,7 +57,13 @@ const WordPullup: React.FC<WordPullupProps> = ({
   };
 
   return (
-    <div ref={ref} className="flex justify-start flex-wrap overflow-hidden">
+    <div
+      ref={ref}
+      className={cn(
+        "flex items-center flex-wrap overflow-hidden",
+        centered && "justify-center", // Conditionally apply justify-center class
+      )}
+    >
       {words.map((word, i) => (
         <motion.span
           key={i}

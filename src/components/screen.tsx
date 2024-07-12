@@ -100,8 +100,8 @@ export default function Scene() {
         <div className={`${styles.panel}`}>
           <section className="h-dvh flex justify-center items-center w-screen ">
             <div>
-            <LetterPullup words={"building websites"} className=" !text-[8vw] uppercase text-[#9B9E9B] heading font-1 font-bold"/>
-            <LetterPullup words={"with latest technology"} className=" !text-[6vw] uppercase text-[#212321] tracking-normal font-1 font-bold"/>
+            <LetterPullup words={"building websites"} className=" !text-[10vw] uppercase text-[#9B9E9B] !leading-none heading font-bold"/>
+            <LetterPullup words={"with latest technology"} className=" !text-[10vw] uppercase text-[#212321] tracking-normal !leading-none font-bold relative -top-5"/>
             </div>
           </section>
         </div>
@@ -170,11 +170,11 @@ export default function Scene() {
         </div>
 
         <div className={`${styles.panel}  min-w-[100vw]`}>
-          <div className="font-bold flex flex-col items-center justify-center gap-4">
-            <h1 className="text-[8vw] uppercase text-[#9B9E9B] heading text-center tracking-[-0.02em] drop-shadow-sm md:leading-[5rem] font-bold font-1">
+          <div className="font-bold flex flex-col items-center justify-center">
+            <h1 className="text-[10vw] uppercase text-[#9B9E9B] heading leading-none text-center drop-shadow-sm font-bold font-1">
               Creating websites
             </h1>
-            <h1 className="text-[7vw] uppercase text-[#212321] text-center drop-shadow-sm md:leading-[5rem] font-bold font-1">
+            <h1 className="text-[10vw] uppercase text-[#212321] text-center leading-none drop-shadow-sm  font-bold font-1 relative -top-4">
               with cool Animations
             </h1>
           </div>

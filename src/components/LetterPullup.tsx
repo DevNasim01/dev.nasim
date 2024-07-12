@@ -59,7 +59,7 @@ const LetterPullup: React.FC<LetterPullupProps> = ({
           key={i}
           ref={(el) => handleRef(el, i)}
           className={cn(
-            "tracking-[-0.02em] text-black drop-shadow-sm dark:text-white leading-none font-1",
+            " text-black drop-shadow-sm dark:text-white !leading-none font-1",
             className
           )}
           animate={controls} // Always animate using controls
