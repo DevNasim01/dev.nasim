@@ -53,20 +53,21 @@ export const FlipWords = ({
         }}
         exit={{
           opacity: 0,
-          y: -40,
-          x: 40,
-          filter: "blur(8px)",
-          scale: 2,
+          y: -20,
+          x: 20,
+          filter: "blur(5px)",
+          scale: 1.5,
           position: "absolute",
         }}
         className={cn(
-          "z-10 inline-block relative text-left text-neutral-900 dark:text-neutral-100 px-2",
+          "z-10 inline-block font-semibold relative text-left text-slate-600 dark:text-neutral-100",
           className
         )}
+        key={currentWord}
       >
         {currentWord.split("").map((letter, index) => (
           <motion.span
-            key={index}
+            key={currentWord + index}
             initial={{ opacity: 0, y: 10, filter: "blur(8px)" }}
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             transition={{

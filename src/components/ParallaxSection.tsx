@@ -28,7 +28,7 @@ const ParallaxOverlap = () => {
             <img
               src="/img-3.jpg"
               alt="img"
-              className="rounded-3xl h-[40%] w-1/2 object-cover"
+              className="rounded-3xl h-[40%] w-1/2 object-cover pointer"
             />
             </motion.div>
           </div>
@@ -37,7 +37,7 @@ const ParallaxOverlap = () => {
           <img
             src="/img-4.jpg"
             alt="img"
-            className="rounded-3xl w-full"
+            className="rounded-3xl w-full pointer"
           />
           </motion.div>
 
@@ -78,10 +78,10 @@ const ParallaxOverlap = () => {
 
           <section className="w-full h-[140vh] relative rounded-t-3xl ">
             <section className="h-full w-full px-10 pt-10 pb-36 flex gap-7 box items-center">
-              <div className="h-[80%] w-full rounded-3xl box1"></div>
+              <div className="h-[80%] w-full rounded-3xl box1 pointer"></div>
               <div className="h-full w-full flex flex-col gap-7">
-                <div className="h-full w-full rounded-3xl box2"></div>
-                <div className="h-full w-full rounded-3xl box3"></div>
+                <div className="h-full w-full rounded-3xl box2 pointer"></div>
+                <div className="h-full w-full rounded-3xl box3 pointer"></div>
               </div>
             </section>
 

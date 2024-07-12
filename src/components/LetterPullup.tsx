@@ -1,51 +1,51 @@
-import { useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+"use client"
+import { useRef, useEffect, useState } from "react";
+import { motion, useAnimation } from "framer-motion";
+import { useInView } from "react-intersection-observer";
 import { cn } from "@/lib/utils";
-import { useGSAP } from "@gsap/react";
 
 interface LetterPullupProps {
   className?: string;
   words: string;
-  delay?: number;
+  stagger?: number;
+  duration?: number;
 }
 
 const LetterPullup: React.FC<LetterPullupProps> = ({
   className,
   words,
-  delay,
+  stagger = 0.03,
+  duration = 0.7,
 }) => {
   const letters = words.split("");
   const letterRefs = useRef<(HTMLHeadingElement | null)[]>([]);
+  const controls = useAnimation();
+  const { ref, inView, entry } = useInView({
+    triggerOnce: false,
+    rootMargin: "0px",
+    threshold: 1.0,
+  });
 
-  useGSAP(() => {
-    gsap.registerPlugin(ScrollTrigger);
-  
-    letterRefs.current.forEach((letter, index) => {
-      if (letter) {
-        gsap.fromTo(
-          letter,
-          {
-            y: 30,
-            opacity: 0,
+  const [prevY, setPrevY] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (entry) {
+      if (inView && entry.boundingClientRect.top > 0) {
+        controls.start((i) => ({
+          y: 0,
+          opacity: 1,
+          transition: {
+            duration,
+            ease: "easeOut",
+            delay: i * stagger,
           },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.4,
-            ease: "sine.out",
-            delay: index * (delay ? delay : 0.02),
-            scrollTrigger: {
-              trigger: letter,
-              start: "top bottom",
-              toggleActions: "play none none reset", // Play when entering, reset when leaving
-            },
-          }
-        );
+        }));
+      } else if (!inView && prevY !== null && prevY < entry.boundingClientRect.top) {
+        controls.start({ y: 30, opacity: 0 });
       }
-    });
-  }, [delay]);
-  
+      setPrevY(entry.boundingClientRect.top);
+    }
+  }, [controls, inView, stagger, duration, entry, prevY]);
 
   // Function to assign refs
   const handleRef = (el: HTMLHeadingElement | null, index: number) => {
@@ -53,23 +53,102 @@ const LetterPullup: React.FC<LetterPullupProps> = ({
   };
 
   return (
-    <div className="flex justify-center overflow-hidden">
+    <div ref={ref} className="flex overflow-hidden py-1">
       {letters.map((letter, i) => (
-        <h1
+        <motion.h1
           key={i}
           ref={(el) => handleRef(el, i)}
           className={cn(
-            "text-center font-bold tracking-[-0.02em] text-black drop-shadow-sm dark:text-white leading-none",
+            "tracking-[-0.02em] text-black drop-shadow-sm dark:text-white leading-none font-1",
             className
           )}
+          animate={controls} // Always animate using controls
+          initial={{ y: 70, opacity: 0 }}
+          custom={i} // Optional custom prop for potential customization
         >
-          
           {letter === " " ? <span>&nbsp;</span> : letter}
-      
-        </h1>
+        </motion.h1>
       ))}
     </div>
   );
 };
 
 export default LetterPullup;
+
+
+
+
+// gsap---------------------------------------------------------------------
+
+// import { useRef, useEffect } from "react";
+// import gsap from "gsap";
+// import { ScrollTrigger } from "gsap/ScrollTrigger";
+// import { cn } from "@/lib/utils";
+// import { useGSAP } from "@gsap/react";
+
+// interface LetterPullupProps {
+//   className?: string;
+//   words: string;
+//   stagger?: number;
+//   duration?: number;
+// }
+
+// const LetterPullup: React.FC<LetterPullupProps> = ({
+//   className,
+//   words,
+//   stagger = 0.03,
+//   duration = 0.5, // Default stagger value
+// }) => {
+//   const letters = words.split("");
+//   const letterRefs = useRef<(HTMLHeadingElement | null)[]>([]);
+
+//   useGSAP(() =>{
+//     gsap.registerPlugin(ScrollTrigger);
+
+//     const targets = letterRefs.current.filter(letter => letter !== null);
+
+//     gsap.fromTo(
+//       targets,
+//       {
+//         y: 30,
+//         opacity: 0,
+//       },
+//       {
+//         y: 0,
+//         opacity: 1,
+//         duration: duration,
+//         ease: "sine.out",
+//         stagger: stagger,
+//         scrollTrigger: {
+//           trigger: targets,
+//           start: "top bottom",
+//           toggleActions: "restart none none none",
+//         },
+//       }
+//     );
+//   }, [stagger, duration, words])
+
+//   // Function to assign refs
+//   const handleRef = (el: HTMLHeadingElement | null, index: number) => {
+//     letterRefs.current[index] = el;
+//   };
+
+//   return (
+//     <div className="flex justify-center overflow-hidden">
+//       {letters.map((letter, i) => (
+//         <h1
+//           key={i}
+//           ref={(el) => handleRef(el, i)}
+//           className={cn(
+//             "text-center font-bold tracking-[-0.02em] text-black drop-shadow-sm dark:text-white leading-none",
+//             className
+//           )}
+//         >
+//           {letter === " " ? <span>&nbsp;</span> : letter}
+//         </h1>
+//       ))}
+//     </div>
+//   );
+// };
+
+// export default LetterPullup;

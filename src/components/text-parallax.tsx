@@ -75,7 +75,7 @@ const Phrase = ({ src, text }: any) => {
         <img
           src={src}
           alt="image"
-          className="rounded-3xl object-cover"
+          className="rounded-3xl object-cover pointer"
         />
       </span>
     </div>

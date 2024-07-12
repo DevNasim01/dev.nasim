@@ -100,13 +100,13 @@ export default function Scene() {
         <div className={`${styles.panel}`}>
           <section className="h-dvh flex justify-center items-center w-screen ">
             <div>
-            <LetterPullup words={"building websites"} delay={0.015} className=" !text-[8vw] uppercase text-[#9B9E9B] heading"/>
-            <LetterPullup words={"with latest technology"} delay={0.015} className=" !text-[6vw] uppercase text-[#212321] tracking-normal"/>
+            <LetterPullup words={"building websites"} className=" !text-[8vw] uppercase text-[#9B9E9B] heading font-1 font-bold"/>
+            <LetterPullup words={"with latest technology"} className=" !text-[6vw] uppercase text-[#212321] tracking-normal font-1 font-bold"/>
             </div>
           </section>
         </div>
         <div className={`${styles.panel} min-w-[100vw] flex gap-20`}>
-          <CardContainer className="inter-var">
+          <CardContainer className="inter-var pointer">
             <CardBody className="bg-gray-50 relative group/card  dark:hover:shadow-2xl dark:hover:shadow-emerald-500/[0.1] dark:bg-black dark:border-white/[0.2] border-black/[0.1] w-auto sm:w-[30rem] h-auto rounded-xl p-10 border  ">
               <CardItem
                 translateZ="50"
@@ -137,7 +137,7 @@ export default function Scene() {
             </CardBody>
           </CardContainer>
 
-          <CardContainer className="inter-var">
+          <CardContainer className="inter-var pointer">
             <CardBody className="bg-gray-50 relative group/card  dark:hover:shadow-2xl dark:hover:shadow-emerald-500/[0.1] dark:bg-black dark:border-white/[0.2] border-black/[0.1] w-auto sm:w-[30rem] h-auto rounded-xl p-10 border  ">
               <CardItem
                 translateZ="50"
@@ -170,18 +170,18 @@ export default function Scene() {
         </div>
 
         <div className={`${styles.panel}  min-w-[100vw]`}>
-          <div className="font-bold flex flex-col items-center justify-center ">
-            <h1 className="text-[7vw] uppercase text-[#9B9E9B] heading text-center tracking-[-0.02em] drop-shadow-sm md:leading-[5rem] font-bold">
-              Creating cool websites
+          <div className="font-bold flex flex-col items-center justify-center gap-4">
+            <h1 className="text-[8vw] uppercase text-[#9B9E9B] heading text-center tracking-[-0.02em] drop-shadow-sm md:leading-[5rem] font-bold font-1">
+              Creating websites
             </h1>
-            <h1 className="text-[6vw] uppercase text-[#212321] text-center drop-shadow-sm md:leading-[5rem] font-bold">
-              with leatest Animations
+            <h1 className="text-[7vw] uppercase text-[#212321] text-center drop-shadow-sm md:leading-[5rem] font-bold font-1">
+              with cool Animations
             </h1>
           </div>
         </div>
 
         <div className={`${styles.panel}  min-w-[100vw] gap-24`}>
-          <CardContainer className="inter-var">
+          <CardContainer className="inter-var pointer">
             <CardBody className="bg-gray-50 relative group/card  dark:hover:shadow-2xl dark:hover:shadow-emerald-500/[0.1] dark:bg-black dark:border-white/[0.2] border-black/[0.1] w-auto sm:w-[30rem] h-auto rounded-xl p-10 border  ">
               <CardItem
                 translateZ="50"
@@ -212,7 +212,7 @@ export default function Scene() {
             </CardBody>
           </CardContainer>
 
-          <CardContainer className="inter-var">
+          <CardContainer className="inter-var pointer">
             <CardBody className="bg-gray-50 relative group/card  dark:hover:shadow-2xl dark:hover:shadow-emerald-500/[0.1] dark:bg-black dark:border-white/[0.2] border-black/[0.1] w-auto sm:w-[30rem] h-auto rounded-xl p-10 border  ">
               <CardItem
                 translateZ="50"

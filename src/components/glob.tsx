@@ -1,6 +1,5 @@
 "use client";
 import React from "react";
-import { motion } from "framer-motion";
 import dynamic from "next/dynamic";
 
 const World = dynamic(() => import("@/components/ui/globe").then((m) => m.World), {
@@ -12,21 +11,21 @@ export function GlobeDemo() {
     pointSize: 4,
     globeColor: "#062056",
     showAtmosphere: true,
-    atmosphereColor: "#FFFFFF",
+    atmosphereColor: "#062056",
     atmosphereAltitude: 0.1,
     emissive: "#062056",
-    emissiveIntensity: 0.1,
-    shininess: 0.9,
+    emissiveIntensity: 0.2,
+    shininess: 3,
     polygonColor: "rgba(255,255,255,0.7)",
     ambientLight: "#38bdf8",
     directionalLeftLight: "#ffffff",
     directionalTopLight: "#ffffff",
     pointLight: "#ffffff",
     arcTime: 1000,
-    arcLength: 0.9,
-    rings: 1,
-    maxRings: 3,
-    initialPosition: { lat: 22.3193, lng: 114.1694 },
+    arcLength: 0.7,
+    rings: 2,
+    maxRings: 4,
+    initialPosition: { lat: 22.3193, lng: 220.1694 },
     autoRotate: true,
     autoRotateSpeed: 0.5,
   };
