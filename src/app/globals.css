@@ -50,3 +50,14 @@ html {
 ::-webkit-scrollbar{
   width: 0px;
 }
+.con-1:hover svg, .con-1:hover img{
+  transform: scale(1.1);
+}
+
+.con-2:hover svg, .con-2:hover img {
+  transform: scale(1.1);
+}
+
+button:hover i{
+  transform: rotate(0);
+}

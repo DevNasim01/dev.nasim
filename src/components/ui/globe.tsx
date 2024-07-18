@@ -14,8 +14,8 @@ declare module "@react-three/fiber" {
 extend({ ThreeGlobe });
 
 const RING_PROPAGATION_SPEED = 4;
-const aspect = 2;
-const cameraZ = 380;
+const aspect = 1;
+const cameraZ = 400;
 
 type Position = {
   order: number;

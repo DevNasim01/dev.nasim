@@ -38,7 +38,7 @@ export function Tools() {
             <img
               src="/git.svg"
               alt="Git"
-              className="h-10 w-10 border-r-2 px-1"
+              className="h-[3vw] w-[3.2vw] border-r-2 px-1"
             />
             <p className="font-mono capitalize text-sm">Git</p>
           </Circle>
@@ -47,7 +47,7 @@ export function Tools() {
             <img
               src="/vscode.svg"
               alt="vsCode"
-              className="h-10 w-10 border-r-2 px-1"
+              className="h-[3vw] w-[3.2vw] border-r-2 px-1"
             />
             <p className="font-mono text-sm">vsCode</p>
           </Circle>
@@ -56,7 +56,7 @@ export function Tools() {
             <img
               src="/vercel.svg"
               alt="Vercel"
-              className="h-10 w-10 border-r-2 px-1"
+              className="h-[3vw] w-[3.2vw] border-r-2 px-1"
             />
             <p className="font-mono capitalize text-sm">Vercel</p>
           </Circle>
@@ -65,7 +65,7 @@ export function Tools() {
             <img
               src="/vim.svg"
               alt="Vim"
-              className="h-10 w-10 border-r-2 px-1"
+              className="h-[3vw] w-[3.2vw] border-r-2 px-1"
             />
             <p className="font-mono capitalize text-sm">Vim</p>
           </Circle>
@@ -74,7 +74,7 @@ export function Tools() {
             <img
               src="/intellij.svg"
               alt="IntelliJ"
-              className="h-10 w-10 border-r-2 px-1"
+              className="h-[3vw] w-[3.2vw] border-r-2 px-1"
             />
             <p className="font-mono capitalize text-sm">IntelliJ</p>
           </Circle>

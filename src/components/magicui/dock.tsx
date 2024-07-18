@@ -15,7 +15,7 @@ const DEFAULT_MAGNIFICATION = 60;
 const DEFAULT_DISTANCE = 140;
 
 const dockVariants = cva(
-  "w-max h-[58px] p-2 flex items-end gap-4 rounded-2xl border dark:border-[#707070]",
+  "w-max h-[58px] p-2 flex items-end gap-3 rounded-2xl border dark:border-[#707070]",
 );
 
 const Dock = React.forwardRef<HTMLDivElement, DockProps>(
@@ -101,7 +101,7 @@ const DockIcon = ({
       ref={ref}
       style={{ width }}
       className={cn(
-        "flex aspect-square pointer items-center justify-center rounded-full bg-neutral-400/40",
+        "flex aspect-square pointer items-center justify-center rounded-full bg-neutral-400/40 ",
         className,
       )}
       {...props}

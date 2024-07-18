@@ -75,8 +75,8 @@ export default function Courser() {
         className="fixed z-50 pointer-events-none"
         ref={outerRef}
         style={{
-          width: '35px',
-          height: '35px',
+          width: '2.5vw',
+          height: '2.5vw',
           border: '1.5px solid black',
           borderRadius: '50%',
         }}
@@ -86,8 +86,8 @@ export default function Courser() {
         className="fixed z-50 pointer-events-none bg-red-300"
         ref={innerRef}
         style={{
-          width: '10px',
-          height: '10px',
+          width: '0.6vw',
+          height: '0.6vw',
           borderRadius: '50%',
         }}
       ></div>

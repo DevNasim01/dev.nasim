@@ -9,6 +9,7 @@ interface LetterPullupProps {
   words: string;
   stagger?: number;
   duration?: number;
+  centered?: boolean;
 }
 
 const LetterPullup: React.FC<LetterPullupProps> = ({
@@ -16,6 +17,7 @@ const LetterPullup: React.FC<LetterPullupProps> = ({
   words,
   stagger = 0.03,
   duration = 0.7,
+  centered = false, 
 }) => {
   const letters = words.split("");
   const letterRefs = useRef<(HTMLHeadingElement | null)[]>([]);
@@ -53,7 +55,7 @@ const LetterPullup: React.FC<LetterPullupProps> = ({
   };
 
   return (
-    <div ref={ref} className="flex overflow-hidden py-1">
+    <div ref={ref} className={`flex overflow-hidden py-1 ${centered && 'justify-center'}`}>
       {letters.map((letter, i) => (
         <motion.h1
           key={i}

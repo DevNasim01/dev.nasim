@@ -9,11 +9,13 @@ gsap.registerPlugin(ScrollTrigger);
 interface AnimatedLineProps {
   color?: string;
   height?: number;
+  padding?: boolean;
 }
 
 const AnimatedLine: React.FC<AnimatedLineProps> = ({
   color = "black",
   height = 2,
+  padding = true,
 }) => {
   const lineRef = useRef<SVGLineElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -43,7 +45,7 @@ const AnimatedLine: React.FC<AnimatedLineProps> = ({
   });
 
   return (
-    <div ref={containerRef} style={{ width: "100%" }} className="px-[8vw]">
+    <div ref={containerRef} style={{ width: "100%" }} className={`${padding && 'px-[8vw]'}`}>
       <svg width="100%" height={height}>
         <line
           ref={lineRef}

@@ -106,7 +106,7 @@ const MagicContainer = ({ children, className }: MagicContainerProps) => {
   };
 
   return (
-    <div className={cn("h-full w-full", className)} ref={containerRef}>
+    <div className={cn("h-full w-full relative", className)} ref={containerRef}>
       {children}
     </div>
   );
@@ -199,7 +199,7 @@ const MagicCard: React.FC<MagicCardProps> = ({
         } as CSSProperties
       }
       className={cn(
-        "relative z-0 h-full w-full rounded-2xl p-6 border-transparent",
+        "relative z-0 h-full w-full rounded-2xl border-transparent",
         "bg-transparent dark:bg-gray-700",
         "bg-[radial-gradient(var(--mask-size)_circle_at_var(--mouse-x)_var(--mouse-y),var(--spotlight-color),transparent_100%)]",
         className,

@@ -1,6 +1,5 @@
 "use client";
 import { useScroll, useTransform, motion } from "framer-motion";
-import Image from "next/image";
 import { useRef } from "react";
 
 const textData = [
@@ -31,7 +30,7 @@ export default function TextParallex() {
 
   return (
     <main className="overflow-hidden pt-5 pb-20">
-      <div ref={container}>
+      <div ref={container} className="relative">
         {textData.slice(0, -1).map((item, index) => (
           <Slide
             key={index}
