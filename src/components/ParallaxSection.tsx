@@ -50,7 +50,7 @@ const ParallaxOverlap = () => {
     <>
       <section
         ref={container}
-        className="section1 min-h-dvh bg-[#535852] py-[18vw] relative flex flex-col justify-center items-center"
+        className="section1 min-h-dvh bg-[#535852] py-[12vw] relative flex flex-col justify-center items-center"
       >
         <div className="w-3/4 flex h-[95vh]" ref={sectionsContainerRef}>
           <div className="h-full w-full flex justify-center items-start mt-[10vw] relative">
@@ -61,6 +61,21 @@ const ParallaxOverlap = () => {
                 className="h-[120%] w-full object-cover pointer absolute top-0 left-0 parallax-content"
               />
             </div>
+
+            <h1 className="absolute bottom-0 left-0 z-50">
+            <LetterPullup
+              words="INSPIRED BY"
+              className="text-white font-bold text-[12.5vw] leading-none"
+              stagger={0.04}
+              duration={0.5}
+            />
+            <LetterPullup
+              words="NATURE"
+              className="text-white font-bold text-[12.5vw] relative -top-5"
+              stagger={0.04}
+              duration={0.5}
+            />
+          </h1>
           </div>
 
           <div className="h-full w-full relative overflow-hidden rounded-3xl">
@@ -70,21 +85,6 @@ const ParallaxOverlap = () => {
               className="h-[120%] w-full pointer absolute top-0 left-0 parallax-content aspect-square"
             />
           </div>
-
-          <h1 className="absolute bottom-[34vw] left-[14vw] z-50">
-            <LetterPullup
-              words="INSPIRED BY"
-              className="text-white font-bold text-[12.5vw] leading-none"
-              stagger={0.015}
-              duration={0.8}
-            />
-            <LetterPullup
-              words="NATURE"
-              className="text-white font-bold text-[12.5vw] relative -top-5 left-20"
-              stagger={0.015}
-              duration={0.8}
-            />
-          </h1>
         </div>
 
         <div className="w-[35%] mt-[24vw]">
@@ -93,11 +93,12 @@ const ParallaxOverlap = () => {
             className="text-white text-[1.2vw]"
           />
         </div>
+
+        
       </section>
 
       <motion.div
-        className="h-full w-full rounded-t-3xl relative -top-[2vw] bg-[#FFFFFF]"
-        style={{ y: overlap }}
+        className="h-full w-full rounded-t-3xl"
       >
         <Project />
 

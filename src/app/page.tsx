@@ -1,5 +1,6 @@
 import AnimatedLine from "@/components/AnimatedLine";
 import Button from "@/components/button";
+import Footer from "@/components/footer";
 import LetterPullup from "@/components/LetterPullup";
 import Loader from "@/components/loader";
 import { Dock, DockIcon } from "@/components/magicui/dock";

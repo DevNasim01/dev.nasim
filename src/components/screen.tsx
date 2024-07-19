@@ -93,8 +93,8 @@ export default function Scene() {
   });
 
   return (
-    <div className="App" ref={component}>
-      <div ref={slider} className={`${styles.container} bg-[#7A7D79] relative`}>
+    <div className="App overflow-hidden" ref={component}>
+      <div ref={slider} className={`${styles.container} bg-[#7A7D79] relative overflow-hidden`}>
         <div className={`${styles.panel}`}>
           <section className="h-dvh flex justify-center items-center w-screen ">
             <div className="flex flex-col items-center justify-center">

@@ -4,21 +4,21 @@ import { useEffect } from 'react';
 
 export default function SmoothScroll({children}: any) {
 
-  // useEffect(() => {
-  //   const preventRightClick = (e: MouseEvent) => {
-  //     e.preventDefault();
-  //   };
+  useEffect(() => {
+    const preventRightClick = (e: MouseEvent) => {
+      e.preventDefault();
+    };
 
-  //   document.addEventListener('contextmenu', preventRightClick);
+    document.addEventListener('contextmenu', preventRightClick);
 
-  //   return () => {
-  //     document.removeEventListener('contextmenu', preventRightClick);
-  //   };
-  // }, []); 
+    return () => {
+      document.removeEventListener('contextmenu', preventRightClick);
+    };
+  }, []); 
 
   return (
     <ReactLenis root options={{
-        lerp: 0.04
+        lerp: 0.03
     }}>
       {children}
     </ReactLenis>
