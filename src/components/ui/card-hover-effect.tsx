@@ -1,0 +1,142 @@
+import { cn } from "@/lib/utils";
+import { AnimatePresence, motion } from "framer-motion";
+import { useState } from "react";
+import Button from "../button";
+import AnimatedLine from "../AnimatedLine";
+
+export const projects = [
+  {
+    title: "Colors",
+    description:
+      "A color palette generator application allows you to create different and wonderful colors for your projects. Easily obtain hex codes for every color generated. Perfect for designers and developers looking to enhance their applications with beautiful and cohesive color schemes.",
+    link: "https://colors-ten-beta.vercel.app/",
+    github: "https://github.com/DevNasim01/Colors.git",
+  },
+  {
+    title: "NextIn",
+    description:
+      "NextIn: A sleek and innovative website that goes beyond traditional web design. Harness the power of animation to bring your site to life and captivate your audience with engaging and dynamic visual experiences.",
+    link: "https://devnasim01.github.io/NEXTin/",
+    github: "https://github.com/DevNasim01/NEXTin.git",
+  },
+  {
+    title: "getContact",
+    description:
+      "A contact management app stores phone numbers and emails, streamlining communication with both common and personal contacts. It offers separate sections for organizing personal and professional contacts, making it easy to manage and access your network.",
+    link: "https://contact-4gatofs17-sk-nasims-projects.vercel.app/",
+    github: "https://github.com/DevNasim01/Contact-App.git",
+  },
+];
+
+export const HoverEffect = ({ className }: { className?: string }) => {
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+
+  return (
+    <div className={cn("flex py-10 h-full w-full px-[3vw]", className)}>
+      {projects.map((project, index) => (
+        <div
+          key={index}
+          className="relative group block p-2 h-full w-full"
+          onMouseEnter={() => setHoveredIndex(index)}
+          onMouseLeave={() => setHoveredIndex(null)}
+        >
+          <AnimatePresence>
+            {hoveredIndex === index && (
+              <motion.span
+                className="absolute inset-0 h-full w-full bg-[#273B52] dark:bg-slate-800/[0.8] block rounded-3xl"
+                layoutId="hoverBackground"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1, transition: { duration: 0.15 } }}
+                exit={{ opacity: 0, transition: { duration: 0.15, delay: 0.2 } }}
+              />
+            )}
+          </AnimatePresence>
+          <Card project={project}>
+            <CardTitle>{project.title}</CardTitle>
+            <CardDescription>{project.description}</CardDescription>
+          </Card>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+export const Card = ({
+  className,
+  children,
+  project,
+}: {
+  className?: string;
+  children: React.ReactNode;
+  project: typeof projects[0];
+}) => {
+  const [isButtonHovered, setIsButtonHovered] = useState(false);
+  return (
+    <div
+      className={cn(
+        "rounded-2xl h-full w-full p-4 overflow-hidden border-2 border-[#273B52] hover:border-[#F5F5F5] relative z-20 group transition-colors duration-150",
+        className
+      )}
+    >
+      <div className="flex w-full p-4 justify-end gap-[1vw] h-full items-end group absolute top-0 left-0 z-40">
+        <Button
+          text="Live link"
+          className="group-hover:text-[#273B52] group-hover:border-[#F5F5F5] bg-transparent"
+          innerDiv="bg-[#F5F5F5]"
+          duration={0.8}
+          parent
+          href={project.link}
+        />
+        <Button
+          text="Github"
+          className={`group-hover:border-[#F5F5F5] ${isButtonHovered ? 'text-[#273B52]' : 'group-hover:text-white'}`}
+          innerDiv="bg-[#F5F5F5]"
+          setIsButtonHovered={setIsButtonHovered}
+          href={project.github}
+        />
+      </div>
+      <div className="relative z-30 flex flex-col h-full w-full gap-[2vw]">
+        {children}
+      </div>
+    </div>
+  );
+};
+
+export const CardTitle = ({
+  className,
+  children,
+}: {
+  className?: string;
+  children: React.ReactNode;
+}) => {
+  return (
+    <h4
+      className={cn(
+        "text-[#273B52] font-bold text-[4vw] w-[70%] leading-tight font-1 group-hover:text-[#F5F5F5] transition-colors duration-150",
+        className
+      )}
+    >
+      {children}
+      <AnimatedLine padding={false} color="#273B52" />
+    </h4>
+  );
+};
+
+export const CardDescription = ({
+  className,
+  children,
+}: {
+  className?: string;
+  children: React.ReactNode;
+}) => {
+  return (
+    <p
+      className={cn(
+        "text-zinc-900 font-semibold group-hover:text-[#F5F5F5] tracking-wide leading-relaxed text-[1.25vw] !h-full font-2 transition-colors duration-150",
+        className
+      )}
+    >
+      {children}
+    </p>
+  );
+};

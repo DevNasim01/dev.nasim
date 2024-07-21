@@ -7,6 +7,7 @@ import gsap from "gsap";
 import Button from "./button";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { HoverEffect } from "./ui/card-hover-effect";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -41,7 +42,8 @@ export default function Project() {
   });
   return (
     <>
-      <div className="w-full flex justify-center flex-col overflow-hidden items-center text-center gap-[1.4vw]">
+      <div className="w-full flex justify-center flex-col overflow-hidden items-center text-center gap-[1vw] z-20"
+      >
         <div className="mt-[10vw]">
           <LetterPullup
             words="FEATURED"
@@ -61,18 +63,18 @@ export default function Project() {
           />
         </div>
 
-        <Button text="discover all projects" />
+        <Button text="discover all projects" className="hover:text-[#F5F5F5] mt-[2vw]" href="https://github.com/DevNasim01?tab=repositories" />
       </div>
 
-      <section className="h-[50dvh] w-full bg-slate-500 flex justify-center items-center mt-[5vw]">
-          <p className="font-1 text-[2vw]">Some design to show my projects</p>
+      <section className="w-full my-[6vw] h-[75dvh]">
+        <HoverEffect/>
       </section>
 
       <section
-        className="w-full rounded-t-3xl my-[5vw] px-[3vw] flex gap-[1.5vw] relative"
+        className="w-full rounded-t-3xl mt-[2vw] mb-[5vw] px-[3vw] flex gap-[1.5vw] relative"
         ref={sectionsContainerRef}
       >
-        <div className="h-dvh w-full overflow-hidden  relative rounded-3xl ">
+        <div className="h-dvh w-full overflow-hidden  relative rounded-xl ">
           <img
             src="/pr-1.jpg"
             alt=""
@@ -81,7 +83,7 @@ export default function Project() {
         </div>
 
         <div className="h-dvh w-full flex flex-col gap-[1.5vw]">
-          <div className="h-full w-full overflow-hidden  relative rounded-3xl ">
+          <div className="h-full w-full overflow-hidden  relative rounded-xl ">
             <img
               src="/p-1.jpg"
               alt=""
@@ -89,7 +91,7 @@ export default function Project() {
             />
           </div>
 
-          <div className="h-full w-full overflow-hidden  relative rounded-3xl ">
+          <div className="h-full w-full overflow-hidden  relative rounded-xl ">
             <img
               src="/p-3.jpg"
               alt=""

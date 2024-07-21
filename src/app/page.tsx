@@ -17,6 +17,7 @@ import { LinkPreview } from "@/components/ui/link-preview";
 import { TracingBeam } from "@/components/ui/tracing-beam";
 import { WobbleCard } from "@/components/ui/wobble-card";
 import WordPullup from "@/components/wordPullup";
+import Project from "@/components/projects";
 
 export default function Home() {
   const words = ["Versatile", "Safe", "Scalable", "Fast"];
@@ -25,7 +26,7 @@ export default function Home() {
   return (
     <>
       {/* <Loader time={5} /> */}
-      <section className="h-dvh bg-transparent w-full">
+      <section className="h-screen bg-transparent w-full relative">
         <Particles
           className="absolute inset-0"
           quantity={50}
@@ -34,12 +35,11 @@ export default function Home() {
           size={0.7}
           refresh={true}
         />
-
         <Parallax />
       </section>
       <AnimatedLine />
       {/* Second page------------------------------- */}
-      <section className="h-dvh w-full flex bg-transparent">
+      <section className="h-screen w-full flex bg-transparent">
         <div className="h-full w-[80%] flex items-center justify-center">
           <div className="h-1/2 w-1/2 relative">
             <WobbleCard containerClassName="h-full w-full pointer bg-transparent drop-shadow-2xl ">
@@ -80,21 +80,21 @@ export default function Home() {
           />
 
           <div className="flex gap-[2vw] items-center w-full justify-between flex-row-reverse">
-          <Dock>
-            <DockIcon>
-              <i className="fa-brands fa-github"></i>
-            </DockIcon>
+            <Dock>
+              <DockIcon>
+                <i className="fa-brands fa-github"></i>
+              </DockIcon>
 
-            <DockIcon>
-              <i className="fa-brands fa-linkedin"></i>
-            </DockIcon>
+              <DockIcon>
+                <i className="fa-brands fa-linkedin"></i>
+              </DockIcon>
 
-            <DockIcon>
-              <i className="fa-brands fa-instagram"></i>
-            </DockIcon>
-          </Dock>
-          
-          <Button text="more about me"/>
+              <DockIcon>
+                <i className="fa-brands fa-instagram"></i>
+              </DockIcon>
+            </Dock>
+
+            <Button text="more about me" href="" />
           </div>
         </div>
       </section>
@@ -102,8 +102,7 @@ export default function Home() {
       <AnimatedLine />
       {/* Third page -------------------------------------------------------- */}
 
-      <section className="min-h-dvh w-full px-28 relative">
-        {/* <RadialGradient type="circle" size={size} origin="bottom right" from="#0e056d" to="#F6F5F2" className="h-full w-full transition-all duration-1000" /> */}
+      <section className="min-h-screen w-full px-28 relative">
         <div className="py-[4vw]">
           <LetterPullup
             words="Languages and Frameworks"
@@ -154,6 +153,9 @@ export default function Home() {
       <Scene />
 
       <ParallaxSection />
+      <Project />
+
+      <Footer />
     </>
   );
 }
