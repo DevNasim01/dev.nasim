@@ -128,7 +128,7 @@ export default function Scene() {
             gsap
           </h4>
           <p className="w-[80%] font-2 text-right pt-1 text-[1.5vw] leading-snug font-medium text-[#9B9E9B]">
-          GSAP (GreenSock Animation Platform) is a JavaScript library for high-performance animations, supporting various effects like tweens and timelines. It's known for smooth, reliable animations and broad browser compatibility.
+          GSAP (GreenSock Animation Platform) is a JavaScript library for high-performance animations, supporting various effects like tweens and timelines. It&apos;s known for smooth, reliable animations and broad browser compatibility.
           </p>
           <Button text="Learn more" className="mt-4 border-[#F5F5F5] text-[#F5F5F5] group-hover:text-black" innerDiv="bg-[#F5F5F5]" parent href="https://gsap.com/"/>
           <div className="absolute bottom-[1vw] -left-[0.5vw] h-[45%] w-[45%]">

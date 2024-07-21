@@ -57,7 +57,7 @@ export default function Project() {
 
         <div className="w-[35%] text-[#273B52]">
           <WordPullup
-            text="Learn more about the projects I've successfully builded with latest teachnology and featurs."
+            text="Learn more about the projects I&apos;ve successfully builded with latest teachnology and featurs."
             className="!text-center text-[1.5vw]"
             centered
           />
