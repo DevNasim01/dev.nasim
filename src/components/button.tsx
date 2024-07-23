@@ -67,7 +67,7 @@ const Button = forwardRef<HTMLAnchorElement, ButtonProps>(({
       rel="nonoopener noreferrer"
       ref={buttonRef}
       className={cn(
-        "px-[1.5vw] py-[0.8vw] rounded-md text-[1.1vw] text-[#273B52] border border-[#273B52] relative overflow-hidden transition-colors duration-[500ms] cursor-none pointer flex items-center gap-2 font-2 font-bold tracking-wide button",
+        "px-[1.5vw] py-[0.8vw] rounded-md text-[1.1vw] text-[#273B52] border border-[#273B52] relative overflow-hidden transition-colors duration-[500ms] cursor-none flex items-center gap-2 font-2 font-bold tracking-wide button",
         className
       )}
       onMouseEnter={!parent ? handleMouseEnter : undefined}

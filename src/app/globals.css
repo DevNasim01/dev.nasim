@@ -95,3 +95,9 @@ html.lenis, html.lenis body {
   background-image: url('/p-1.jpg');
   background-size: cover;
 } */
+.wp i{
+  transition: all 300ms ease-in-out;
+}
+.wp:hover i{
+  transform: scale(1.4);
+}

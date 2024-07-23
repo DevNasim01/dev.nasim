@@ -1,6 +1,5 @@
 "use client";
 import { gsap } from 'gsap';
-import RadialGradient from './magicui/radial-gradient';
 import { useGSAP } from '@gsap/react';
 interface Loader {
   time: number;
@@ -37,7 +36,6 @@ const Loader: React.FC<Loader> = ({ time }) => {
   return (
     <main className="absolute h-screen w-full bg-red-500 z-10 loader-main">
       <section className="flex h-full w-full justify-center items-center loader-section">
-      <RadialGradient />
         <l-quantum size="100" speed="2.15" color="black"></l-quantum>
       </section>
     </main>

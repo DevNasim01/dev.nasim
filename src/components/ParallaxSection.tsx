@@ -7,6 +7,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import Footer from "./footer";
 import Lenis from "lenis";
+import AnimatedLine from "./AnimatedLine";
 
 const ParallaxOverlap = () => {
   const sectionsContainerRef = useRef<HTMLDivElement | null>(null);
@@ -45,7 +46,7 @@ const ParallaxOverlap = () => {
     <>
       <section
         ref={container}
-        className="section1 min-h-dvh bg-[#7A7D79] py-[12vw] relative flex flex-col justify-center -top-1 items-center overflow-hidden"
+        className="section1 bg-[#212321] pb-[12vw] pt-[5vw] relative flex flex-col justify-center -top-1 items-center overflow-hidden pointer-org"
       >
         <div className="w-3/4 flex h-[95vh]" ref={sectionsContainerRef}>
           <div className="h-full w-full flex justify-center items-start mt-[10vw] relative">
@@ -53,22 +54,22 @@ const ParallaxOverlap = () => {
               <img
                 src="/img-3.jpg"
                 alt="img"
-                className="h-[120%] w-full object-cover pointer absolute top-0 left-0 parallax-content"
+                className="h-[120%] w-full object-cover pointer-inner-none absolute top-0 left-0 parallax-content"
               />
             </div>
 
-            <h1 className="absolute bottom-0 left-0 z-50">
+            <h1 className="absolute bottom-0 left-0 z-10">
               <LetterPullup
-                words="INSPIRED BY"
-                className="text-white font-bold text-[12.5vw] leading-none"
-                stagger={0.04}
-                duration={0.5}
+                words="Develop with"
+                className="text-[#DDDDDD] font-bold text-[12vw] leading-none uppercase"
+                stagger={0.02}
+               
               />
               <LetterPullup
-                words="NATURE"
-                className="text-white font-bold text-[12.5vw] relative -top-5"
-                stagger={0.04}
-                duration={0.5}
+                words="Passion"
+                className="text-[#DDDDDD] font-bold text-[12vw] relative -top-5 uppercase"
+                stagger={0.02}
+               
               />
             </h1>
           </div>
@@ -77,15 +78,17 @@ const ParallaxOverlap = () => {
             <img
               src="/img-4.jpg"
               alt="img"
-              className="h-[120%] w-full pointer absolute top-0 left-0 parallax-content aspect-square"
+              className="h-[120%] w-full pointer-inner-none absolute top-0 left-0 parallax-content aspect-square"
             />
           </div>
         </div>
-
-        <div className="w-[35%] mt-[24vw]">
+        <div className="mt-[18vw] w-full">
+        <AnimatedLine color="#FE5D2F"/>
+        </div>
+        <div className="w-[45%] mt-[8vw]">
           <WordPullup
-            text="Lorem ipsum dolor sit amet consectetur, adipisicing elit. Explicabo consequatur deleniti ducimus hic saepe id, nostrum beatae fugit ea vitae molestias officia nesciunt voluptatem libero? Facere alias fuga atque voluptatibus."
-            className="text-white text-[1.2vw]"
+            text="Building software is more than just a job. it&apos;s a craft that I approach with enthusiasm and dedication. Every line of code is written with a commitment to excellence, ensuring that each project is not only functional but also elegant and efficient. My goal is to create digital experiences that resonate with users and stand the test of time, reflecting the passion and care that goes into every aspect of development."
+            className="text-[#DDDDDD] text-[1.2vw]"
           />
         </div>
       </section>

@@ -16,8 +16,8 @@ export default function Courser() {
     if (!inner || !outer) return;
 
     // Create GSAP quickTo functions for the outer element to move it smoothly
-    const outerXTo = gsap.quickTo(outer, "x", { duration: 0.8, ease: "power3" });
-    const outerYTo = gsap.quickTo(outer, "y", { duration: 0.8, ease: "power3" });
+    const outerXTo = gsap.quickTo(outer, "x", { duration: 1, ease: "power3" });
+    const outerYTo = gsap.quickTo(outer, "y", { duration: 1, ease: "power3" });
 
     // Event handler for mouse move
     const handleMouseMove = (e: MouseEvent) => {
@@ -30,28 +30,57 @@ export default function Courser() {
     };
 
     // Event handler for mouse enter on .pointer elements
-    const handleMouseEnter = () => {
-      gsap.to(inner, { scale: 4, duration: 0.3, ease: "power3" });
-      gsap.to(outer, { scale: 0, duration: 0.3, ease: "power3" });
+    const handleMouseEnter = (e: MouseEvent) => {
+      const target = e.target as HTMLElement;
+      if (target.classList.contains("pointer")) {
+        gsap.to(inner, { scale: 22, duration: 0.6, ease: "power3" });
+        gsap.to(outer, { scale: 0, duration: 0.6, ease: "power3" });
+      } else if (target.classList.contains("pointer-none")) {
+        gsap.to(inner, { scale: 0, duration: 0.6, ease: "power3" });
+        gsap.to(outer, { scale: 0, duration: 0.6, ease: "power3" });
+      } else if (target.classList.contains("pointer-white")) {
+        gsap.to(inner, { backgroundColor: '#F5F5F5', scale: 20, duration: 0.6, ease: "power3" });
+        gsap.to(outer, { scale: 0, duration: 0.6, ease: "power3" });
+      } else if (target.classList.contains("pointer-inner-none")) {
+        gsap.to(inner, { scale: 0, duration: 0.6, ease: "power3" });
+        gsap.to(outer, { zIndex: 100, scale: 4, duration: 0.6, ease: "power3" });
+      } else if (target.classList.contains("pointer-org")) {
+        gsap.to(inner, { backgroundColor: '#FE5D2F' });
+        gsap.to(outer, { borderColor: '#FE5D2F' });
+      } else if (target.classList.contains("pointer-inner-none-2")) {
+        gsap.to(inner, { scale: 0, duration: 0.6, ease: "power3" });
+        gsap.to(outer, { zIndex: 100, scale: 3, duration: 0.6, ease: "power3"});
+      }
+      // Add more conditions here for different classes and their respective animations
     };
 
     // Event handler for mouse leave on .pointer elements
-    const handleMouseLeave = () => {
-      gsap.to(inner, { scale: 1, duration: 0.3, ease: "power3" });
-      gsap.to(outer, { scale: 1, duration: 0.3, ease: "power3" });
+    const handleMouseLeave = (e: MouseEvent) => {
+      const target = e.target as HTMLElement;
+      if (target.classList.contains("pointer") || target.classList.contains("pointer-none") || target.classList.contains("pointer-inner-none") || target.classList.contains("pointer-inner-none-2")) {
+        gsap.to(inner, { scale: 1, duration: 0.6, ease: "power3" });
+        gsap.to(outer, { scale: 1, duration: 0.6, ease: "power3" });
+      }  else if (target.classList.contains("pointer-white")) {
+        gsap.to(inner, { backgroundColor: '#273B52', scale: 1, duration: 0.6, ease: "power3" });
+        gsap.to(outer, { scale: 1, duration: 0.6, ease: "power3" });
+      } else if (target.classList.contains("pointer-org")) {
+        gsap.to(inner, { backgroundColor: '#273B52' });
+        gsap.to(outer, { borderColor: '#212321' });
+      } 
+      // Add more conditions here if different classes require different leave animations
     };
 
-    // Add event listeners for elements with the .pointer class
-    const addPointerListeners = () => {
-      document.querySelectorAll<HTMLElement>('.pointer').forEach(el => {
+    // Add event listeners for elements with the .pointer and .pointer-none classes
+    const addListeners = () => {
+      document.querySelectorAll<HTMLElement>('.pointer, .pointer-none, .pointer-white, .pointer-inner-none, .pointer-org, .pointer-inner-none-2').forEach(el => {
         el.addEventListener('mouseenter', handleMouseEnter);
         el.addEventListener('mouseleave', handleMouseLeave);
       });
     };
 
-    // Remove event listeners for elements with the .pointer class
-    const removePointerListeners = () => {
-      document.querySelectorAll<HTMLElement>('.pointer').forEach(el => {
+    // Remove event listeners for elements with the .pointer and .pointer-none classes
+    const removeListeners = () => {
+      document.querySelectorAll<HTMLElement>('.pointer, .pointer-none, .pointer-white, .pointer-inner-none, .pointer-org, .pointer-inner-none-2').forEach(el => {
         el.removeEventListener('mouseenter', handleMouseEnter);
         el.removeEventListener('mouseleave', handleMouseLeave);
       });
@@ -59,14 +88,14 @@ export default function Courser() {
 
     // Add the mousemove event listener to the window
     window.addEventListener("mousemove", handleMouseMove);
-    addPointerListeners();
+    addListeners();
 
     // Cleanup the event listeners on component unmount
     return () => {
       window.removeEventListener("mousemove", handleMouseMove);
-      removePointerListeners();
+      removeListeners();
     };
-  })
+  });
 
   return (
     <div>
@@ -75,19 +104,19 @@ export default function Courser() {
         className="fixed z-50 pointer-events-none"
         ref={outerRef}
         style={{
-          width: '2.5vw',
-          height: '2.5vw',
-          border: '1.5px solid black',
+          width: '2vw',
+          height: '2vw',
+          border: '1.2px solid #212321',
           borderRadius: '50%',
         }}
       ></div>
       {/* Inner element that follows the mouse pointer exactly */}
       <div
-        className="fixed z-50 pointer-events-none bg-red-300"
+        className="fixed z-50 pointer-events-none bg-[#273B52] mix-blend-difference"
         ref={innerRef}
         style={{
-          width: '0.6vw',
-          height: '0.6vw',
+          width: '0.4vw',
+          height: '0.4vw',
           borderRadius: '50%',
         }}
       ></div>

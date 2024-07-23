@@ -5,8 +5,7 @@ import LetterPullup from "@/components/LetterPullup";
 import Loader from "@/components/loader";
 import { Dock, DockIcon } from "@/components/magicui/dock";
 import Particles from "@/components/magicui/particles";
-import ShineBorder from "@/components/magicui/shine-border";
-import Parallax from "@/components/Parallax";
+import Parallax from "@/components/landingPage";
 import ParallaxSection from "@/components/ParallaxSection";
 import Scene from "@/components/screen";
 import Skills from "@/components/skills-icon";
@@ -60,8 +59,8 @@ export default function Home() {
             className="text-[1.2vw] tracking-wide leading-snug drop-shadow-sm text-justify"
           />
           <div className="flex pl-10 text-[2vw] items-center gap-5">
-            <LinkPreview url="https://www.nit.ac.in/" className="cursor-none">
-              <div className="bg-neutral-400/40 rounded-full p-[1.2vw] aspect-square flex items-center justify-center text-[1.6vw] pointer">
+            <LinkPreview url="https://www.nit.ac.in/" className="cursor-none  pointer-none">
+              <div className="bg-neutral-400/40 rounded-full p-[1.2vw] aspect-square flex items-center justify-center text-[1.6vw]">
                 <i className="fa-solid fa-building-columns"></i>
               </div>
             </LinkPreview>
@@ -75,9 +74,8 @@ export default function Home() {
           </div>
           <WordPullup
             text="Currently pursuing Bachelor&apos;s of Computer Applications (BCA), demonstrating my commitment to continuous learning and academic excellence in the field of technology."
-            className="text-[1.4vw] font-bold drop-shadow-lg leading-tight text-zinc-700"
-            delay={2}
-          />
+            className="text-[1.4vw] font-bold drop-shadow-md leading-tight text-zinc-700"
+            delay={2}          />
 
           <div className="flex gap-[2vw] items-center w-full justify-between flex-row-reverse">
             <Dock>
@@ -94,7 +92,7 @@ export default function Home() {
               </DockIcon>
             </Dock>
 
-            <Button text="more about me" href="" />
+            <Button text="download CV" href="" className="hover:text-white pointer-none" />
           </div>
         </div>
       </section>

@@ -30,7 +30,7 @@ export default function TextParallex() {
 
   return (
     <main className="overflow-hidden pt-5 pb-20">
-      <div ref={container} className="relative">
+      <div ref={container} className="relative flex flex-col gap-5">
         {textData.slice(0, -1).map((item, index) => (
           <Slide
             key={index}
@@ -68,8 +68,8 @@ const Slide = ({ src, direction, left, progress, text }: any) => {
 
 const Phrase = ({ src, text }: any) => {
   return (
-    <div className={"px-5 flex gap-5 items-center uppercase"}>
-      <h1 className="text-[5vw] font-1 px-1 text-zinc-700">{text}</h1>
+    <div className={"flex gap-6 pl-6 items-center uppercase"}>
+      <h1 className="text-[5vw] font-1 px-1 text-zinc-700 border-y-2 border-[#273B52] leading-tight">{text}</h1>
       <span className="relative h-[6vw] aspect-[1/1] overflow-hidden">
         <img
           src={src}

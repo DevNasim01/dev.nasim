@@ -78,7 +78,7 @@ export const Card = ({
         className
       )}
     >
-      <div className="flex w-full p-4 justify-end gap-[1vw] h-full items-end group absolute top-0 left-0 z-40">
+      <div className="flex w-full p-4 justify-end gap-[1vw] h-full items-end group absolute top-0 left-0 z-40 pointer-white">
         <Button
           text="Live link"
           className="group-hover:text-[#273B52] group-hover:border-[#F5F5F5] bg-transparent"
@@ -89,7 +89,7 @@ export const Card = ({
         />
         <Button
           text="Github"
-          className={`group-hover:border-[#F5F5F5] ${isButtonHovered ? 'text-[#273B52]' : 'group-hover:text-white'}`}
+          className={`group-hover:border-[#F5F5F5] pointer-none ${isButtonHovered ? 'text-[#273B52]' : 'group-hover:text-white'}`}
           innerDiv="bg-[#F5F5F5]"
           setIsButtonHovered={setIsButtonHovered}
           href={project.github}
@@ -132,7 +132,7 @@ export const CardDescription = ({
   return (
     <p
       className={cn(
-        "text-zinc-900 font-semibold group-hover:text-[#F5F5F5] tracking-wide leading-relaxed text-[1.25vw] !h-full font-2 transition-colors duration-150",
+        "text-zinc-500 font-semibold group-hover:text-[#F5F5F5] tracking-wide leading-relaxed text-[1.25vw] !h-full font-2 transition-colors duration-150",
         className
       )}
     >
