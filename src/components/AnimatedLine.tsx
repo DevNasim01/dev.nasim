@@ -1,5 +1,5 @@
 "use client";
-import React, { useRef } from "react";
+import React, { useRef, useEffect } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -10,22 +10,25 @@ interface AnimatedLineProps {
   color?: string;
   height?: number;
   padding?: boolean;
+  animation?: boolean; // New prop
+  scrub?: number; // New prop
 }
 
 const AnimatedLine: React.FC<AnimatedLineProps> = ({
   color = "black",
   height = 2,
   padding = true,
+  animation = true, // Default to true
+  scrub = 3,
 }) => {
   const lineRef = useRef<SVGLineElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
 
-  
   useGSAP(() => {
     const line = lineRef.current;
     const container = containerRef.current;
 
-    if (line && container) {
+    if (animation && line && container) { // Check if animation is true
       gsap.fromTo(
         line,
         { attr: { x2: "0%" } },
@@ -37,12 +40,26 @@ const AnimatedLine: React.FC<AnimatedLineProps> = ({
             trigger: container,
             start: "top bottom",
             end: "bottom 10%",
-            scrub: 3,
+            scrub: scrub,
           },
         }
       );
     }
   });
+
+  // Effect to handle full-width line when animation is false
+  useEffect(() => {
+    const line = lineRef.current;
+
+    if (!animation && line) {
+      gsap.set(line, { attr: { x2: "0%" } });
+      gsap.to(line, {
+        attr: { x2: "100%" },
+        duration: 2,
+        ease: "power3.inOut",
+      });
+    }
+  }, [animation]);
 
   return (
     <div ref={containerRef} style={{ width: "100%" }} className={`${padding && 'px-[8vw]'}`}>
@@ -51,7 +68,7 @@ const AnimatedLine: React.FC<AnimatedLineProps> = ({
           ref={lineRef}
           x1="0"
           y1={height / 2}
-          x2="0"
+          x2="0%" // Set x2 based on animation prop
           y2={height / 2}
           stroke={color}
           strokeWidth={height}

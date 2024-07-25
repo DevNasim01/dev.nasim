@@ -49,7 +49,10 @@ export default function Courser() {
         gsap.to(outer, { borderColor: '#FE5D2F' });
       } else if (target.classList.contains("pointer-inner-none-2")) {
         gsap.to(inner, { scale: 0, duration: 0.6, ease: "power3" });
-        gsap.to(outer, { zIndex: 100, scale: 3, duration: 0.6, ease: "power3"});
+        gsap.to(outer, { zIndex: 100, scale: 2.5, duration: 0.6, ease: "power3"});
+      } else if (target.classList.contains("pointer-inner-none-white")) {
+        gsap.to(inner, { backgroundColor: '#D8D8D8', duration: 0.6, ease: "power3" });
+        gsap.to(outer, { borderColor: 'rgb(255 255 255)', duration: 0.6, ease: "power3"});
       }
       // Add more conditions here for different classes and their respective animations
     };
@@ -63,7 +66,7 @@ export default function Courser() {
       }  else if (target.classList.contains("pointer-white")) {
         gsap.to(inner, { backgroundColor: '#273B52', scale: 1, duration: 0.6, ease: "power3" });
         gsap.to(outer, { scale: 1, duration: 0.6, ease: "power3" });
-      } else if (target.classList.contains("pointer-org")) {
+      } else if (target.classList.contains("pointer-org") || target.classList.contains("pointer-inner-none-white")) {
         gsap.to(inner, { backgroundColor: '#273B52' });
         gsap.to(outer, { borderColor: '#212321' });
       } 
@@ -72,7 +75,7 @@ export default function Courser() {
 
     // Add event listeners for elements with the .pointer and .pointer-none classes
     const addListeners = () => {
-      document.querySelectorAll<HTMLElement>('.pointer, .pointer-none, .pointer-white, .pointer-inner-none, .pointer-org, .pointer-inner-none-2').forEach(el => {
+      document.querySelectorAll<HTMLElement>('.pointer, .pointer-none, .pointer-white, .pointer-inner-none, .pointer-org, .pointer-inner-none-2, .pointer-inner-none-white').forEach(el => {
         el.addEventListener('mouseenter', handleMouseEnter);
         el.addEventListener('mouseleave', handleMouseLeave);
       });
@@ -80,7 +83,7 @@ export default function Courser() {
 
     // Remove event listeners for elements with the .pointer and .pointer-none classes
     const removeListeners = () => {
-      document.querySelectorAll<HTMLElement>('.pointer, .pointer-none, .pointer-white, .pointer-inner-none, .pointer-org, .pointer-inner-none-2').forEach(el => {
+      document.querySelectorAll<HTMLElement>('.pointer, .pointer-none, .pointer-white, .pointer-inner-none, .pointer-org, .pointer-inner-none-2, .pointer-inner-none-white').forEach(el => {
         el.removeEventListener('mouseenter', handleMouseEnter);
         el.removeEventListener('mouseleave', handleMouseLeave);
       });

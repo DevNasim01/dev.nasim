@@ -1,149 +1,56 @@
-"use client";
-import React, { useRef } from 'react';
-import { gsap } from 'gsap';
-import { useGSAP } from '@gsap/react';
+"use clinet"
+import { TextUpParallex } from "./text-up-parallex";
+import NavLinks from "@/components/NavLinks"
 
-const Parallax: React.FC = () => {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const settersRef = useRef<any[]>([]);
-
-  useGSAP(() =>{
-    const container = containerRef.current;
-    if (!container) return;
-
-    const effect = container.querySelectorAll('.parallax-item') as NodeListOf<HTMLElement>;
-    const rect = container.getBoundingClientRect();
-
-    const randomMin = gsap.utils.random(-5, -30, 1, true);
-    const randomPlus = gsap.utils.random(5, 30, 1, true);
-    const width = rect.width;
-
-    // Hide all items initially
-    gsap.set(effect, { autoAlpha: 0 });
-
-    // Reveal items with a staggered delay
-    gsap.to(effect, {
-      delay: 5,
-      autoAlpha: 1,
-      duration: 2,
-      ease: 'power2.out',
-      stagger: {
-        each: 0.5, // Delay between each item's reveal
-        from: 'random', // Randomly stagger the items
-      }
-    });
-
-    effect.forEach((item) => {
-      const setter = {
-        x: gsap.quickSetter(item, 'x', 'px'),
-        y: gsap.quickSetter(item, 'y', 'px'),
-        minus: gsap.utils.mapRange(0, width, randomMin(), randomPlus()),
-        plus: gsap.utils.mapRange(0, width, randomMin(), randomPlus()),
-      };
-      settersRef.current.push(setter);
-    });
-
-    const handleMouseMove = (e: MouseEvent) => {
-      settersRef.current.forEach((setter) => {
-        setter.x(setter.minus(e.clientX - rect.left));
-        setter.y(setter.plus(e.clientY - rect.top));
-      });
-    };
-
-    document.body.addEventListener('mousemove', handleMouseMove);
-
-    return () => {
-      document.body.removeEventListener('mousemove', handleMouseMove);
-    };
-  })
-
-  return (
-    <section ref={containerRef} className="absolute h-full w-full">
-      <img src="/typescript.svg" alt="TypeScript" className="parallax-item h-14 w-14 absolute top-20 left-28 pointer" />
-      <img src="/js.svg" alt="JavaScript" className="parallax-item h-16 w-16 absolute top-24 left-72 pointer" />
-      <img src="/css.svg" alt="CSS" className="parallax-item h-14 w-14 absolute top-52 left-52 pointer" />
-      <img src="/firebase.svg" alt="Firebase" className="parallax-item h-14 w-14 absolute top-80 left-32 pointer" />
-      <img src="/html.svg" alt="HTML" className="parallax-item h-14 w-14 absolute bottom-60 left-36 pointer" />
-      <img src="/mongo-db.svg" alt="MongoDB" className="parallax-item h-28 w-28 absolute bottom-10 left-10 pointer" />
-      <img src="/scss.svg" alt="SCSS" className="parallax-item h-14 w-14 absolute top-14 right-64 pointer" />
-      <img src="/figma.svg" alt="Figma" className="parallax-item h-14 w-14 absolute top-52 right-24 pointer"  />
-      <img src="/react.svg" alt="React" className="parallax-item h-14 w-14 absolute top-64 right-72 pointer" />
-      <img src="/java.svg" alt="Java" className="parallax-item h-14 w-14 absolute top-80 right-32 pointer" />
-      <img src="/next.svg" alt="Next.js" className="parallax-item h-14 w-14 absolute bottom-64 right-80 pointer" />
-      <img src="/nodejs.svg" alt="Node.js" className="parallax-item h-20 w-20 absolute bottom-28 right-20 pointer" />
-    </section>
-  );
-};
-
-export default Parallax;
+export default function LandingPage(){
+  return(
+    <>
+    <main className="h-dvh w-full relative overflow-hidden">
+      <div className="left-0 bg-[#273B52] absolute  top-0 rotate-45 h-full -z-10 w-[32%] overflow-hidden"></div>
+      <div className="left-0 absolute  top-0 rotate-45 h-full z-10 w-[32%] pointer-white overflow-x-hidden"></div>
+      <div className="right-0 bg-[#273B52] absolute -top-[42%] h-[80%] w-1/2 -rotate-45 pointer-inner-none-white">
+            <NavLinks />
+      </div>
 
 
-// for dynamic speed parameter
+      <div className="absolute bottom-[20vw] -right-[30vw] w-full -rotate-45">
+      <TextUpParallex text=". web Dev" default_velocity={3} className="bg-[#F7FCFE] border-y-2 border-black" />
+      <div className="text-[1.2vw] font-bold font-2 text-[#273B52] w-full leading-snug absolute h-full rotate-45 left-0">
+      <div className=" pointer-inner-none -z-10 fit-width"> {/*fit-width coustom fit width*/}
+      <p>Unleash the potential of your business with</p> 
+      <p className="relative -left-[0.8vw]">expert design, captivating your audience </p>
+      <p className="relative left-[3vw]">and maximizing engagement.</p>
+      </div>
+      </div>
+      </div>
 
-/* "use client";
-import React, { useEffect, useRef } from 'react';
-import { gsap } from 'gsap';
+      <div className="ml-[12vw] mt-[10vw] fit-width">
+      <p className="text-[1.6vw] font-2 font-bold text-[#F7FCFE] leading-snug tracking-tighte lowercase">Hay there,</p>
+      <h1 className="text-[5vw] font-1 text-[#F7FCFE] leading-none flex items-start gap-2 ml-4 opacity-90"><span className="font-2 text-[2vw] mt-2 text-[#D8D8D8]">I'm</span>
+       Sk Nasim Ali
+       </h1>
+        <div className="flex font-2 gap-3 text-slate-200 ml-[2vw] text-[1.2vw] mt-[0.2vw]">
+          into-
+          <div className="flex flex-col">
+          <span>animation</span>
+          <span>MERN stack</span>
+          </div>
 
-interface ParallaxProps {
-  speed?: number; // Optional speed prop with a default value
+          <div className="flex flex-col">
+          <span>java</span>
+          <span>Python</span>
+          </div>
+        </div>
+      </div>
+
+     
+
+      <div className="text-[5vw] font-1 flex flex-col leading-none uppercase text-[#D8D8D8] absolute bottom-[3vw] left-[3vw] mix-blend-difference">
+        <span>Turning Ideas</span>
+        <span>into</span>
+        <span>Interactive Realities</span>
+      </div>
+    </main>
+    </>
+  )
 }
-
-const Parallax: React.FC<ParallaxProps> = ({ speed = 30 }) => {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const settersRef = useRef<any[]>([]);
-
-  useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-
-    const effect = container.querySelectorAll('.parallax-item') as NodeListOf<HTMLElement>;
-    const rect = container.getBoundingClientRect();
-
-    const randomMin = gsap.utils.random(-speed, -speed / 2, 1, true);
-    const randomPlus = gsap.utils.random(speed / 2, speed, 1, true);
-    const width = rect.width;
-
-    effect.forEach((item) => {
-      const setter = {
-        x: gsap.quickSetter(item, 'x', 'px'),
-        y: gsap.quickSetter(item, 'y', 'px'),
-        minus: gsap.utils.mapRange(0, width, randomMin(), randomPlus()),
-        plus: gsap.utils.mapRange(0, width, randomMin(), randomPlus()),
-      };
-      settersRef.current.push(setter);
-    });
-
-    const handleMouseMove = (e: MouseEvent) => {
-      settersRef.current.forEach((setter) => {
-        setter.x(setter.minus(e.clientX - rect.left));
-        setter.y(setter.plus(e.clientY - rect.top));
-      });
-    };
-
-    document.body.addEventListener('mousemove', handleMouseMove);
-
-    return () => {
-      document.body.removeEventListener('mousemove', handleMouseMove);
-    };
-  }, [speed]);
-
-  return (
-    <section ref={containerRef} className="absolute h-full w-full">
-      <img src="/typescript.svg" alt="TypeScript" className="parallax-item h-14 w-14 absolute top-20 left-28" />
-      <img src="/js.svg" alt="JavaScript" className="parallax-item h-16 w-16 absolute top-24 left-72" />
-      <img src="/css.svg" alt="CSS" className="parallax-item h-14 w-14 absolute top-52 left-52" />
-      <img src="/firebase.svg" alt="Firebase" className="parallax-item h-14 w-14 absolute top-80 left-32" />
-      <img src="/html.svg" alt="HTML" className="parallax-item h-14 w-14 absolute bottom-60 left-36" />
-      <img src="/mongo-db.svg" alt="MongoDB" className="parallax-item h-28 w-28 absolute bottom-10 left-10" />
-      <img src="/scss.svg" alt="SCSS" className="parallax-item h-14 w-14 absolute top-14 right-64" />
-      <img src="/figma.svg" alt="Figma" className="parallax-item h-14 w-14 absolute top-52 right-24" />
-      <img src="/react.svg" alt="React" className="parallax-item h-14 w-14 absolute top-64 right-72" />
-      <img src="/java.svg" alt="Java" className="parallax-item h-14 w-14 absolute top-80 right-32" />
-      <img src="/next.svg" alt="Next.js" className="parallax-item h-14 w-14 absolute bottom-64 right-80" />
-      <img src="/nodejs.svg" alt="Node.js" className="parallax-item h-20 w-20 absolute bottom-28 right-20" />
-    </section>
-  );
-};
-
-export default Parallax;
- */

@@ -7,11 +7,10 @@ import React from "react";
 import { useGSAP } from "@gsap/react";
 import LetterPullup from "./LetterPullup";
 import Button from "./button";
-import Link from "next/link";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function Scene() {
+export default function HorizontalScroll() {
   const section = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
@@ -28,12 +27,12 @@ export default function Scene() {
     tl.fromTo(
       section.current,
       { xPercent: 0 },
-      { xPercent: -74, duration: 2, ease: "none" }
+      { xPercent: -75, duration: 2, ease: "none" }
     );
   });
 
   return (
-    <main className="overflow-x-hidden pointer-org">
+    <main id="what-i-do" className="overflow-x-hidden pointer-org">
       <div
       ref={section}
       className={`min-w-[400vw] h-dvh bg-[#212321] relative flex will-change-transform justify-around`}
@@ -46,7 +45,7 @@ export default function Scene() {
           />
           <LetterPullup
             words={"with latest technology"}
-            className=" !text-[10vw] uppercase text-[#101010b1] tracking-normal !leading-none font-bold relative -top-5"
+            className=" !text-[10vw] uppercase text-[#fe5c2fcf] opacity-70 tracking-normal !leading-none font-bold relative -top-5"
           />
         </div>
       </section>
@@ -58,10 +57,10 @@ export default function Scene() {
           <h4 className="text-[6vw] font-1 leading-none text-[#212321]">
             React.js
           </h4>
-          <p className="w-[80%] font-2 text-right pt-1 text-[1.5vw] text-[#9B9E9B] font-medium leading-snug">
+          <p className="w-[80%] font-2 text-right pt-1 text-[1.5vw] text-[#DDDDDD] font-medium leading-snug">
           React.js is a JavaScript library for building user interfaces, especially single-page applications. Developed by Facebook. it allows developers to create reusable components, making web applications more dynamic and performant.
           </p>
-          <Button text="Learn more" className="mt-4 border-[#9B9E9B] text-[#9B9E9B] group-hover:text-[#212321]" innerDiv="bg-[#9B9E9B]" parent href="https://react.dev/"/>
+          <Button text="Learn more" className="mt-4 border-[#DDDDDD] text-[#DDDDDD] group-hover:text-[#212321] group-hover:border-[#9B9E9B]" innerDiv="bg-[#DDDDDD]" parent href="https://react.dev/"/>
           <div className="absolute bottom-[1%] -left-[3%] h-[48%] w-[48%]">
             <svg
               className="transition-all -z-10 duration-500"
@@ -85,10 +84,10 @@ export default function Scene() {
           <h4 className="text-[6vw] font-1 leading-none text-[#212321]">
             Next.js
           </h4>
-          <p className="w-[80%] font-2 text-right pt-1 text-[1.5vw] font-medium leading-snug text-[#9B9E9B]">
+          <p className="w-[80%] font-2 text-right pt-1 text-[1.5vw] font-medium leading-snug text-[#DDDDDD]">
           Next.js is a React framework for building server-rendered and static web applications. It offers features like server-side rendering, and API routes, enhancing performance and SEO.
           </p>
-          <Button text="Learn more" className="mt-4 border-[#9B9E9B] text-[#9B9E9B] group-hover:text-black" innerDiv="bg-[#9B9E9B]" parent href="https://nextjs.org/"/>
+          <Button text="Learn more" className="mt-4 border-[#DDDDDD] text-[#DDDDDD] group-hover:text-[#212321] group-hover:border-[#9B9E9B]" innerDiv="bg-[#DDDDDD]" parent href="https://nextjs.org/"/>
           <div className="absolute top-[3%] -left-[3%] h-[50%] w-[50%]">
             <svg
               className="transition-all -z-10 duration-500"
@@ -112,7 +111,7 @@ export default function Scene() {
       <section
         className={` h-full flex flex-col justify-center items-center font-bold`}
       >
-        <h1 className="text-[10vw] uppercase text-[#101010b1] heading leading-none text-center drop-shadow-sm font-bold font-1 text-nowrap">
+        <h1 className="text-[10vw] uppercase text-[#fe5c2fcf] heading leading-none text-center drop-shadow-sm font-bold font-1 text-nowrap">
           Creating websites
         </h1>
         <h1 className="text-[10vw] uppercase text-[#9B9E9B] text-center leading-none drop-shadow-sm  font-bold font-1 relative -top-4 text-nowrap">
@@ -127,10 +126,10 @@ export default function Scene() {
           <h4 className="text-[6vw] font-1 leading-none text-[#212321]">
             gsap
           </h4>
-          <p className="w-[80%] font-2 text-right pt-1 text-[1.5vw] leading-snug font-medium text-[#9B9E9B]">
+          <p className="w-[80%] font-2 text-right pt-1 text-[1.5vw] leading-snug font-medium text-[#DDDDDD]">
           GSAP (GreenSock Animation Platform) is a JavaScript library for high-performance animations, supporting various effects like tweens and timelines. It&apos;s known for smooth, reliable animations and broad browser compatibility.
           </p>
-          <Button text="Learn more" className="mt-4 border-[#9B9E9B] text-[#9B9E9B] group-hover:text-black" innerDiv="bg-[#9B9E9B]" parent href="https://gsap.com/"/>
+          <Button text="Learn more" className="mt-4 border-[#DDDDDD] text-[#DDDDDD] group-hover:text-[#212321] group-hover:border-[#9B9E9B]" innerDiv="bg-[#DDDDDD]" parent href="https://gsap.com/"/>
           <div className="absolute bottom-[1vw] -left-[0.5vw] h-[45%] w-[45%]">
             <img
               src="/gsap-bw.svg"
@@ -143,10 +142,10 @@ export default function Scene() {
           <h4 className="text-[5.8vw] font-1 leading-none text-[#212321]">
             Framer Motion
           </h4>
-          <p className="w-[80%] font-2 text-right pt-1 text-[1.5vw] font-medium leading-snug text-[#9B9E9B]">
+          <p className="w-[80%] font-2 text-right pt-1 text-[1.5vw] font-medium leading-snug text-[#DDDDDD]">
           Framer Motion is a React library for creating animations and interactions. It offers a simple API for creating smooth, high-performance animations with ease, making it ideal for modern web applications.
           </p>
-          <Button text="Learn more" className="mt-4 border-[#9B9E9B] text-[#9B9E9B] group-hover:text-black" innerDiv="bg-[#9B9E9B]" parent href="https://www.framer.com/motion/"/>
+          <Button text="Learn more" className="mt-4 border-[#DDDDDD] text-[#DDDDDD] group-hover:text-[#212321] group-hover:border-[#9B9E9B]" innerDiv="bg-[#DDDDDD]" parent href="https://www.framer.com/motion/"/>
           <div className="absolute -top-[1.8vw] -left-[1.8vw] h-[52%] w-[52%]">
             <img
               src="framer-motion-bw.svg"

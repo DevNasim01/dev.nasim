@@ -1,15 +1,12 @@
 "use client";
-import { useRef, useEffect } from "react";
+import { useRef } from "react";
 import LetterPullup from "./LetterPullup";
 import WordPullup from "./wordPullup";
-import Project from "./projects";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import Footer from "./footer";
-import Lenis from "lenis";
 import AnimatedLine from "./AnimatedLine";
 
-const ParallaxOverlap = () => {
+const Detication = () => {
   const sectionsContainerRef = useRef<HTMLDivElement | null>(null);
   const container = useRef<HTMLDivElement | null>(null);
 
@@ -98,4 +95,4 @@ const ParallaxOverlap = () => {
   );
 };
 
-export default ParallaxOverlap;
+export default Detication;

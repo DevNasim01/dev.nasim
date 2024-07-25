@@ -12,7 +12,7 @@ import Contact from "./contact";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function Project() {
+export default function Projects() {
   const sectionsContainerRef = useRef<HTMLDivElement | null>(null);
 
   useGSAP(() => {
@@ -43,7 +43,7 @@ export default function Project() {
   });
   return (
     <>
-      <div className="w-full flex justify-center flex-col overflow-hidden items-center text-center gap-[1vw] z-20">
+      <div id="project" className="w-full flex justify-center flex-col overflow-hidden items-center text-center gap-[1vw] z-20">
         <div className="mt-[10vw]">
           <LetterPullup
             words="FEATURED"

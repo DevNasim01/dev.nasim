@@ -3,7 +3,7 @@ import AnimatedLine from "./AnimatedLine";
 
 export default function Contact() {
   return (
-    <div className="h-full w-full flex flex-col gap-[1.5vw] relative">
+    <div id="contact" className="h-full w-full flex flex-col gap-[1.5vw] relative">
       <h1 className="text-[5vw] font-1 font-extrabold text-nowrap leading-none text-[#273B52] mt-[5vw]">
         Say something
       </h1>

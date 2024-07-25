@@ -101,3 +101,6 @@ html.lenis, html.lenis body {
 .wp:hover i{
   transform: scale(1.4);
 }
+.fit-width{
+  max-width: fit-content !important;
+}

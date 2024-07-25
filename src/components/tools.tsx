@@ -63,11 +63,11 @@ export function Tools() {
 
           <Circle ref={div4Ref} className="relative sm:top-8">
             <img
-              src="/vim.svg"
-              alt="Vim"
+              src="/postman.svg"
+              alt="netlify"
               className="h-[3vw] w-[3.2vw] border-r-2 px-1"
             />
-            <p className="font-mono capitalize text-sm">Vim</p>
+            <p className="font-mono capitalize text-sm">Postman</p>
           </Circle>
 
           <Circle ref={div5Ref} className="relative left-0 sm:left-64">

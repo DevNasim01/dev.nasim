@@ -1,5 +1,5 @@
 import { MagicCard, MagicContainer } from "@/components/magicui/magic-card";
-export default function Skills() {
+export default function SkillsIcone() {
   return (
     <MagicContainer className="w-full pl-20 flex flex-col gap-2.5 pt-[6vw] pb-[8vw]">
       <MagicContainer className="flex w-full gap-2.5">
