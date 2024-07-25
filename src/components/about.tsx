@@ -52,7 +52,7 @@ export default function About() {
           </div>
         </div>
         <WordPullup
-          text="Currently pursuing Bachelor's of Computer Applications (BCA), demonstrating my commitment to continuous learning and academic excellence in the field of technology."
+          text="Currently pursuing Bachelor&apos;s of Computer Applications (BCA), demonstrating my commitment to continuous learning and academic excellence in the field of technology."
           className="text-[1.4vw] font-bold drop-shadow-md leading-tight text-[#273B52] "
           delay={2}
         />

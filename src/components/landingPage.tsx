@@ -26,7 +26,7 @@ export default function LandingPage(){
 
       <div className="ml-[12vw] mt-[10vw] fit-width">
       <p className="text-[1.6vw] font-2 font-bold text-[#F7FCFE] leading-snug tracking-tighte lowercase">Hay there,</p>
-      <h1 className="text-[5vw] font-1 text-[#F7FCFE] leading-none flex items-start gap-2 ml-4 opacity-90"><span className="font-2 text-[2vw] mt-2 text-[#D8D8D8]">I'm</span>
+      <h1 className="text-[5vw] font-1 text-[#F7FCFE] leading-none flex items-start gap-2 ml-4 opacity-90"><span className="font-2 text-[2vw] mt-2 text-[#D8D8D8]">I&apos;m</span>
        Sk Nasim Ali
        </h1>
         <div className="flex font-2 gap-3 text-slate-200 ml-[2vw] text-[1.2vw] mt-[0.2vw]">
