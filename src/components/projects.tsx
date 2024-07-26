@@ -1,46 +1,13 @@
-"use client";
-
-import { useRef } from "react";
 import LetterPullup from "./LetterPullup";
 import WordPullup from "./wordPullup";
-import gsap from "gsap";
 import Button from "./button";
-import { useGSAP } from "@gsap/react";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { HoverEffect } from "./ui/card-hover-effect";
 import Contact from "./contact";
+import ImageParallex from "./img-parallex-section";
 
-gsap.registerPlugin(ScrollTrigger);
+
 
 export default function Projects() {
-  const sectionsContainerRef = useRef<HTMLDivElement | null>(null);
-
-  useGSAP(() => {
-    if (sectionsContainerRef.current) {
-      const sections = gsap.utils.toArray(
-        sectionsContainerRef.current.querySelectorAll(".parallax-content")
-      );
-
-      sections.forEach((section) => {
-        const element = section as HTMLElement;
-        const parentElement = element.parentElement as HTMLElement;
-        const heightDiff = element.offsetHeight - parentElement.offsetHeight;
-
-        gsap.fromTo(
-          element,
-          { y: -heightDiff },
-          {
-            y: 0,
-            ease: "none",
-            scrollTrigger: {
-              trigger: element,
-              scrub: true,
-            },
-          }
-        );
-      });
-    }
-  });
   return (
     <>
       <div id="project" className="w-full flex justify-center flex-col overflow-hidden items-center text-center gap-[1vw] z-20">
@@ -74,19 +41,17 @@ export default function Projects() {
         <HoverEffect />
       </section>
 
-      <section
-        className="w-full h-dvh rounded-t-3xl mt-[2vw] mb-[5vw] px-[3vw] flex gap-[1.5vw] relative"
-        ref={sectionsContainerRef}
-      >
-        <div className="h-full w-full overflow-hidden  relative rounded-xl pointer">
+      <section className="w-full h-dvh rounded-t-3xl mt-[2vw] mb-[5vw] px-[3vw] flex gap-[1.5vw]">
+      <ImageParallex className="h-full w-full overflow-hidden  relative rounded-xl pointer">
           <img
-            src="/pr-1.jpg"
+            src="/pr-1.webp"
             alt=""
             className="absolute h-[120%] w-[120%] object-cover top-0 left-0 parallax-content"
           />
-        </div>
+        </ImageParallex>
 
-        <Contact />
+        
+      <Contact />
       </section>
     </>
   );

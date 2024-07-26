@@ -11,9 +11,9 @@ export default function Lenis({ children }: SmoothScrollProps) {
     const preventRightClick = (e: MouseEvent) => {
       e.preventDefault();
     };
+    window.scrollTo(0, 0);
 
     document.addEventListener('contextmenu', preventRightClick);
-    window.scrollTo(0, 0);
 
     return () => {
       document.removeEventListener('contextmenu', preventRightClick);

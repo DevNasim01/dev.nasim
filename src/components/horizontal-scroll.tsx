@@ -14,22 +14,25 @@ export default function HorizontalScroll() {
   const section = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
-    let tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: section.current!,
-        pin: true,
-        scrub: 1.4,
-        start: "top top",
-        end: () => "+=" + (section.current!.scrollWidth - window.innerWidth),
-      },
-    });
-
-    tl.fromTo(
-      section.current,
-      { xPercent: 0 },
-      { xPercent: -75, duration: 2, ease: "none" }
-    );
-  });
+    if (section.current) {
+      gsap.fromTo(
+        section.current,
+        { xPercent: 0 },
+        { 
+          xPercent: -75, 
+          duration: 2, 
+          ease: "none",
+          scrollTrigger: {
+            trigger: section.current,
+            pin: true,
+            scrub: 1.4,
+            start: "top top",
+            end: () => `+=${section.current!.scrollWidth - window.innerWidth}`,
+          },
+        }
+      );
+    }
+  }, []);
 
   return (
     <main id="what-i-do" className="overflow-x-hidden pointer-org">

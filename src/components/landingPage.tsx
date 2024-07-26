@@ -1,4 +1,3 @@
-"use clinet"
 import { TextUpParallex } from "./text-up-parallex";
 import NavLinks from "@/components/NavLinks"
 

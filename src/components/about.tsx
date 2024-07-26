@@ -13,14 +13,14 @@ export default function About() {
 
   return (
     <section id="about" className="h-screen w-full flex bg-transparent relative">
+      <div className="overflow-x-hidden">
       <div className="w-[40%] h-[20%] bg-[#273B52] absolute -top-[25%] -right-[20%] -rotate-45"></div>
       <div className="w-[40%] h-[20%] bg-[#273B52] absolute -top-[8%] right-10 -rotate-45"></div>
-      <div className="h-full w-[80%] flex items-center justify-center">
-        <div className="h-1/2 w-1/2 relative">
-          <WobbleCard containerClassName="h-full w-full pointer bg-transparent drop-shadow-2xl">
+      </div>
+      <div className="h-full w-[80%] flex items-center justify-center ">
+          <WobbleCard containerClassName="h-1/2 w-1/2 pointer bg-transparent drop-shadow-2xl">
             {""}
           </WobbleCard>
-        </div>
       </div>
 
       <div className="w-full h-full flex flex-col justify-center gap-[1vw] pr-16">

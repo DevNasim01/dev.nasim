@@ -41,7 +41,7 @@ const NavLinks = () => {
         spy={true}
         smooth={true}
         offset={50}
-        duration={2700}
+        duration={300}
         className="pointer-inner-none-2 hover:text-white transition-all duration-300 hover:scale-125 cursor-none"
       >
         Project
