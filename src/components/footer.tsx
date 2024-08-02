@@ -45,7 +45,7 @@ export default function Footer() {
               Ready to bring your vision to life?
             </p>
             <p className="text-[1vw] mt-2">
-              Let's start building something incredible together! Reach out to
+              Let&apos;s start building something incredible together! Reach out to
               us today and let&apos;s kickstart your next project into high gear.
             </p>
           </div>
