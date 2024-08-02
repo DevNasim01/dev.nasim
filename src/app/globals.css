@@ -84,6 +84,7 @@ html.lenis, html.lenis body {
 .wp:hover i{
   transform: scale(1.4);
 }
-.fit-width{
-  max-width: fit-content !important;
+
+.in-shadow{
+  box-shadow: rgba(0, 0, 0, 0.45) 10px 1px 60px 0px inset;
 }

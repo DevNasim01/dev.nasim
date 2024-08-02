@@ -6,7 +6,7 @@ import ImageParallex from "./img-parallex-section";
 const Detication = () => {
   return (
     <>
-      <section
+      <section id="detication"
         className="section1 bg-[#212321] pb-[12vw] pt-[5vw] relative flex flex-col justify-center -top-1 items-center overflow-hidden pointer-org"
       >
         <div className="w-3/4 flex h-[95vh]">
@@ -45,7 +45,7 @@ const Detication = () => {
         </div>
         <div className="w-[45%] mt-[8vw]">
           <WordPullup
-            text="Building software is more than just a job. it's a craft that I approach with enthusiasm and dedication. Every line of code is written with a commitment to excellence, ensuring that each project is not only functional but also elegant and efficient. My goal is to create digital experiences that resonate with users and stand the test of time, reflecting the passion and care that goes into every aspect of development."
+            text="Building software is more than just a job. it&apos;s a craft that I approach with enthusiasm and dedication. Every line of code is written with a commitment to excellence, ensuring that each project is not only functional but also elegant and efficient. My goal is to create digital experiences that resonate with users and stand the test of time, reflecting the passion and care that goes into every aspect of development."
             className="text-[#DDDDDD] text-[1.2vw]"
           />
         </div>

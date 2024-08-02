@@ -14,6 +14,7 @@ interface Arc {
 
 const World = dynamic(() => import("@/components/ui/globe").then((m) => m.World), {
   ssr: false,
+  loading: () => <p>Loading...</p>,
 });
 
 export function GlobeDemo() {

@@ -4,7 +4,7 @@ import NavLinks from "@/components/NavLinks"
 export default function LandingPage(){
   return(
     <>
-    <main className="h-dvh w-full relative overflow-hidden">
+    <main id="top" className="h-dvh w-full relative overflow-hidden">
       <div className="left-0 bg-[#273B52] absolute  top-0 rotate-45 h-full -z-10 w-[32%] overflow-hidden"></div>
       <div className="left-0 absolute  top-0 rotate-45 h-full z-10 w-[32%] pointer-white overflow-x-hidden"></div>
       <div className="right-0 bg-[#273B52] absolute -top-[42%] h-[80%] w-1/2 -rotate-45 pointer-inner-none-white">
@@ -15,7 +15,7 @@ export default function LandingPage(){
       <div className="absolute bottom-[20vw] -right-[30vw] w-full -rotate-45">
       <TextUpParallex text=". web Dev" default_velocity={3} className="bg-[#F7FCFE] border-y-2 border-black" />
       <div className="text-[1.2vw] font-bold font-2 text-[#273B52] w-full leading-snug absolute h-full rotate-45 left-0">
-      <div className=" pointer-inner-none -z-10 fit-width"> {/*fit-width coustom fit width*/}
+      <div className=" pointer-inner-none -z-10 w-fit"> 
       <p>Unleash the potential of your business with</p> 
       <p className="relative -left-[0.8vw]">expert design, captivating your audience </p>
       <p className="relative left-[3vw]">and maximizing engagement.</p>
@@ -23,7 +23,7 @@ export default function LandingPage(){
       </div>
       </div>
 
-      <div className="ml-[12vw] mt-[10vw] fit-width">
+      <div className="ml-[12vw] mt-[10vw] w-fit">
       <p className="text-[1.6vw] font-2 font-bold text-[#F7FCFE] leading-snug tracking-tighte lowercase">Hay there,</p>
       <h1 className="text-[5vw] font-1 text-[#F7FCFE] leading-none flex items-start gap-2 ml-4 opacity-90"><span className="font-2 text-[2vw] mt-2 text-[#D8D8D8]">I&apos;m</span>
        Sk Nasim Ali

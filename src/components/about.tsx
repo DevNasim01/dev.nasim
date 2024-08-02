@@ -12,11 +12,11 @@ export default function About() {
   const tech = ["JavaScript", "TypeScript", "React.js", "Next.js"];
 
   return (
-    <section id="about" className="h-screen w-full flex bg-transparent relative">
-      <div className="overflow-x-hidden">
+    <section id="about" className="h-screen w-full flex bg-transparent relative overflow-hidden">
       <div className="w-[40%] h-[20%] bg-[#273B52] absolute -top-[25%] -right-[20%] -rotate-45"></div>
       <div className="w-[40%] h-[20%] bg-[#273B52] absolute -top-[8%] right-10 -rotate-45"></div>
-      </div>
+
+      
       <div className="h-full w-[80%] flex items-center justify-center ">
           <WobbleCard containerClassName="h-1/2 w-1/2 pointer bg-transparent drop-shadow-2xl">
             {""}
