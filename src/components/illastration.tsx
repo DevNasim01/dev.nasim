@@ -2,7 +2,7 @@
 
 import React from 'react';
 
-export default function(){
+export default function Illastration(){
   const handleError = (event: any) => {
     event.target.onerror = null; // Prevent looping
     event.target.src = "/web.gif";
