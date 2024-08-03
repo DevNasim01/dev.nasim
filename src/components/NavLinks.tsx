@@ -10,8 +10,7 @@ const NavLinks = () => {
         to="about"
         spy={true}
         smooth={true}
-        offset={50}
-        duration={500}
+        duration={700}
         className="pointer-inner-none-2 hover:text-white transition-all duration-300 hover:scale-125"
       >
         About
@@ -20,8 +19,7 @@ const NavLinks = () => {
         to="skills"
         spy={true}
         smooth={true}
-        offset={50}
-        duration={700}
+        duration={1000}
         className="pointer-inner-none-2 hover:text-white transition-all duration-300 hover:scale-125 cursor-none"
       >
         Skills
@@ -30,8 +28,7 @@ const NavLinks = () => {
         to="what-i-do"
         spy={true}
         smooth={true}
-        offset={0}
-        duration={1500}
+        duration={1700}
         className="pointer-inner-none-2 hover:text-white transition-all duration-300 hover:scale-125 cursor-none"
       >
         What i do
@@ -41,7 +38,7 @@ const NavLinks = () => {
         spy={true}
         smooth={true}
         offset={50}
-        duration={3500}
+        duration={4500}
         className="pointer-inner-none-2 hover:text-white transition-all duration-300 hover:scale-125 cursor-none"
       >
         Project
@@ -50,8 +47,8 @@ const NavLinks = () => {
         to="contact"
         spy={true}
         smooth={true}
-        offset={0}
-        duration={4000}
+        offset={-10}
+        duration={4500}
         className="pointer-inner-none-2 hover:text-white transition-all duration-300 hover:scale-125 cursor-none"
       >
         Contact

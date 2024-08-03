@@ -20,13 +20,6 @@ export default function Footer() {
   );
 
   useEffect(() => {
-    // Subscribe to changes in borderRadius
-    const unsubscribe = borderRadius.onChange((value) => {
-      console.log(value);
-    });
-
-    // Cleanup subscription on unmount
-    return () => unsubscribe();
   }, [borderRadius]);
 
   return (
@@ -40,11 +33,11 @@ export default function Footer() {
         }}
       >
         <div className="w-[60%] h-full flex justify-end items-center flex-col">
-          <div className="w-full h-[30%] p-[2vw] font-2">
-            <p className="text-[2vw] font-semibold">
+          <div className="w-full h-[30%] pt-[3.2vw] px-[2.2vw] font-2">
+            <p className="text-[1.5vw] font-semibold text-left ml-[8vw] leading-relaxed">
               Ready to bring your vision to life?
             </p>
-            <p className="text-[1vw] mt-2">
+            <p className="text-[1vw] text-left">
               Let&apos;s start building something incredible together! Reach out to
               us today and let&apos;s kickstart your next project into high gear.
             </p>
@@ -67,8 +60,7 @@ export default function Footer() {
               to="top"
               spy={true}
               smooth={true}
-              offset={0}
-              duration={4000}
+              duration={5000}
               className="pointer-inner-none-2 hover:drop-shadow-lg cursor-none hover:opacity-100 hover:scale-110 transition-all duration-300 opacity-80"
             >
               Back to top
@@ -77,8 +69,7 @@ export default function Footer() {
               to="about"
               spy={true}
               smooth={true}
-              offset={50}
-              duration={3500}
+              duration={4500}
               className="pointer-inner-none-2 hover:drop-shadow-lg cursor-none hover:opacity-100 hover:scale-110 transition-all duration-300 opacity-80"
             >
               About
@@ -87,14 +78,13 @@ export default function Footer() {
               to="what-i-do"
               spy={true}
               smooth={true}
-              offset={0}
-              duration={3000}
+              duration={3200}
               className="pointer-inner-none-2 hover:drop-shadow-lg cursor-none hover:opacity-100 hover:scale-110 transition-all duration-300 opacity-80"
             >
               What i do
             </Link>
           </div>
-          <div className=" p-[1vw] gap-[1.2vw] font-2 text-white flex flex-col opacity-80">
+          <div className=" p-[1vw] gap-[1.2vw] font-2 text-white flex flex-col">
             <Link
               to="project"
               spy={true}
@@ -109,8 +99,7 @@ export default function Footer() {
               to="contact"
               spy={true}
               smooth={true}
-              offset={0}
-              duration={500}
+              duration={700}
               className="pointer-inner-none-2 hover:drop-shadow-lg cursor-none hover:opacity-100 hover:scale-110 transition-all duration-300 opacity-80"
             >
               Contact
@@ -119,14 +108,13 @@ export default function Footer() {
               to="detication"
               spy={true}
               smooth={true}
-              offset={0}
               duration={1500}
               className="pointer-inner-none-2 hover:drop-shadow-lg cursor-none hover:opacity-100 hover:scale-110 transition-all duration-300 opacity-80"
             >
               Detication
             </Link>
           </div>
-          <div className=" p-[1vw] gap-[1.2vw] font-2 text-white flex flex-col opacity-80">
+          <div className=" p-[1vw] gap-[1.2vw] font-2 text-white flex flex-col">
             <Link
               to=""
               className="pointer-inner-none-2 hover:drop-shadow-lg cursor-none hover:opacity-100 hover:scale-110 transition-all duration-300 opacity-80"
