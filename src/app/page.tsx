@@ -7,24 +7,25 @@ import AnimationLibrary from "@/components/animation-library";
 import HorizontalScroll from "@/components/horizontal-scroll";
 import Detication from "@/components/detication";
 import Projects from "@/components/projects";
+import Loader from "@/components/loader";
 
 export default function Home() {
   return (
     <>
+      <Loader />
       <LandingPage />
-      <AnimatedLine scrub={1} padding={false}/>
+      <AnimatedLine scrub={1} padding={false} />
 
       <About />
       <AnimatedLine />
 
-      <My_Skills/>
+      <My_Skills />
       <AnimatedLine />
 
-      <AnimationLibrary/>
+      <AnimationLibrary />
 
       <HorizontalScroll />
       <Detication />
-
 
       <Projects />
       <Footer />
