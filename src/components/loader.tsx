@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 const Loader: React.FC = () => {
   const [value, setValue] = useState(0);
   const [isLoaded, setIsLoaded] = useState(false);
+  const [isCountComplete, setIsCountComplete] = useState(false);
 
   useEffect(() => {
     // Disable scrolling when loader is visible
@@ -18,6 +19,7 @@ const Loader: React.FC = () => {
       setValue((prevValue) => {
         const newValue = prevValue + Math.floor(Math.random() * 10) + 1;
         if (newValue >= 100) {
+          setIsCountComplete(true); // Set count completion state
           return 100;
         }
         return newValue;
@@ -49,7 +51,7 @@ const Loader: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    if (isLoaded) {
+    if (isLoaded && isCountComplete) {
       gsap.timeline()
         .to(".value", {
           x: '-100%',
@@ -80,7 +82,7 @@ const Loader: React.FC = () => {
           "-=1.9"
         );
     }
-  }, [isLoaded]);
+  }, [isLoaded, isCountComplete]);
 
   return (
     <main className="absolute h-screen w-full bg-[#1c3451] loader-main z-[100]">
