@@ -21,7 +21,7 @@ export default function Lenis({ children }: SmoothScrollProps) {
   }, []);
 
   return (
-    <ReactLenis root options={{ lerp: 0.04 }}>
+    <ReactLenis root options={{ lerp: 0.03 }}>
       {children}
     </ReactLenis>
   );
