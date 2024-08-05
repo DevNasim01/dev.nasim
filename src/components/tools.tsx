@@ -11,7 +11,7 @@ const Circle = forwardRef<HTMLDivElement, { className?: string; children?: React
       <div
         ref={ref}
         className={cn(
-          "flex py-2 pl-1 pr-4 items-center gap-2 justify-center rounded-md border-2 border-border hover:shadow-[0_0_20px_-12px_rgba(0,0,0,0.8)] transition-shadow duration-300 pointer",
+          "bg-white flex py-2 pl-1 pr-4 items-center gap-2 justify-center rounded-md border-2 border-border hover:shadow-[0_0_20px_-12px_rgba(0,0,0,0.8)] transition-shadow duration-300 pointer",
           className
         )}
       >

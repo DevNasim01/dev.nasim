@@ -12,6 +12,7 @@ import Loader from "@/components/loader";
 export default function Home() {
   return (
     <>
+      <div>
       <Loader />
       <LandingPage />
       <AnimatedLine scrub={1} padding={false} />
@@ -29,6 +30,7 @@ export default function Home() {
 
       <Projects />
       <Footer />
+      </div>
     </>
   );
 }
