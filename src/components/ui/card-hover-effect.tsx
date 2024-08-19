@@ -1,9 +1,10 @@
-"use client"
+"use client";
 import { cn } from "@/lib/utils";
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 import Button from "../button";
 import AnimatedLine from "../AnimatedLine";
+import useIsMobile from "@/hooks/useIsMobile";
 
 export const projects = [
   {
@@ -33,7 +34,12 @@ export const HoverEffect = ({ className }: { className?: string }) => {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
   return (
-    <div className={cn("flex py-10 h-full w-full px-[3vw]", className)}>
+    <div
+      className={cn(
+        "flex py-10 h-full w-full px-[3vw] flex-col lg:flex-row",
+        className
+      )}
+    >
       {projects.map((project, index) => (
         <div
           key={index}
@@ -44,11 +50,14 @@ export const HoverEffect = ({ className }: { className?: string }) => {
           <AnimatePresence>
             {hoveredIndex === index && (
               <motion.span
-                className="absolute inset-0 h-full w-full bg-[#273B52] dark:bg-slate-800/[0.8] block rounded-3xl"
+                className="absolute inset-0 h-full w-full bg-[#273B52] dark:bg-slate-800/[0.8] block rounded-lg lg:rounded-2xl"
                 layoutId="hoverBackground"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1, transition: { duration: 0.15 } }}
-                exit={{ opacity: 0, transition: { duration: 0.15, delay: 0.2 } }}
+                exit={{
+                  opacity: 0,
+                  transition: { duration: 0.15, delay: 0.2 },
+                }}
               />
             )}
           </AnimatePresence>
@@ -69,13 +78,14 @@ export const Card = ({
 }: {
   className?: string;
   children: React.ReactNode;
-  project: typeof projects[0];
+  project: (typeof projects)[0];
 }) => {
   const [isButtonHovered, setIsButtonHovered] = useState(false);
+  const isMobile = useIsMobile();
   return (
     <div
       className={cn(
-        "rounded-2xl h-full w-full p-4 overflow-hidden border-2 border-[#273B52] hover:border-[#F5F5F5] relative z-20 group transition-colors duration-150",
+        "rounded-lg lg:rounded-2xl h-full w-full p-4 overflow-hidden border-2 border-[#273B52] hover:border-[#F5F5F5] relative z-20 group transition-colors duration-150",
         className
       )}
     >
@@ -90,7 +100,9 @@ export const Card = ({
         />
         <Button
           text="Github"
-          className={`group-hover:border-[#F5F5F5] pointer-none ${isButtonHovered ? 'text-[#273B52]' : 'group-hover:text-white'}`}
+          className={`group-hover:border-[#F5F5F5] pointer-none ${
+            isButtonHovered ? "text-[#273B52]" : "group-hover:text-white"
+          }`}
           innerDiv="bg-[#F5F5F5]"
           setIsButtonHovered={setIsButtonHovered}
           href={project.github}
@@ -99,6 +111,29 @@ export const Card = ({
       <div className="relative z-30 flex flex-col h-full w-full gap-[2vw]">
         {children}
       </div>
+      {isMobile && (
+        <div className="flex w-full lg:p-4 mt-4 justify-end gap-[1vw] h-full items-end top-0 left-0 z-40">
+          <Button
+            {...(isMobile && { not: true })}
+            text="Live link"
+            className="bg-transparent"
+            innerDiv="bg-[#F5F5F5]"
+            duration={0.8}
+            parent
+            href={project.link}
+          />
+          <Button
+            {...(isMobile && { not: true })}
+            text="Github"
+            className={`group-hover:border-[#F5F5F5] pointer-none ${
+              isButtonHovered ? "text-[#273B52]" : "group-hover:text-white"
+            }`}
+            innerDiv="bg-[#F5F5F5]"
+            setIsButtonHovered={setIsButtonHovered}
+            href={project.github}
+          />
+        </div>
+      )}
     </div>
   );
 };
@@ -113,7 +148,7 @@ export const CardTitle = ({
   return (
     <h4
       className={cn(
-        "text-[#273B52] font-bold text-[4vw] w-[70%] leading-tight font-1 group-hover:text-[#F5F5F5] transition-colors duration-150",
+        "text-[#273B52] font-bold text-[8vw] lg:text-[4vw] w-[70%] leading-tight font-1 group-hover:text-[#F5F5F5] transition-colors duration-150",
         className
       )}
     >
@@ -133,7 +168,7 @@ export const CardDescription = ({
   return (
     <p
       className={cn(
-        "text-zinc-500 font-semibold group-hover:text-[#F5F5F5] tracking-wide leading-relaxed text-[1.25vw] !h-full font-2 transition-colors duration-150",
+        "text-zinc-500 font-semibold group-hover:text-[#F5F5F5] tracking-wide leading-relaxed text-[2.7vw] lg:text-[1.25vw] !h-full font-2 transition-colors duration-150",
         className
       )}
     >

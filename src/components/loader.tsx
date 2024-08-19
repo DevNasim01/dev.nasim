@@ -56,21 +56,20 @@ const Loader: React.FC = () => {
         .to(".value", {
           x: '-100%',
           opacity: 0,
-          duration: 1,
+          duration: 1.5,
           ease: "power2.inOut",
-          delay: 2,
         })
         .to(".loader-section", {
           y: "-100%",
-          duration: 2.2,
-          ease: "power3.inOut",
+          duration: 2,
+          ease: "expo.inOut",
         })
         .to(
           ".loader-main",
           {
             y: "-100%",
             duration: 2,
-            ease: "power3.inOut",
+            ease: "expo.inOut",
             onComplete: () => {
               // Enable scrolling after the animation completes
               const bodyStyle = document.body.style;
@@ -85,7 +84,7 @@ const Loader: React.FC = () => {
   }, [isLoaded, isCountComplete]);
 
   return (
-    <main className="absolute h-screen w-full bg-[#1c3451] loader-main z-[100]">
+    <main className="absolute h-screen w-full bg-[#212321] loader-main z-[100]">
       <section className="flex h-full w-full items-end loader-section text-[30vw] font-2 bg-[#3b5a7d] leading-none">
         <span className="value drop-shadow-2xl text-white">{value}</span>
       </section>

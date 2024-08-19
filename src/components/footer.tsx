@@ -32,36 +32,38 @@ export default function Footer() {
           borderRadius,
         }}
       >
-        <div className="w-[60%] h-full flex justify-end items-center flex-col">
-          <div className="w-full h-[30%] pt-[3.2vw] px-[2.2vw] font-2">
-            <p className="text-[1.5vw] font-semibold text-left ml-[8vw] leading-relaxed">
+        <div className="lg:w-[60%] w-[80%] h-full flex justify-end items-center flex-col">
+          <div className="w-full h-[30%] lg:pt-[3.2vw] px-[2.2vw] font-2 flex flex-col justify-end gap-3 pb-4 lg:gap-0">
+            <p className="lg:text-[1.7vw] text-[3.8vw] font-semibold  lg:ml-[8vw] lg:leading-relaxed leading-none lg:text-nowrap">
               Ready to bring your vision to life?
             </p>
-            <p className="text-[1vw] text-left">
+            <p className="lg:text-[1.2vw] text-[2.5vw] leading-none lg:leading-normal">
               Let&apos;s start building something incredible together! Reach out to
               us today and let&apos;s kickstart your next project into high gear.
             </p>
           </div>
-          <div className="bg-[#212321] h-full w-full rounded-tl-3xl flex justify-end items-end pointer-org">
-            <div className="px-[1.7vw] pb-[5.8vw] text-white mb-[7vw] border-r h-fit">
-              <h2 className="text-[7vw] font-1 leading-none opacity-85">
+          <div className="bg-[#212321] h-full w-full rounded-tl-3xl flex justify-end lg:items-end items-center pointer-org">
+            <div className="px-[1.7vw] py-[7vw] lg:pb-[5.8vw] text-white mb-[7vw] border-r h-fit">
+              <h2 className="lg:text-[7vw] text-[12vw] font-1 leading-none opacity-85">
                 devNasim
               </h2>
-              <p className="font-2 text-right w-full lowercase text-[1.2vw] leading-none">
+              <p className="font-2 text-right w-full lowercase lg:text-[1.2vw] text-[2vw] leading-none">
                 WEB DEVELOPER & SOFTWARE ENGINEER
               </p>
             </div>
           </div>
         </div>
 
-        <div className="w-full bg-[#212321] h-full rounded-tl-3xl pointer-org flex gap-[2.5vw] pl-[5vw] items-end pb-[12vw] text-[1.4vw]">
-          <div className=" p-[1vw] gap-[1.2vw] font-2 text-white flex flex-col">
+        <div className="w-full bg-[#212321] h-full rounded-tl-3xl pointer-org flex gap-[2.5vw] pl-[5vw] items-start pb-[12vw] lg:text-[1.4vw] text-[4vw] flex-col">
+          <div className="h-[30%]"> </div>
+          <div className="h-full flex flex-col justify-center lg:flex-row lg:items-end">
+          <div className=" lg:p-[2vw] p-[4vw] lg:gap-[1.2vw] gap-[2vw] font-2 text-white flex flex-col">
             <Link
               to="top"
               spy={true}
               smooth={true}
               duration={5000}
-              className="pointer-inner-none-2 hover:drop-shadow-lg cursor-none hover:opacity-100 hover:scale-110 transition-all duration-300 opacity-80"
+              className="pointer-inner-none-2 lg:hover:drop-shadow-lg cursor-none lg:hover:opacity-lg:hover:scale-110 transition-all duration-300 opacity-80"
             >
               Back to top
             </Link>
@@ -70,7 +72,7 @@ export default function Footer() {
               spy={true}
               smooth={true}
               duration={4500}
-              className="pointer-inner-none-2 hover:drop-shadow-lg cursor-none hover:opacity-100 hover:scale-110 transition-all duration-300 opacity-80"
+              className="pointer-inner-none-2 lg:hover:drop-shadow-lg cursor-none lg:hover:opacity-lg:hover:scale-110 transition-all duration-300 opacity-80"
             >
               About
             </Link>
@@ -79,19 +81,19 @@ export default function Footer() {
               spy={true}
               smooth={true}
               duration={3200}
-              className="pointer-inner-none-2 hover:drop-shadow-lg cursor-none hover:opacity-100 hover:scale-110 transition-all duration-300 opacity-80"
+              className="pointer-inner-none-2 lg:hover:drop-shadow-lg cursor-none lg:hover:opacity-lg:hover:scale-110 transition-all duration-300 opacity-80"
             >
               What i do
             </Link>
           </div>
-          <div className=" p-[1vw] gap-[1.2vw] font-2 text-white flex flex-col">
+          <div className=" lg:p-[2vw] p-[4vw] lg:gap-[1.2vw] gap-[2vw] font-2 text-white flex flex-col">
             <Link
               to="project"
               spy={true}
               smooth={true}
               offset={50}
               duration={1000}
-              className="pointer-inner-none-2 hover:drop-shadow-lg cursor-none hover:opacity-100 hover:scale-110 transition-all duration-300 opacity-80"
+              className="pointer-inner-none-2 lg:hover:drop-shadow-lg cursor-none lg:hover:opacity-lg:hover:scale-110 transition-all duration-300 opacity-80"
             >
               Project
             </Link>
@@ -100,7 +102,7 @@ export default function Footer() {
               spy={true}
               smooth={true}
               duration={700}
-              className="pointer-inner-none-2 hover:drop-shadow-lg cursor-none hover:opacity-100 hover:scale-110 transition-all duration-300 opacity-80"
+              className="pointer-inner-none-2 lg:hover:drop-shadow-lg cursor-none lg:hover:opacity-lg:hover:scale-110 transition-all duration-300 opacity-80"
             >
               Contact
             </Link>
@@ -109,30 +111,31 @@ export default function Footer() {
               spy={true}
               smooth={true}
               duration={1500}
-              className="pointer-inner-none-2 hover:drop-shadow-lg cursor-none hover:opacity-100 hover:scale-110 transition-all duration-300 opacity-80"
+              className="pointer-inner-none-2 lg:hover:drop-shadow-lg cursor-none lg:hover:opacity-lg:hover:scale-110 transition-all duration-300 opacity-80"
             >
               Detication
             </Link>
           </div>
-          <div className=" p-[1vw] gap-[1.2vw] font-2 text-white flex flex-col">
+          <div className=" lg:p-[2vw] p-[4vw] lg:gap-[1.2vw] gap-[2vw] font-2 text-white flex flex-col">
             <Link
               to=""
-              className="pointer-inner-none-2 hover:drop-shadow-lg cursor-none hover:opacity-100 hover:scale-110 transition-all duration-300 opacity-80"
+              className="pointer-inner-none-2 lg:hover:drop-shadow-lg cursor-none lg:hover:opacity-lg:hover:scale-110 transition-all duration-300 opacity-80"
             >
               Privacy Policy
             </Link>
             <Link
               to=""
-              className="pointer-inner-none-2 hover:drop-shadow-lg cursor-none hover:opacity-100 hover:scale-110 transition-all duration-300 opacity-80"
+              className="pointer-inner-none-2 lg:hover:drop-shadow-lg cursor-none lg:hover:opacity-lg:hover:scale-110 transition-all duration-300 opacity-80"
             >
               Terms and <br /> Conditions
             </Link>
           </div>
+          </div>
         </div>
 
-        <div className="w-[80%] border-t absolute bottom-[7vw] flex pl-[5vw] pr-[8vw] text-white pt-[0.5vw] items-center justify-between z-0 pointer-org">
+        <div className="w-[80%] border-t absolute bottom-[7vw] flex pl-1 lg:pl-[5vw] lg:pr-[8vw] text-white lg:pt-[0.5vw] pt-[2vw] items-center justify-between z-0 pointer-org">
           <SocialLink />
-          <div className="opacity-70 hover:opacity-100 transition-opacity duration-300 flex gap-2 items-center font-2 text-[1.2vw]">
+          <div className="opacitylg:hover:opacity-100 transition-opacity duration-300 flex gap-2 items-center font-2 lg:text-[1.2vw] text-[2.2vw]">
             <span className="border-r px-2 flex gap-2 items-center">
               <i className="fa-regular fa-copyright"></i>devNasim 2024
             </span>

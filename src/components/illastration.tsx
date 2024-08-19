@@ -10,7 +10,7 @@ export default function Illastration(){
 
   return (
     <img
-    className='drop-shadow-2xl'
+    className='drop-shadow-2xl px-10 lg:px-0'
       src="/web.svg"
       alt="loading..."
       onError={handleError}

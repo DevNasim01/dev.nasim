@@ -7,43 +7,85 @@ import { FlipWords } from "./ui/flip-words";
 import { LinkPreview } from "./ui/link-preview";
 import { WobbleCard } from "./ui/wobble-card";
 import WordPullup from "./wordPullup";
+import ImageParallex from "./img-parallex-section";
+import useIsMobile from "@/hooks/useIsMobile";
 
 export default function About() {
+  const isMobile = useIsMobile();
   const words = ["Versatile", "Safe", "Scalable", "Fast"];
   const tech = ["JavaScript", "TypeScript", "React.js", "Next.js"];
 
   return (
     <section
       id="about"
-      className="h-screen w-full flex bg-transparent relative overflow-hidden"
+      className="h-screen w-full flex flex-col-reverse lg:flex-row bg-transparent relative overflow-hidden py-10 lg:py-0"
     >
-      <div className="w-[40%] h-[20%] bg-[#273B52] absolute -top-[25%] -right-[20%] -rotate-45"></div>
-      <div className="w-[40%] h-[20%] bg-[#273B52] absolute -top-[8%] right-10 -rotate-45"></div>
+      <div className="hidden lg:block w-[40%] h-[20%] bg-[#273B52] absolute -top-[25%] -right-[20%] -rotate-45"></div>
+      <div className="hidden lg:block w-[40%] h-[20%] bg-[#273B52] absolute -top-[8%] right-10 -rotate-45"></div>
 
-      <div className="h-full w-[80%] flex items-center justify-center ">
-        <WobbleCard containerClassName="h-1/2 w-1/2 pointer bg-transparent drop-shadow-2xl">
-          {""}
-        </WobbleCard>
+      <div className="h-[44%] lg:h-full w-full lg:w-[80%] flex px-16 lg:px-0 items-center pt-5 lg:pt-0 gap-2">
+        {isMobile ? (
+          <>
+            <div className="h-full w-[30%] flex items-center flex-col text-base justify-center gap-2 py-5">
+              <Link
+                target="_blank"
+                href="https://github.com/DevNasim01"
+                className="rounded-full cursor-none bg-neutral-400/40 h-12 w-12 flex justify-center items-center"
+              >
+                <i className="fa-brands fa-github"></i>
+              </Link>
+
+              <Link
+                target="_blank"
+                href={""}
+                className="rounded-full cursor-none bg-neutral-400/40 h-12 w-12 flex justify-center items-center"
+              >
+                <i className="fa-brands fa-linkedin"></i>
+              </Link>
+
+              <Link
+                target="_blank"
+                 href="https://www.instagram.com/sk.nasim__/"
+                className="rounded-full cursor-none bg-neutral-400/40 h-12 w-12 flex justify-center items-center"
+              >
+                <i className="fa-brands fa-instagram"></i>
+              </Link>
+            </div>
+
+            <ImageParallex className="h-full w-full relative overflow-hidden rounded-xl">
+              <img
+                src="/img-4.webp"
+                alt="img"
+                className="h-[130%] w-full pointer-inner-none absolute top-0 left-0 parallax-content aspect-square"
+              />
+            </ImageParallex>
+          </>
+        ) : (
+          <WobbleCard containerClassName="h-1/2 w-1/2 pointer bg-transparent drop-shadow-2xl">
+            {""}
+          </WobbleCard>
+        )}
       </div>
 
-      <div className="w-full h-full flex flex-col justify-center gap-[1vw] pr-16">
-        <div className="text-[4vw] font-normal text-neutral-600 dark:text-neutral-400 font-1 leading-none mix-blend-difference">
+      <div className="w-full h-full flex flex-col justify-center gap-5 lg:gap-[1vw] lg:pr-16 items-center text-center lg:text-left px-10 lg:px-0 lg:items-start">
+        <div className="text-xl lg:text-[4vw] font-normal text-neutral-600 dark:text-neutral-400 font-1 leading-none">
           Build <FlipWords words={words} />
           <br />
           websites with{" "}
-          <FlipWords words={tech} className="mix-blend-difference -z-10" />
+          <FlipWords words={tech} className="mix-blend-difference" />
         </div>
 
         <WordPullup
+           {...(isMobile && { centered: true })}
           text="I am a dedicated and innovative web developer with extensive experience in front-end development, animation, and database management. With a strong command of programming languages such as Java, Python, and JavaScript, I excel at creating seamless and interactive user experiences. My passion for technology and attention to detail drive my commitment to delivering high-quality, dynamic websites and applications. By continuously expanding my skills in back-end development, I provide comprehensive and robust solutions to meet diverse project needs."
-          className="text-[1.2vw] tracking-wide leading-snug drop-shadow-sm text-justify"
+          className="text-[2.9vw] lg:text-[1.2vw] tracking-wide leading-snug drop-shadow-sm"
         />
-        <div className="flex pl-10 text-[2vw] items-center gap-5">
+        <div className="flex lg:pl-10 items-center gap-2 lg:gap-5 justify-center lg:justify-start">
           <LinkPreview
             url="https://www.nit.ac.in/"
             className="cursor-none  pointer-none"
           >
-            <div className="bg-neutral-400/40 rounded-full p-[1.2vw] aspect-square flex items-center justify-center text-[1.6vw]">
+            <div className="bg-neutral-400/40 rounded-full p-[3vw] lg:p-[1.2vw] aspect-square flex items-center justify-center text-base lg:text-[1.6vw]">
               <i className="fa-solid fa-building-columns"></i>
             </div>
           </LinkPreview>
@@ -51,40 +93,44 @@ export default function About() {
             <LetterPullup
               words="Narula Institute of Technology"
               stagger={0.02}
+              className="text-lg lg:text-[2.5vw]"
             />
             <AnimatedLine padding={false} />
           </div>
         </div>
         <WordPullup
+           {...(isMobile && { centered: true })}
           text="Currently pursuing Bachelor's of Computer Applications (BCA), demonstrating my commitment to continuous learning and academic excellence in the field of technology."
-          className="text-[1.4vw] font-bold drop-shadow-md leading-tight text-[#273B52] "
+          className="text-[3vw] lg:text-[1.4vw] font-bold drop-shadow-md leading-tight text-[#273B52] "
           delay={2}
         />
 
-        <div className="flex gap-[2vw] items-center w-full justify-between flex-row-reverse">
-          <Dock>
-            <DockIcon>
-              <Link
-                target="_blank"
-                href="https://github.com/DevNasim01"
-                className="absolute h-full w-full rounded-full cursor-none"
-              />
-              <i className="fa-brands fa-github"></i>
-            </DockIcon>
+        <div className="flex lg:gap-[2vw] items-center w-full lg:justify-between lg:flex-row-reverse">
+          {!isMobile && (
+            <Dock>
+              <DockIcon>
+                <Link
+                  target="_blank"
+                  href="https://github.com/DevNasim01"
+                  className="absolute h-full w-full rounded-full cursor-none"
+                />
+                <i className="fa-brands fa-github"></i>
+              </DockIcon>
 
-            <DockIcon>
-              <i className="fa-brands fa-linkedin"></i>
-            </DockIcon>
+              <DockIcon>
+                <i className="fa-brands fa-linkedin"></i>
+              </DockIcon>
 
-            <DockIcon>
-              <Link
-                target="_blank"
-                href="https://www.instagram.com/sk.nasim__/"
-                className="absolute h-full w-full rounded-full cursor-none"
-              />
-              <i className="fa-brands fa-instagram"></i>
-            </DockIcon>
-          </Dock>
+              <DockIcon>
+                <Link
+                  target="_blank"
+                  href="https://www.instagram.com/sk.nasim__/"
+                  className="absolute h-full w-full rounded-full cursor-none"
+                />
+                <i className="fa-brands fa-instagram"></i>
+              </DockIcon>
+            </Dock>
+          )}
 
           <Button
             text="download CV"

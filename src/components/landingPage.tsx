@@ -26,7 +26,7 @@ export default function LandingPage() {
           <TextUpParallex
             text=". web Dev"
             default_velocity={3}
-            className="bg-[#F7FCFE] border-y-2 border-black"
+            className="bg-[#F7FCFE] border-y-2 border-black will-change-transform"
           />
           <div className="text-[1.2vw] font-bold font-2 text-[#273B52] leading-snug absolute h-full rotate-45 left-0 w-full">
             <div className=" pointer-inner-none -z-10 w-fit">

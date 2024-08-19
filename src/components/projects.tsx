@@ -14,18 +14,18 @@ export default function Projects() {
         <div className="mt-[10vw]">
           <LetterPullup
             words="FEATURED"
-            className="font-bold text-[12vw] text-[#273B52]"
+            className="font-bold text-[14vw] lg:text-[12vw] text-[#273B52]"
           />
           <LetterPullup
             words="PROJECTS"
-            className="font-bold text-[12vw] relative -top-[2.7vw] text-[#273B52]"
+            className="font-bold text-[14vw] lg:text-[12vw] relative -top-[2.7vw] text-[#273B52]"
           />
         </div>
 
-        <div className="w-[35%]">
+        <div className="lg:w-[35%] w-2/3">
           <WordPullup
             text="Learn more about the projects I&apos;ve successfully builded with latest teachnology and featurs."
-            className="!text-center text-[1.5vw] text-[#273B52] font-bold"
+            className="!text-center text-[3vw] lg:text-[1.5vw] text-[#273B52] font-bold "
             centered
           />
         </div>
@@ -37,16 +37,16 @@ export default function Projects() {
         />
       </div>
 
-      <section className="w-full my-[6vw] h-[75dvh]">
+      <section className="w-full my-[6vw] lg:h-[75dvh]">
         <HoverEffect />
       </section>
 
-      <section className="w-full h-dvh rounded-t-3xl mt-[2vw] mb-[5vw] px-[3vw] flex gap-[1.5vw]">
-      <ImageParallex className="h-full w-full overflow-hidden  relative rounded-xl pointer">
+      <section className="w-full h-dvh rounded-t-3xl mt-[2vw] mb-[5vw] px-[3vw] flex gap-[1.5vw] flex-col lg:flex-row">
+      <ImageParallex className="h-full w-full overflow-hidden  relative rounded-lg lg:rounded-xl pointer bg-red-200">
           <img
             src="/pr-1.webp"
             alt=""
-            className="absolute h-[120%] w-[120%] object-cover top-0 left-0 parallax-content"
+            className="absolute h-[140%] lg:h-[120%] lg:w-[120%] w-full top-0 left-0 parallax-content object-cover"
           />
         </ImageParallex>
 

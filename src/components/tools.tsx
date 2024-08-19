@@ -11,7 +11,7 @@ const Circle = forwardRef<HTMLDivElement, { className?: string; children?: React
       <div
         ref={ref}
         className={cn(
-          "bg-white flex py-2 pl-1 pr-4 items-center gap-2 justify-center rounded-md border-2 border-border hover:shadow-[0_0_20px_-12px_rgba(0,0,0,0.8)] transition-shadow duration-300 pointer",
+          "bg-white z-10 flex py-2 pl-1 pr-4 items-center gap-2 justify-center rounded-md border-2 border-border hover:shadow-[0_0_20px_-12px_rgba(0,0,0,0.8)] transition-shadow duration-300 pointer",
           className
         )}
       >
@@ -34,7 +34,7 @@ export function Tools() {
     <div className="relative flex h-dvh w-full overflow-hidden" ref={containerRef}>
       <div className="flex h-full w-full flex-row justify-between gap-10">
         <div className="flex flex-col justify-around items-start gap-2 w-full my-16">
-          <Circle ref={div1Ref} className="relative left-0 sm:left-52">
+          <Circle ref={div1Ref} className="relative left-60">
             <img
               src="/git.svg"
               alt="Git"

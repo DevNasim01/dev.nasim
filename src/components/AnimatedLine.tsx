@@ -3,6 +3,7 @@ import React, { useRef, useEffect } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import useIsMobile from "@/hooks/useIsMobile";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -16,13 +17,16 @@ interface AnimatedLineProps {
 
 const AnimatedLine: React.FC<AnimatedLineProps> = ({
   color = "black",
-  height = 2,
+  height, // We will set this based on isMobile
   padding = true,
   animation = true, // Default to true
   scrub = 3,
 }) => {
   const lineRef = useRef<SVGLineElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const isMobile = useIsMobile(); // Hook must be inside the component
+
+  const calculatedHeight = height !== undefined ? height : isMobile ? 1 : 2;
 
   useGSAP(() => {
     const line = lineRef.current;
@@ -63,15 +67,15 @@ const AnimatedLine: React.FC<AnimatedLineProps> = ({
 
   return (
     <div ref={containerRef} style={{ width: "100%" }} className={`${padding && 'px-[8vw]'}`}>
-      <svg width="100%" height={height}>
+      <svg width="100%" height={calculatedHeight}>
         <line
           ref={lineRef}
           x1="0"
-          y1={height / 2}
+          y1={calculatedHeight / 2}
           x2="0%" // Set x2 based on animation prop
-          y2={height / 2}
+          y2={calculatedHeight / 2}
           stroke={color}
-          strokeWidth={height}
+          strokeWidth={calculatedHeight}
         />
       </svg>
     </div>

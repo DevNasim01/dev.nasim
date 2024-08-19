@@ -12,6 +12,7 @@ interface ButtonProps {
   setIsButtonHovered?: (hovered: boolean) => void;
   duration?: number;
   href: string;
+  not?: boolean; // New prop to disable animation
 }
 
 const Button = forwardRef<HTMLAnchorElement, ButtonProps>(({
@@ -21,12 +22,14 @@ const Button = forwardRef<HTMLAnchorElement, ButtonProps>(({
   parent = false,
   setIsButtonHovered,
   duration = 0.5,
-  href
+  href,
+  not = false // Default to false
 }, ref) => {
   const innerDivRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLAnchorElement>(null);
 
   const handleMouseEnter = () => {
+    if (not) return; // Skip animation if disabled
     if (setIsButtonHovered) setIsButtonHovered(true);
     gsap.to(innerDivRef.current, {
       x: '100%',
@@ -36,6 +39,7 @@ const Button = forwardRef<HTMLAnchorElement, ButtonProps>(({
   };
 
   const handleMouseLeave = () => {
+    if (not) return; // Skip animation if disabled
     if (setIsButtonHovered) setIsButtonHovered(false);
     gsap.to(innerDivRef.current, {
       x: '-100%',
@@ -58,7 +62,7 @@ const Button = forwardRef<HTMLAnchorElement, ButtonProps>(({
         };
       }
     }
-  }, [parent]);
+  }, [parent, not]);
 
   return (
     <Link 
@@ -67,7 +71,7 @@ const Button = forwardRef<HTMLAnchorElement, ButtonProps>(({
       rel="nonoopener noreferrer"
       ref={buttonRef}
       className={cn(
-        "px-[1.5vw] py-[0.8vw] rounded-md text-[1.1vw] text-[#273B52] border border-[#273B52] relative overflow-hidden transition-colors duration-[500ms] cursor-none flex items-center gap-2 font-2 font-bold tracking-wide button",
+        "!px-[2.4vw] !py-[1.2vw] lg:!px-[1.5vw] lg:!py-[0.8vw] rounded lg:rounded-md text-[3vw] lg:text-[1.1vw] text-[#273B52] border border-[#273B52] relative overflow-hidden transition-colors duration-[500ms] cursor-none flex items-center gap-2 font-2 font-bold tracking-wide button",
         className
       )}
       onMouseEnter={!parent ? handleMouseEnter : undefined}

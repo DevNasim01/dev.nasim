@@ -17,15 +17,6 @@
   font-style: normal;
   font-display: swap;
 }
-/* Add this to your global CSS file or a separate CSS module */
-@layer utilities {
-  .shadow-top-2xl {
-    --tw-shadow: 0 -25px 50px -12px rgb(0 0 0 / 0.25);
-    --tw-shadow-colored: 0 -25px 50px -12px var(--tw-shadow-color);
-    box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
-  }
-}
-
 
 html {
   overflow-x: hidden;
@@ -84,4 +75,3 @@ html.lenis, html.lenis body {
 .wp:hover i{
   transform: scale(1.4);
 }
-
