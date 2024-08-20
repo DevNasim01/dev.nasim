@@ -6,7 +6,7 @@ import { TextUpParallex } from "./text-up-parallex";
 
 const MobileLandingPage = () => {
   return (
-    <div id="top" className="h-dvh w-full relative">
+    <div id="top" className="h-svh w-full relative">
     <NavLinks />
       <Link
         href={"/"}

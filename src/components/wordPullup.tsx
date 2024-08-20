@@ -69,7 +69,7 @@ const WordPullup: React.FC<WordPullupProps> = ({
           key={i}
           ref={(el) => handleRef(el, i)}
           className={cn(
-            "inline-block text-black drop-shadow-sm dark:text-white font-2",
+            "inline-block text-black drop-shadow-sm dark:text-white font-2 will-change-transform",
             className
           )}
           animate={controls} // Always animate using controls

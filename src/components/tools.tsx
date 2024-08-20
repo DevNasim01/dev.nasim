@@ -31,7 +31,7 @@ export function Tools() {
   const div6Ref = useRef<HTMLDivElement>(null);
 
   return (
-    <div className="relative flex h-dvh w-full overflow-hidden" ref={containerRef}>
+    <div className="relative flex h-screen w-full overflow-hidden" ref={containerRef}>
       <div className="flex h-full w-full flex-row justify-between gap-10">
         <div className="flex flex-col justify-around items-start gap-2 w-full my-16">
           <Circle ref={div1Ref} className="relative left-60">

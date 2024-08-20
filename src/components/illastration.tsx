@@ -13,6 +13,8 @@ export default function Illastration(){
     className='drop-shadow-2xl px-10 lg:px-0'
       src="/web.svg"
       alt="loading..."
+      width={500}
+      height={300}
       onError={handleError}
     />
   );

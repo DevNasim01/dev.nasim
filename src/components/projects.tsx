@@ -41,8 +41,8 @@ export default function Projects() {
         <HoverEffect />
       </section>
 
-      <section className="w-full h-dvh rounded-t-3xl mt-[2vw] mb-[5vw] px-[3vw] flex gap-[1.5vw] flex-col lg:flex-row">
-      <ImageParallex className="h-full w-full overflow-hidden  relative rounded-lg lg:rounded-xl pointer bg-red-200">
+      <section className="w-full h-screen rounded-t-3xl mt-[2vw] mb-[5vw] px-[3vw] flex gap-[1.5vw] flex-col lg:flex-row">
+      <ImageParallex className="h-full w-full overflow-hidden  relative rounded-lg lg:rounded-xl pointer">
           <img
             src="/pr-1.webp"
             alt=""

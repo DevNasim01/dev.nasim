@@ -26,7 +26,7 @@ export default function Footer() {
     <footer className="flex justify-center items-center overflow-hidden">
       <motion.div
         ref={ref}
-        className="footer-content h-dvh items-center flex justify-center overflow-hidden relative"
+        className="footer-content h-lvh items-center flex justify-center overflow-hidden relative"
         style={{
           width,
           borderRadius,

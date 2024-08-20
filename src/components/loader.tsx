@@ -84,8 +84,8 @@ const Loader: React.FC = () => {
   }, [isLoaded, isCountComplete]);
 
   return (
-    <main className="absolute h-screen w-full bg-[#212321] loader-main z-[100]">
-      <section className="flex h-full w-full items-end loader-section text-[30vw] font-2 bg-[#3b5a7d] leading-none">
+    <main className="absolute h-dvh w-full bg-[#212321] loader-main z-[100]">
+      <section className="flex h-full w-full items-end loader-section text-[50vw] lg:text-[30vw] font-2 bg-[#3b5a7d] leading-none">
         <span className="value drop-shadow-2xl text-white">{value}</span>
       </section>
     </main>

@@ -39,10 +39,10 @@ export default function HorizontalScroll() {
   }, []); 
 
   return (
-    <main id="what-i-do" className="overflow-x-hidden pointer-org">
+    <main id="what-i-do" className="overflow-x-hidden pointer-org bg-[#212321]">
       <div
       ref={section}
-      className={`min-w-[600vw] lg:min-w-[400vw] h-dvh bg-[#212321] relative flex will-change-transform justify-around`}
+      className={`min-w-[600vw] lg:min-w-[400vw] h-lvh bg-[#212321] relative flex will-change-transform justify-around`}
     >
       <section className=" min-w-[100vw] h-full flex flex-col justify-center items-center ">
         <div className="flex flex-col items-center justify-center">
