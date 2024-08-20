@@ -26,7 +26,7 @@ export default function Footer() {
     <footer className="flex justify-center items-center overflow-hidden">
       <motion.div
         ref={ref}
-        className="footer-content h-lvh items-center flex justify-center overflow-hidden relative"
+        className="footer-content h-svh items-center flex justify-center overflow-hidden relative"
         style={{
           width,
           borderRadius,
@@ -91,7 +91,7 @@ export default function Footer() {
               to="project"
               spy={true}
               smooth={true}
-              offset={50}
+              offset={20}
               duration={1000}
               className="pointer-inner-none-2 lg:hover:drop-shadow-lg cursor-none lg:hover:opacity-lg:hover:scale-110 transition-all duration-300 opacity-80"
             >

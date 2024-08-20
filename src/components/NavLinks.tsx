@@ -11,7 +11,7 @@ const NavLinks = () => {
           spy={true}
           smooth={true}
           duration={700}
-          className="pointer-inner-none-2 lg:hover:text-white transition-all duration-300 lg:hover:scale-125"
+          className="pointer-inner-none-2 hover:text-white transition-all duration-300 hover:scale-125"
         >
           About
         </Link>
@@ -20,7 +20,7 @@ const NavLinks = () => {
           spy={true}
           smooth={true}
           duration={1000}
-          className="pointer-inner-none-2 lg:hover:text-white transition-all duration-300 lg:hover:scale-125 cursor-none"
+          className="pointer-inner-none-2 hover:text-white transition-all duration-300 hover:scale-125 cursor-none"
         >
           Skills
         </Link>
@@ -29,7 +29,7 @@ const NavLinks = () => {
           spy={true}
           smooth={true}
           duration={1700}
-          className="pointer-inner-none-2 lg:hover:text-white transition-all duration-300 lg:hover:scale-125 cursor-none"
+          className="pointer-inner-none-2 hover:text-white transition-all duration-300 hover:scale-125 cursor-none"
         >
           What i do
         </Link>
@@ -37,9 +37,9 @@ const NavLinks = () => {
           to="project"
           spy={true}
           smooth={true}
-          offset={10}
+          offset={0}
           duration={4500}
-          className="pointer-inner-none-2 lg:hover:text-white transition-all duration-300 lg:hover:scale-125 cursor-none"
+          className="pointer-inner-none-2 hover:text-white transition-all duration-300 hover:scale-125 cursor-none"
         >
           Project
         </Link>
@@ -49,20 +49,20 @@ const NavLinks = () => {
           smooth={true}
           offset={-10}
           duration={4500}
-          className="pointer-inner-none-2 lg:hover:text-white transition-all duration-300 lg:hover:scale-125 cursor-none"
+          className="pointer-inner-none-2 hover:text-white transition-all duration-300 hover:scale-125 cursor-none"
         >
           Contact
         </Link>
       </nav>
 
-      <nav className="absolute lg:hidden top-7 text-white w-full flex justify-end pr-10 gap-5 text-xs font-2">
-        <div className="flex flex-col">
+      <nav className="absolute lg:hidden top-7 text-white w-full flex justify-end pr-10 gap-5 text-base font-2">
+        <div className="flex flex-col gap-y-0.5">
           <Link
             to="about"
             spy={true}
             smooth={true}
             duration={700}
-            className="lg:hover:text-white transition-all duration-300 lg:hover:scale-125"
+            className="hover:text-white transition-all duration-300 hover:scale-125"
           >
             About
           </Link>
@@ -71,7 +71,7 @@ const NavLinks = () => {
             spy={true}
             smooth={true}
             duration={1000}
-            className="lg:hover:text-white transition-all duration-300 lg:hover:scale-125 cursor-none"
+            className="hover:text-white transition-all duration-300 hover:scale-125 cursor-none"
           >
             Skills
           </Link>
@@ -80,19 +80,19 @@ const NavLinks = () => {
             spy={true}
             smooth={true}
             duration={1700}
-            className="lg:hover:text-white transition-all duration-300 lg:hover:scale-125 cursor-none"
+            className="hover:text-white transition-all duration-300 hover:scale-125 cursor-none"
           >
             What i do
           </Link>
         </div>
-        <div className="flex flex-col">
+        <div className="flex flex-col gap-2">
           <Link
             to="project"
             spy={true}
             smooth={true}
             offset={50}
             duration={4500}
-            className="lg:hover:text-white transition-all duration-300 lg:hover:scale-125 cursor-none"
+            className="hover:text-white transition-all duration-300 hover:scale-125 cursor-none"
           >
             Project
           </Link>
@@ -102,7 +102,7 @@ const NavLinks = () => {
             smooth={true}
             offset={-10}
             duration={4500}
-            className="lg:hover:text-white transition-all duration-300 lg:hover:scale-125 cursor-none"
+            className="hover:text-white transition-all duration-300 hover:scale-125 cursor-none"
           >
             Contact
           </Link>
