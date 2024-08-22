@@ -20,7 +20,7 @@ const AnimatedLine: React.FC<AnimatedLineProps> = ({
   height, // We will set this based on isMobile
   padding = true,
   animation = true, // Default to true
-  scrub = 3,
+  scrub = 2,
 }) => {
   const lineRef = useRef<SVGLineElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);

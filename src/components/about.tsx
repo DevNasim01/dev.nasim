@@ -4,11 +4,12 @@ import Button from "./button";
 import LetterPullup from "./LetterPullup";
 import { FlipWords } from "./ui/flip-words";
 import { LinkPreview } from "./ui/link-preview";
-import WordPullup from "./wordPullup";
 import useIsMobile from "@/hooks/useIsMobile";
 import dynamic from "next/dynamic";
+import FadeIn from "./fade-in";
 
 const WobbleCard = dynamic(() => import("./ui/wobble-card"), { ssr: false });
+const WordPullup = dynamic(() => import("./wordPullup"), { ssr: false });
 const ImageParallex = dynamic(() => import("./img-parallex-section"), { ssr: false });
 const Dock = dynamic(() => import("./magicui/dock").then(mod => mod.Dock), { ssr: false });
 const DockIcon = dynamic(() => import("./magicui/dock").then(mod => mod.DockIcon), { ssr: false });
@@ -78,11 +79,13 @@ export default function About() {
           <FlipWords words={tech} className="mix-blend-difference" />
         </div>
 
-        <WordPullup
-           {...(isMobile && { centered: true })}
+        {isMobile ? <FadeIn >
+          <p className="text-[3.4vw] tracking-wide leading-snug drop-shadow-sm font-2"> I am a dedicated and innovative web developer with extensive experience in front-end development, animation, and database management. With a strong command of programming languages such as Java, Python, and JavaScript, I excel at creating seamless and interactive user experiences. My passion for technology and attention to detail drive my commitment to delivering high-quality, dynamic websites and applications. By continuously expanding my skills in back-end development, I provide comprehensive and robust solutions to meet diverse project needs.</p>
+        </FadeIn> : <WordPullup
           text="I am a dedicated and innovative web developer with extensive experience in front-end development, animation, and database management. With a strong command of programming languages such as Java, Python, and JavaScript, I excel at creating seamless and interactive user experiences. My passion for technology and attention to detail drive my commitment to delivering high-quality, dynamic websites and applications. By continuously expanding my skills in back-end development, I provide comprehensive and robust solutions to meet diverse project needs."
-          className="text-[3.4vw] lg:text-[1.2vw] tracking-wide leading-snug drop-shadow-sm"
-        />
+          className="text-[1.2vw] tracking-wide leading-snug drop-shadow-sm"
+        />}
+
         <div className="flex lg:pl-10 items-center gap-2 lg:gap-5 justify-center lg:justify-start">
           <LinkPreview
             url="https://www.nit.ac.in/"
@@ -101,12 +104,14 @@ export default function About() {
             <AnimatedLine padding={false} />
           </div>
         </div>
-        <WordPullup
-           {...(isMobile && { centered: true })}
+        
+        {isMobile ? <FadeIn>
+          <p className="text-[3.6vw] font-2 font-bold drop-shadow-md leading-tight text-[#273B52] ">Currently pursuing Bachelor's of Computer Applications (BCA), demonstrating my commitment to continuous learning and academic excellence in the field of technology.</p> 
+        </FadeIn> : <WordPullup
           text="Currently pursuing Bachelor's of Computer Applications (BCA), demonstrating my commitment to continuous learning and academic excellence in the field of technology."
-          className="text-[3.6vw] lg:text-[1.4vw] font-bold drop-shadow-md leading-tight text-[#273B52] "
+          className=""
           delay={2}
-        />
+        />}
 
         <div className="flex lg:gap-[2vw] items-center w-full lg:justify-between lg:flex-row-reverse">
           {!isMobile && (

@@ -5,6 +5,8 @@ import { useState } from "react";
 import Button from "../button";
 import AnimatedLine from "../AnimatedLine";
 import useIsMobile from "@/hooks/useIsMobile";
+import FadeIn from "../fade-in";
+import LetterPullup from "../LetterPullup";
 
 export const projects = [
   {
@@ -152,7 +154,7 @@ export const CardTitle = ({
         className
       )}
     >
-      {children}
+      <FadeIn y={false}>{children}</FadeIn>
       <AnimatedLine padding={false} color="#273B52" />
     </h4>
   );
@@ -166,13 +168,15 @@ export const CardDescription = ({
   children: React.ReactNode;
 }) => {
   return (
-    <p
+    <div
       className={cn(
         "text-zinc-500 font-semibold group-hover:text-[#F5F5F5] tracking-wide leading-relaxed text-[3.4vw] lg:text-[1.25vw] !h-full font-2 transition-colors duration-150",
         className
       )}
     >
+      <FadeIn>
       {children}
-    </p>
+      </FadeIn>
+    </div>
   );
 };

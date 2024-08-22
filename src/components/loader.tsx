@@ -63,14 +63,14 @@ const Loader: React.FC = () => {
         .to(".loader-section", {
           y: "-100%",
           display: "none",
-          duration: 1.7,
+          duration: 1.4,
           ease: "expo.inOut",
         })
         .to(
           ".loader-main",
           {
             y: "-100%",
-            duration: 1.7,
+            duration: 1.4,
             display: "none",
             ease: "expo.inOut",
             onComplete: () => {
@@ -81,7 +81,7 @@ const Loader: React.FC = () => {
               bodyStyle.width = '';
             },
           },
-          "-=1.5"
+          "-=1.2"
         );
     }
   }, [isLoaded, isCountComplete]);

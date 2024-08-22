@@ -1,9 +1,11 @@
-import LetterPullup from "./LetterPullup";
-import WordPullup from "./wordPullup";
 import AnimatedLine from "./AnimatedLine";
 import ImageParallex from "./img-parallex-section";
 import useIsMobile from "@/hooks/useIsMobile";
+import dynamic from "next/dynamic";
+import LetterPullup from "./LetterPullup";
+import FadeIn from "./fade-in";
 
+const WordPullup = dynamic(() => import("./wordPullup"), { ssr: false });
 const Detication = () => {
   const isMobile = useIsMobile();
   return (
@@ -47,11 +49,12 @@ const Detication = () => {
           <AnimatedLine color="#FE5D2F" />
         </div>
         <div className="lg:w-[45%] mt-[8vw] px-10 lg:px-0">
-          <WordPullup
-          {...(isMobile && { centered: true })}
+          {isMobile ? <FadeIn>
+            <p className="text-[#DDDDDD] text-[3.4vw] font-2 drop-shadow-sm text-center">Building software is more than just a job. it&apos;s a craft that I approach with enthusiasm and dedication. Every line of code is written with a commitment to excellence, ensuring that each project is not only functional but also elegant and efficient. My goal is to create digital experiences that resonate with users and stand the test of time, reflecting the passion and care that goes into every aspect of development.</p>
+          </FadeIn> : <WordPullup
             text="Building software is more than just a job. it&apos;s a craft that I approach with enthusiasm and dedication. Every line of code is written with a commitment to excellence, ensuring that each project is not only functional but also elegant and efficient. My goal is to create digital experiences that resonate with users and stand the test of time, reflecting the passion and care that goes into every aspect of development."
-            className="text-[#DDDDDD] lg:text-[1.2vw] text-[3.4vw]"
-          />
+            className="text-[#DDDDDD] text-[1.2vw]"
+          />} 
         </div>
       </section>
     </>

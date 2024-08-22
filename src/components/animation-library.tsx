@@ -1,8 +1,14 @@
+import useIsMobile from "@/hooks/useIsMobile";
 import LetterPullup from "./LetterPullup";
 import TextParallex from "./text-parallax";
-import WordPullup from "./wordPullup";
+import dynamic from "next/dynamic";
+import FadeIn from "./fade-in";
+
+const WordPullup = dynamic(() => import("./wordPullup"), { ssr: false });
+
 
 export default function AnimationLibrary(){
+  const isMobile = useIsMobile();
     return(
         <>
          <div className="lg:py-10 lg:px-28 px-10">
@@ -11,11 +17,11 @@ export default function AnimationLibrary(){
           className="text-[8vw] lg:text-[4vw] font-bold lg:pb-3 pb-1"
           stagger={0.01}
         />
-        <WordPullup
+        {isMobile ? <FadeIn><p className="text-[3vw] leading-snug lowercase font-2">Experience cutting-edge animations on our modern website, where we seamlessly integrate Lenis for smooth scrolling, GSAP for powerful animations, Framer Motion for dynamic transitions, and Locomotive Scroll for enhanced scroll interactions, creating an engaging and visually captivating experience.</p></FadeIn> : <WordPullup
           text="Experience cutting-edge animations on our modern website, where we seamlessly integrate Lenis for smooth scrolling, GSAP for powerful animations, Framer Motion for dynamic transitions, and Locomotive Scroll for enhanced scroll interactions, creating an engaging and visually captivating experience."
-          className="text-[3vw] lg:text-[1.2vw]  leading-snug lowercase"
+          className="text-[1.2vw] leading-snug lowercase"
           stagger={0.01}
-        />
+        />}
       </div>
       <TextParallex />
         </>

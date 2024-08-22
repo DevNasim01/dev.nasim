@@ -3,6 +3,7 @@ import React from "react";
 import Illastration from "./illastration";
 import NavLinks from "./NavLinks";
 import { TextUpParallex } from "./text-up-parallex";
+import FadeIn from "./fade-in";
 
 const MobileLandingPage = () => {
   return (
@@ -22,26 +23,33 @@ const MobileLandingPage = () => {
 
         <div className="h-[60%] w-full bg-[#273B52] flex items-center px-7" style={{borderRadius: "0% 100% 100% 0% / 100% 0% 100% 0% "}}>
         <div className="w-fit">
+          <FadeIn y={false}>
           <p className="text-[5vw] font-2 font-semibold text-[#F7FCFE] leading-snug tracking-tighte lowercase">
             Hey there,
           </p>
+          </FadeIn>
+          <FadeIn delay={0.2} y={false}>
           <h1 className="text-[14vw] font-1 text-[#F7FCFE] leading-none flex items-start gap-2 ml-[2vw] opacity-90">
             <span className="font-2 text-[5vw] mt-[1vw] text-[#D8D8D8]">
               I&apos;m
             </span>
             Sk Nasim Ali
           </h1>
+          </FadeIn>
+          
+          <FadeIn y={false} delay={0.2}>
           <div className="flex font-2 gap-3 text-slate-200 ml-[4vw] text-[4vw] mt-[1vw]">
             into-
             <div className="flex flex-col">
-              <span>animation</span>
-              <span>MERN stack</span>
+              <FadeIn delay={0.4}>animation</FadeIn>
+              <FadeIn delay={0.4}>MERN stack</FadeIn>
             </div>
             <div className="flex flex-col">
-              <span>java</span>
-              <span>python</span>
+              <FadeIn delay={0.4}>java</FadeIn>
+              <FadeIn delay={0.4}>python</FadeIn>
             </div>
           </div>
+          </FadeIn>
         </div>
 
         
@@ -50,7 +58,7 @@ const MobileLandingPage = () => {
 
         
       <div className="absolute bottom-0 left-0 w-full">
-      <div className="text-[7vw] font-1 flex flex-col items-end w-full leading-none uppercase text-[#D8D8D8] mix-blend-difference px-1">
+      <div className="text-[8.2vw] font-1 flex flex-col items-end w-full leading-none uppercase text-[#D8D8D8] mix-blend-difference px-1">
           <span>Turning Ideas</span>
           <span>into</span>
           <span>Interactive Realities</span>

@@ -4,6 +4,7 @@ import { useTransform, useScroll, motion } from "framer-motion";
 import { useEffect, useRef } from "react";
 import { Link } from "react-scroll";
 import SocialLink from "./social-link";
+import FadeIn from "./fade-in";
 export default function Footer() {
   const ref = useRef<HTMLDivElement | null>(null);
   const { scrollYProgress } = useScroll({
@@ -44,12 +45,16 @@ export default function Footer() {
           </div>
           <div className="bg-[#212321] h-full w-full rounded-tl-3xl flex justify-end lg:items-end items-center pointer-org">
             <div className="px-[1.7vw] py-[7vw] lg:pb-[5.8vw] text-white mb-[7vw] border-r h-fit flex flex-col items-end">
+              <FadeIn>
               <h2 className="lg:text-[7vw] text-[12vw] font-1 leading-none opacity-85">
                 devNasim
               </h2>
+              </FadeIn>
+              <FadeIn y={false} rev>
               <p className="font-2 text-right w-[80%] lowercase lg:text-[1.2vw] text-[2.8vw] leading-none">
                 WEB DEVELOPER & SOFTWARE ENGINEER
               </p>
+              </FadeIn>
             </div>
           </div>
         </div>
@@ -64,8 +69,9 @@ export default function Footer() {
               smooth={true}
               duration={5000}
               className="pointer-inner-none-2 lg:hover:drop-shadow-lg cursor-none hover:opacity-100 lg:hover:scale-110 transition-all duration-300 opacity-80"
-            >
+            > <FadeIn>
               Back to top
+            </FadeIn>
             </Link>
             <Link
               to="about"
@@ -73,8 +79,9 @@ export default function Footer() {
               smooth={true}
               duration={4500}
               className="pointer-inner-none-2 lg:hover:drop-shadow-lg cursor-none hover:opacity-100 lg:hover:scale-110 transition-all duration-300 opacity-80"
-            >
+            > <FadeIn>
               About
+            </FadeIn>
             </Link>
             <Link
               to="what-i-do"
@@ -82,8 +89,9 @@ export default function Footer() {
               smooth={true}
               duration={3200}
               className="pointer-inner-none-2 lg:hover:drop-shadow-lg cursor-none hover:opacity-100 lg:hover:scale-110 transition-all duration-300 opacity-80"
-            >
+            > <FadeIn>
               What i do
+            </FadeIn>
             </Link>
           </div>
           <div className=" lg:p-[2vw] p-[4vw] lg:gap-[1.2vw] gap-[2vw] font-2 text-white flex flex-col">
@@ -94,8 +102,9 @@ export default function Footer() {
               offset={20}
               duration={1000}
               className="pointer-inner-none-2 lg:hover:drop-shadow-lg cursor-none hover:opacity-100 lg:hover:scale-110 transition-all duration-300 opacity-80"
-            >
+            > <FadeIn>
               Project
+            </FadeIn>
             </Link>
             <Link
               to="contact"
@@ -103,8 +112,9 @@ export default function Footer() {
               smooth={true}
               duration={700}
               className="pointer-inner-none-2 lg:hover:drop-shadow-lg cursor-none hover:opacity-100 lg:hover:scale-110 transition-all duration-300 opacity-80"
-            >
+            > <FadeIn>
               Contact
+            </FadeIn>
             </Link>
             <Link
               to="detication"
@@ -112,22 +122,25 @@ export default function Footer() {
               smooth={true}
               duration={1500}
               className="pointer-inner-none-2 lg:hover:drop-shadow-lg cursor-none hover:opacity-100 lg:hover:scale-110 transition-all duration-300 opacity-80"
-            >
+            > <FadeIn>
               Detication
+            </FadeIn>
             </Link>
           </div>
           <div className=" lg:p-[2vw] p-[4vw] lg:gap-[1.2vw] gap-[2vw] font-2 text-white flex flex-col">
             <Link
               to=""
               className="pointer-inner-none-2 lg:hover:drop-shadow-lg cursor-none hover:opacity-100 lg:hover:scale-110 transition-all duration-300 opacity-80"
-            >
+            > <FadeIn>
               Privacy Policy
+            </FadeIn>
             </Link>
             <Link
               to=""
               className="pointer-inner-none-2 lg:hover:drop-shadow-lg cursor-none hover:opacity-100 lg:hover:scale-110 transition-all duration-300 opacity-80"
-            >
+            > <FadeIn>
               Terms and <br /> Conditions
+            </FadeIn>
             </Link>
           </div>
           </div>
