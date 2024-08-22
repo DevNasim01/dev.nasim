@@ -21,15 +21,15 @@ export default function About() {
   return (
     <section
       id="about"
-      className="w-full flex flex-col-reverse lg:flex-row bg-transparent relative overflow-hidden py-10 lg:py-0"
+      className="w-full flex flex-col-reverse lg:flex-row bg-transparent relative overflow-hidden py-10 lg:py-[6vw]"
     >
       <div className="hidden lg:block w-[40%] h-[20%] bg-[#273B52] absolute -top-[25%] -right-[20%] -rotate-45"></div>
       <div className="hidden lg:block w-[40%] h-[20%] bg-[#273B52] absolute -top-[8%] right-10 -rotate-45"></div>
 
-      <div className="h-[44%] lg:h-full w-full lg:w-[80%] flex px-16 lg:px-0 items-center pt-5 lg:pt-0 gap-2">
+      <div className=" w-full lg:w-[80%] flex px-16 lg:px-0 items-center justify-center pt-5 lg:pt-0 gap-2">
         {isMobile ? (
           <>
-            <div className="h-full w-[30%] flex items-center flex-col text-base justify-center gap-2 py-5">
+            <div className=" w-[30%] flex items-center flex-col text-base justify-center gap-2 py-5">
               <Link
                 target="_blank"
                 href="https://github.com/DevNasim01"
@@ -64,7 +64,7 @@ export default function About() {
             </ImageParallex>
           </>
         ) : (
-          <WobbleCard containerClassName="h-1/2 w-1/2 pointer bg-transparent drop-shadow-2xl">
+          <WobbleCard containerClassName="h-[50vh] w-1/2 pointer bg-transparent drop-shadow-2xl">
             {""}
           </WobbleCard>
         )}
