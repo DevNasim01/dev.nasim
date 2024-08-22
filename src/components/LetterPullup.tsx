@@ -3,6 +3,7 @@ import { useRef, useEffect, useState } from "react";
 import { motion, useAnimation } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import { cn } from "@/lib/utils";
+import useIsMobile from "@/hooks/useIsMobile";
 
 interface LetterPullupProps {
   className?: string;
@@ -19,11 +20,12 @@ const LetterPullup: React.FC<LetterPullupProps> = ({
   duration = 0.7,
   centered = false, 
 }) => {
+  const isMobile = useIsMobile();
   const letters = words.split("");
   const letterRefs = useRef<(HTMLHeadingElement | null)[]>([]);
   const controls = useAnimation();
   const { ref, inView, entry } = useInView({
-    triggerOnce: false,
+    triggerOnce: isMobile,
     rootMargin: "0px",
     threshold: 1.0,
   });

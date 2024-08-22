@@ -9,7 +9,7 @@ interface SmoothScrollProps {
 
 export default function Lenis({ children }: SmoothScrollProps) {
   const isMobile = useIsMobile();
-  const lerp = !isMobile ? 0.3 : 0.5;
+  const lerping = isMobile ? 0.05 : 0.03;
   useLayoutEffect(() => {
     const preventRightClick = (e: MouseEvent) => {
       e.preventDefault();
@@ -24,7 +24,7 @@ export default function Lenis({ children }: SmoothScrollProps) {
   }, []);
 
   return (
-    <ReactLenis root options={{ lerp: lerp }}>
+    <ReactLenis root options={{ lerp: lerping }}>
       {children}
     </ReactLenis>
   );

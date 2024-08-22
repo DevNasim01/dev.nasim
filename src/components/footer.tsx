@@ -12,7 +12,7 @@ export default function Footer() {
   });
 
   // Define the transformations
-  const width = useTransform(scrollYProgress, [0.8, 1], ["94.5%", "100.5%"]);
+  const width = useTransform(scrollYProgress, [0.8, 1], ["94.5%", "102%"]);
   const borderRadius = useTransform(
     scrollYProgress,
     [0.7, 1],

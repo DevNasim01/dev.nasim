@@ -3,6 +3,7 @@ import { useRef, useEffect, useState } from "react";
 import { motion, useAnimation } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import { cn } from "@/lib/utils";
+import useIsMobile from "@/hooks/useIsMobile";
 
 interface WordPullupProps {
   className?: string;
@@ -21,11 +22,12 @@ const WordPullup: React.FC<WordPullupProps> = ({
   delay = 0,
   centered = false, // Default to left-aligned
 }) => {
+  const isMobile = useIsMobile();
   const words = text.split(" ");
   const wordRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const controls = useAnimation();
   const { ref, inView, entry } = useInView({
-    triggerOnce: false,
+    triggerOnce: isMobile,
     rootMargin: "0px",
     threshold: 1.0,
   });

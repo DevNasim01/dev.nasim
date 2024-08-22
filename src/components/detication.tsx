@@ -9,7 +9,7 @@ const Detication = () => {
   return (
     <>
       <section id="detication"
-        className="section1 bg-[#212321] pb-[12vw] lg:pt-[5vw] relative flex flex-col justify-center -top-1 items-center overflow-hidden pointer-org"
+        className="bg-[#212321] pb-[12vw] lg:pt-[5vw] relative flex flex-col justify-center -top-1 items-center overflow-hidden pointer-org"
       >
         <div className="w-3/4 flex h-[95vh] flex-col lg:flex-row">
           <div className="h-[60%] lg:h-full w-full flex flex-col items-center justify-center lg:items-start mt-[10vw] relative gap-5 lg:gap-0 lg:flex-row">

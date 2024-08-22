@@ -2,13 +2,16 @@ import Link from "next/link";
 import AnimatedLine from "./AnimatedLine";
 import Button from "./button";
 import LetterPullup from "./LetterPullup";
-import { Dock, DockIcon } from "./magicui/dock";
 import { FlipWords } from "./ui/flip-words";
 import { LinkPreview } from "./ui/link-preview";
-import { WobbleCard } from "./ui/wobble-card";
 import WordPullup from "./wordPullup";
-import ImageParallex from "./img-parallex-section";
 import useIsMobile from "@/hooks/useIsMobile";
+import dynamic from "next/dynamic";
+
+const WobbleCard = dynamic(() => import("./ui/wobble-card"), { ssr: false });
+const ImageParallex = dynamic(() => import("./img-parallex-section"), { ssr: false });
+const Dock = dynamic(() => import("./magicui/dock").then(mod => mod.Dock), { ssr: false });
+const DockIcon = dynamic(() => import("./magicui/dock").then(mod => mod.DockIcon), { ssr: false });
 
 export default function About() {
   const isMobile = useIsMobile();
@@ -92,7 +95,7 @@ export default function About() {
           <div>
             <LetterPullup
               words="Narula Institute of Technology"
-              stagger={0.02}
+              stagger={isMobile ? 0.02 : undefined}
               className="text-lg lg:text-[2.5vw]"
             />
             <AnimatedLine padding={false} />
