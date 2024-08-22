@@ -9,9 +9,9 @@ const Detication = () => {
   return (
     <>
       <section id="detication"
-        className="bg-[#212321] pb-[12vw] lg:pt-[5vw] relative flex flex-col justify-center -top-1 items-center overflow-hidden pointer-org"
+        className="bg-[#212321] pb-[12vw] lg:pt-[7vw] relative flex flex-col justify-center -top-1 items-center overflow-hidden pointer-org"
       >
-        <div className="w-3/4 flex h-[70vh] flex-col lg:flex-row">
+        <div className="w-3/4 flex h-[70vh] lg:h-[95vh] flex-col lg:flex-row">
           <div className="lg:h-full w-full flex flex-col items-center justify-center lg:items-start mt-[10vw] relative gap-5 lg:gap-0 lg:flex-row">
             {!isMobile && <ImageParallex className="h-[35%] w-1/2 rounded-3xl relative overflow-hidden">
               <img
