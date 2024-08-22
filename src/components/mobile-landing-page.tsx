@@ -3,7 +3,9 @@ import React from "react";
 import Illastration from "./illastration";
 import NavLinks from "./NavLinks";
 import { TextUpParallex } from "./text-up-parallex";
-import FadeIn from "./fade-in";
+import dynamic from "next/dynamic";
+
+const FadeIn = dynamic(() => import("./fade-in"), { ssr: false });
 
 const MobileLandingPage = () => {
   return (

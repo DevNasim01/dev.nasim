@@ -3,8 +3,8 @@ import ImageParallex from "./img-parallex-section";
 import useIsMobile from "@/hooks/useIsMobile";
 import dynamic from "next/dynamic";
 import LetterPullup from "./LetterPullup";
-import FadeIn from "./fade-in";
 
+const FadeIn = dynamic(() => import("./fade-in"), { ssr: false });
 const WordPullup = dynamic(() => import("./wordPullup"), { ssr: false });
 const Detication = () => {
   const isMobile = useIsMobile();

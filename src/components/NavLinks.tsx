@@ -1,8 +1,10 @@
 "use client"
 import React from "react";
 import { Link } from "react-scroll";
-import FadeIn from "./fade-in";
+
+const FadeIn = dynamic(() => import("./fade-in"), { ssr: false });
 import useIsMobile from "@/hooks/useIsMobile";
+import dynamic from "next/dynamic";
 
 const NavLinks = () => {
   const isMobile = useIsMobile();

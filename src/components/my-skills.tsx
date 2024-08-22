@@ -4,8 +4,8 @@ import SkillsIcone from "./skills-icon";
 import { Tools } from "./tools";
 import { TracingBeam } from "./ui/tracing-beam";
 import dynamic from "next/dynamic";
-import FadeIn from "./fade-in";
 
+const FadeIn = dynamic(() => import("./fade-in"), { ssr: false });
 const WordPullup = dynamic(() => import("./wordPullup"), { ssr: false });
 
 export default function My_Skills() {

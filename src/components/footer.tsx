@@ -4,7 +4,9 @@ import { useTransform, useScroll, motion } from "framer-motion";
 import { useEffect, useRef } from "react";
 import { Link } from "react-scroll";
 import SocialLink from "./social-link";
-import FadeIn from "./fade-in";
+import dynamic from "next/dynamic";
+
+const FadeIn = dynamic(() => import("./fade-in"), { ssr: false });
 export default function Footer() {
   const ref = useRef<HTMLDivElement | null>(null);
   const { scrollYProgress } = useScroll({

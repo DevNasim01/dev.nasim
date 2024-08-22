@@ -2,8 +2,8 @@ import useIsMobile from "@/hooks/useIsMobile";
 import LetterPullup from "./LetterPullup";
 import TextParallex from "./text-parallax";
 import dynamic from "next/dynamic";
-import FadeIn from "./fade-in";
 
+const FadeIn = dynamic(() => import("./fade-in"), { ssr: false });
 const WordPullup = dynamic(() => import("./wordPullup"), { ssr: false });
 
 

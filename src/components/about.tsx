@@ -6,8 +6,8 @@ import { FlipWords } from "./ui/flip-words";
 import { LinkPreview } from "./ui/link-preview";
 import useIsMobile from "@/hooks/useIsMobile";
 import dynamic from "next/dynamic";
-import FadeIn from "./fade-in";
 
+const FadeIn = dynamic(() => import("./fade-in"), { ssr: false });
 const WobbleCard = dynamic(() => import("./ui/wobble-card"), { ssr: false });
 const WordPullup = dynamic(() => import("./wordPullup"), { ssr: false });
 const ImageParallex = dynamic(() => import("./img-parallex-section"), { ssr: false });
@@ -106,9 +106,9 @@ export default function About() {
         </div>
         
         {isMobile ? <FadeIn>
-          <p className="text-[3.6vw] font-2 font-bold drop-shadow-md leading-tight text-[#273B52] ">Currently pursuing Bachelor's of Computer Applications (BCA), demonstrating my commitment to continuous learning and academic excellence in the field of technology.</p> 
+          <p className="text-[3.6vw] font-2 font-bold drop-shadow-md leading-tight text-[#273B52] ">Currently pursuing Bachelor&apos;s of Computer Applications (BCA), demonstrating my commitment to continuous learning and academic excellence in the field of technology.</p> 
         </FadeIn> : <WordPullup
-          text="Currently pursuing Bachelor's of Computer Applications (BCA), demonstrating my commitment to continuous learning and academic excellence in the field of technology."
+          text="Currently pursuing Bachelor&apos;s of Computer Applications (BCA), demonstrating my commitment to continuous learning and academic excellence in the field of technology."
           className=""
           delay={2}
         />}
