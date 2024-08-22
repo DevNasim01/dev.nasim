@@ -21,7 +21,7 @@ export default function About() {
   return (
     <section
       id="about"
-      className="h-screen w-full flex flex-col-reverse lg:flex-row bg-transparent relative overflow-hidden py-10 lg:py-0"
+      className="w-full flex flex-col-reverse lg:flex-row bg-transparent relative overflow-hidden py-10 lg:py-0"
     >
       <div className="hidden lg:block w-[40%] h-[20%] bg-[#273B52] absolute -top-[25%] -right-[20%] -rotate-45"></div>
       <div className="hidden lg:block w-[40%] h-[20%] bg-[#273B52] absolute -top-[8%] right-10 -rotate-45"></div>
@@ -55,11 +55,11 @@ export default function About() {
               </Link>
             </div>
 
-            <ImageParallex className="h-full w-full relative overflow-hidden rounded-xl">
+            <ImageParallex className="h-[30vh] w-full relative overflow-hidden rounded-xl">
               <img
                 src="/img-4.webp"
                 alt="img"
-                className="h-[130%] w-full pointer-inner-none absolute top-0 left-0 parallax-content aspect-square"
+                className="h-[150%] w-full pointer-inner-none absolute top-0 left-0 parallax-content aspect-square"
               />
             </ImageParallex>
           </>
@@ -81,7 +81,7 @@ export default function About() {
         <WordPullup
            {...(isMobile && { centered: true })}
           text="I am a dedicated and innovative web developer with extensive experience in front-end development, animation, and database management. With a strong command of programming languages such as Java, Python, and JavaScript, I excel at creating seamless and interactive user experiences. My passion for technology and attention to detail drive my commitment to delivering high-quality, dynamic websites and applications. By continuously expanding my skills in back-end development, I provide comprehensive and robust solutions to meet diverse project needs."
-          className="text-[2.9vw] lg:text-[1.2vw] tracking-wide leading-snug drop-shadow-sm"
+          className="text-[3.4vw] lg:text-[1.2vw] tracking-wide leading-snug drop-shadow-sm"
         />
         <div className="flex lg:pl-10 items-center gap-2 lg:gap-5 justify-center lg:justify-start">
           <LinkPreview
@@ -96,7 +96,7 @@ export default function About() {
             <LetterPullup
               words="Narula Institute of Technology"
               stagger={isMobile ? 0.02 : undefined}
-              className="text-lg lg:text-[2.5vw]"
+              className="text-xl lg:text-[2.5vw]"
             />
             <AnimatedLine padding={false} />
           </div>
@@ -104,7 +104,7 @@ export default function About() {
         <WordPullup
            {...(isMobile && { centered: true })}
           text="Currently pursuing Bachelor's of Computer Applications (BCA), demonstrating my commitment to continuous learning and academic excellence in the field of technology."
-          className="text-[3vw] lg:text-[1.4vw] font-bold drop-shadow-md leading-tight text-[#273B52] "
+          className="text-[3.6vw] lg:text-[1.4vw] font-bold drop-shadow-md leading-tight text-[#273B52] "
           delay={2}
         />
 

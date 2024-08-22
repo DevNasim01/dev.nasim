@@ -148,7 +148,7 @@ export const CardTitle = ({
   return (
     <h4
       className={cn(
-        "text-[#273B52] font-bold text-[8vw] lg:text-[4vw] w-[70%] leading-tight font-1 group-hover:text-[#F5F5F5] transition-colors duration-150",
+        "text-[#273B52] font-bold text-[9.5vw] lg:text-[4vw] w-[70%] leading-tight font-1 group-hover:text-[#F5F5F5] transition-colors duration-150",
         className
       )}
     >
@@ -168,7 +168,7 @@ export const CardDescription = ({
   return (
     <p
       className={cn(
-        "text-zinc-500 font-semibold group-hover:text-[#F5F5F5] tracking-wide leading-relaxed text-[2.7vw] lg:text-[1.25vw] !h-full font-2 transition-colors duration-150",
+        "text-zinc-500 font-semibold group-hover:text-[#F5F5F5] tracking-wide leading-relaxed text-[3.4vw] lg:text-[1.25vw] !h-full font-2 transition-colors duration-150",
         className
       )}
     >

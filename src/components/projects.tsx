@@ -14,18 +14,18 @@ export default function Projects() {
         <div className="mt-[10vw]">
           <LetterPullup
             words="FEATURED"
-            className="font-bold text-[14vw] lg:text-[12vw] text-[#273B52]"
+            className="font-bold text-[15vw] lg:text-[12vw] text-[#273B52]"
           />
           <LetterPullup
             words="PROJECTS"
-            className="font-bold text-[14vw] lg:text-[12vw] relative -top-[2.7vw] text-[#273B52]"
+            className="font-bold text-[15vw] lg:text-[12vw] relative -top-[2.7vw] text-[#273B52]"
           />
         </div>
 
         <div className="lg:w-[35%] w-2/3">
           <WordPullup
             text="Learn more about the projects I&apos;ve successfully builded with latest teachnology and featurs."
-            className="!text-center text-[3vw] lg:text-[1.5vw] text-[#273B52] font-bold "
+            className="!text-center text-[3.5vw] lg:text-[1.5vw] text-[#273B52] font-bold "
             centered
           />
         </div>
@@ -45,7 +45,7 @@ export default function Projects() {
       <ImageParallex className="h-full w-full overflow-hidden  relative rounded-lg lg:rounded-xl pointer">
           <img
             src="/pr-1.webp"
-            alt=""
+            alt="img"
             className="absolute h-[140%] lg:h-[120%] lg:w-[120%] w-full top-0 left-0 parallax-content object-cover"
           />
         </ImageParallex>

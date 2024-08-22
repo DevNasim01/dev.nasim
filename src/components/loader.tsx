@@ -57,18 +57,21 @@ const Loader: React.FC = () => {
           x: '-100%',
           opacity: 0,
           duration: 1.5,
+          display: "none",
           ease: "power2.inOut",
         })
         .to(".loader-section", {
           y: "-100%",
-          duration: 2,
+          display: "none",
+          duration: 1.7,
           ease: "expo.inOut",
         })
         .to(
           ".loader-main",
           {
             y: "-100%",
-            duration: 2,
+            duration: 1.7,
+            display: "none",
             ease: "expo.inOut",
             onComplete: () => {
               // Enable scrolling after the animation completes
@@ -78,7 +81,7 @@ const Loader: React.FC = () => {
               bodyStyle.width = '';
             },
           },
-          "-=1.9"
+          "-=1.5"
         );
     }
   }, [isLoaded, isCountComplete]);
