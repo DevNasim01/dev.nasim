@@ -129,16 +129,16 @@ export default function Footer() {
             </FadeIn>
             </Link>
           </div>
-          <div className=" lg:p-[2vw] p-[4vw] lg:gap-[1.2vw] gap-[2vw] font-2 text-white flex flex-col">
+          <div className="lg:p-[2vw] p-[4vw] lg:gap-[1.2vw] gap-[1.5vw] font-2 text-white flex flex-col">
             <Link
-              to=""
+              to="https://www.termsfeed.com/live/77520890-966b-435b-a2a4-fc31ec31788b"
               className="pointer-inner-none-2 lg:hover:drop-shadow-lg cursor-none hover:opacity-100 lg:hover:scale-110 transition-all duration-300 opacity-80"
             > <FadeIn>
               Privacy Policy
             </FadeIn>
             </Link>
             <Link
-              to=""
+              to="https://www.termsfeed.com/live/d78acd19-159c-49bc-96c2-cd2359ebf098"
               className="pointer-inner-none-2 lg:hover:drop-shadow-lg cursor-none hover:opacity-100 lg:hover:scale-110 transition-all duration-300 opacity-80"
             > <FadeIn>
               Terms and Conditions

@@ -52,7 +52,7 @@ const AnimatedLine: React.FC<AnimatedLineProps> = ({
   });
 
   // Effect to handle full-width line when animation is false
-  useEffect(() => {
+  useGSAP(() => {
     const line = lineRef.current;
 
     if (!animation && line) {

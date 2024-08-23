@@ -18,8 +18,8 @@ interface FadeInProps {
 export default function FadeIn({
   children,
   threshold = 0.2,
-  duration = 1,
-  delay = 0.2,
+  duration = 0.8,
+  delay = 0,
   stagger = 0.2,
   y = true,
   rev = false,

@@ -96,9 +96,9 @@ export default function About() {
             </div>
           </LinkPreview>
           <div className="w-fit">
-            {isMobile ? <FadeIn y={false}> <h1 className="text-xl font-1 leading-none">Narula Institute of Technology</h1></FadeIn> : <LetterPullup
+            {isMobile ? <FadeIn y={false}> <h1 className="text-xl font-1 leading-none text-left">Narula Institute of Technology</h1></FadeIn> : <LetterPullup
               words="Narula Institute of Technology"
-              stagger={isMobile ? 0.02 : undefined}
+              stagger={0.01}
               className="text-[2.5vw]"
             />}
             <AnimatedLine padding={false} />

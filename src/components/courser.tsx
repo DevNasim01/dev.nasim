@@ -2,9 +2,8 @@
 
 import { useRef, useCallback, useEffect } from "react";
 import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
 
-export default function Courser() {
+export default function Cursor() {
   const innerRef = useRef<HTMLDivElement | null>(null);
   const outerRef = useRef<HTMLDivElement | null>(null);
 

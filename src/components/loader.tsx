@@ -1,6 +1,7 @@
 "use client"
 import { useEffect, useState } from "react";
 import { gsap } from "gsap";
+import { useGSAP } from "@gsap/react";
 
 const Loader: React.FC = () => {
   const [value, setValue] = useState(0);
@@ -49,7 +50,7 @@ const Loader: React.FC = () => {
     }
   }, []);
 
-  useEffect(() => {
+  useGSAP(() => {
     if (isLoaded && isCountComplete) {
       gsap.timeline()
         .to(".value", {

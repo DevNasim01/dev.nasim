@@ -1,9 +1,11 @@
 import useIsMobile from "@/hooks/useIsMobile";
-import SkillsIcone from "./skills-icon";
-import { Tools } from "./tools";
 import { TracingBeam } from "./ui/tracing-beam";
 import dynamic from "next/dynamic";
 
+
+const SkillsIcone = dynamic(() => import("./skills-icon"), { ssr: false });
+const Tools = dynamic(() => import("./tools"), { ssr: false });
+const ReadMoreParagraph = dynamic(() => import("./ReadMoreParagraph"), { ssr: false });
 const FadeIn = dynamic(() => import("./fade-in"), { ssr: false });
 const WordPullup = dynamic(() => import("./wordPullup"), { ssr: false });
 const LetterPullup = dynamic(() => import("./LetterPullup"), { ssr: false });
@@ -22,9 +24,8 @@ export default function My_Skills() {
             <FadeIn y={false}>
               <h1 className="text-[8vw] font-1">Languages and Frameworks</h1>
             </FadeIn>
-            <FadeIn>
-              <p className="text-[3vw] font-2 leading-snug lowercase">
-                Languages and frameworks go beyond mere tools; they are
+            <FadeIn className="text-[3.2vw] font-2 leading-snug lowercase" >
+              <ReadMoreParagraph text="Languages and frameworks go beyond mere tools; they are
                 catalysts for innovation and progress. They empower individuals
                 and organizations to envision, create, and implement
                 transformative solutions. With expertise in versatile
@@ -32,8 +33,7 @@ export default function My_Skills() {
                 power to drive efficiency, scalability, and excellence.
                 Integrating advanced tools with strategic vision, I propel
                 projects forward to achieve impactful outcomes in today&apos;s
-                dynamic digital landscape.
-              </p>
+                dynamic digital landscape." />
             </FadeIn>
           </>
         ) : (
@@ -68,9 +68,8 @@ export default function My_Skills() {
             <FadeIn y={false}>
               <h1 className="text-[8vw] font-1">Technology and Tools</h1>
             </FadeIn>
-            <FadeIn>
-              <p className="text-[3vw] leading-snug lowercase font-2">
-                In today&apos;s digital landscape, technology and tools form the
+            <FadeIn className="text-[3.2vw] leading-snug lowercase font-2">
+              <ReadMoreParagraph text="In today&apos;s digital landscape, technology and tools form the
                 backbone of efficient and innovative workflows. From versatile
                 integrated development environments like VS Code to powerful
                 version control systems such as Git, these tools are
@@ -78,8 +77,7 @@ export default function My_Skills() {
                 collaboration. By harnessing the power of these tools,
                 professionals can accelerate development cycles, optimize
                 resource utilization, and deliver transformative solutions that
-                meet the demands of a dynamic global market.
-              </p>
+                meet the demands of a dynamic global market." />
             </FadeIn>
           </>
         ) : (
