@@ -2,7 +2,8 @@
 
 import { useTransform, useScroll, motion } from "framer-motion";
 import { useEffect, useRef } from "react";
-import { Link } from "react-scroll";
+import { Link as ScrollLink  } from "react-scroll";
+import Link from "next/link";
 import SocialLink from "./social-link";
 import dynamic from "next/dynamic";
 
@@ -65,7 +66,7 @@ export default function Footer() {
           <div className="h-[30%]"> </div>
           <div className="h-full flex flex-col justify-center lg:flex-row lg:items-end">
           <div className=" lg:p-[2vw] p-[4vw] lg:gap-[1.2vw] gap-[2vw] font-2 text-white flex flex-col">
-            <Link
+            <ScrollLink
               to="top"
               spy={true}
               smooth={true}
@@ -74,8 +75,8 @@ export default function Footer() {
             > <FadeIn>
               Back to top
             </FadeIn>
-            </Link>
-            <Link
+            </ScrollLink>
+            <ScrollLink
               to="about"
               spy={true}
               smooth={true}
@@ -84,8 +85,8 @@ export default function Footer() {
             > <FadeIn>
               About
             </FadeIn>
-            </Link>
-            <Link
+            </ScrollLink>
+            <ScrollLink
               to="what-i-do"
               spy={true}
               smooth={true}
@@ -94,10 +95,10 @@ export default function Footer() {
             > <FadeIn>
               What i do
             </FadeIn>
-            </Link>
+            </ScrollLink>
           </div>
           <div className=" lg:p-[2vw] p-[4vw] lg:gap-[1.2vw] gap-[2vw] font-2 text-white flex flex-col">
-            <Link
+            <ScrollLink
               to="project"
               spy={true}
               smooth={true}
@@ -107,8 +108,8 @@ export default function Footer() {
             > <FadeIn>
               Project
             </FadeIn>
-            </Link>
-            <Link
+            </ScrollLink>
+            <ScrollLink
               to="contact"
               spy={true}
               smooth={true}
@@ -117,8 +118,8 @@ export default function Footer() {
             > <FadeIn>
               Contact
             </FadeIn>
-            </Link>
-            <Link
+            </ScrollLink>
+            <ScrollLink
               to="detication"
               spy={true}
               smooth={true}
@@ -127,18 +128,20 @@ export default function Footer() {
             > <FadeIn>
               Detication
             </FadeIn>
-            </Link>
+            </ScrollLink>
           </div>
           <div className="lg:p-[2vw] p-[4vw] lg:gap-[1.2vw] gap-[1.5vw] font-2 text-white flex flex-col">
             <Link
-              to="https://www.termsfeed.com/live/77520890-966b-435b-a2a4-fc31ec31788b"
+              target="_blank"
+              href="https://www.termsfeed.com/live/77520890-966b-435b-a2a4-fc31ec31788b"
               className="pointer-inner-none-2 lg:hover:drop-shadow-lg cursor-none hover:opacity-100 lg:hover:scale-110 transition-all duration-300 opacity-80"
             > <FadeIn>
               Privacy Policy
             </FadeIn>
             </Link>
             <Link
-              to="https://www.termsfeed.com/live/d78acd19-159c-49bc-96c2-cd2359ebf098"
+             target="_blank"
+              href="https://www.termsfeed.com/live/d78acd19-159c-49bc-96c2-cd2359ebf098"
               className="pointer-inner-none-2 lg:hover:drop-shadow-lg cursor-none hover:opacity-100 lg:hover:scale-110 transition-all duration-300 opacity-80"
             > <FadeIn>
               Terms and Conditions
