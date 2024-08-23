@@ -1,6 +1,6 @@
-"use client";
-import { gsap } from "gsap";
+"use client"
 import { useEffect, useState } from "react";
+import { gsap } from "gsap";
 
 const Loader: React.FC = () => {
   const [value, setValue] = useState(0);
@@ -8,44 +8,43 @@ const Loader: React.FC = () => {
   const [isCountComplete, setIsCountComplete] = useState(false);
 
   useEffect(() => {
-    // Disable scrolling when loader is visible
     const bodyStyle = document.body.style;
     bodyStyle.overflow = 'hidden';
     bodyStyle.position = 'fixed';
     bodyStyle.width = '100%';
 
-    // Function to update the loading value
+    // Declare timeoutIds with the correct type
+    const timeoutIds: number[] = [];
+
     const updateValue = () => {
       setValue((prevValue) => {
         const newValue = prevValue + Math.floor(Math.random() * 10) + 1;
         if (newValue >= 100) {
-          setIsCountComplete(true); // Set count completion state
+          setIsCountComplete(true);
           return 100;
         }
         return newValue;
       });
 
       const delay = Math.floor(Math.random() * 200) + 50;
-      setTimeout(updateValue, delay);
+      const timeoutId = window.setTimeout(updateValue, delay);
+      timeoutIds.push(timeoutId);
     };
 
-    // Start updating the value
     updateValue();
 
-    // Check if the document is already loaded
     if (document.readyState === "complete") {
       setIsLoaded(true);
     } else {
-      // Add event listener for the load event
       const handleLoad = () => {
         setIsLoaded(true);
       };
 
       window.addEventListener("load", handleLoad);
 
-      // Cleanup the event listener on component unmount
       return () => {
         window.removeEventListener("load", handleLoad);
+        timeoutIds.forEach(id => window.clearTimeout(id));
       };
     }
   }, []);
@@ -56,7 +55,7 @@ const Loader: React.FC = () => {
         .to(".value", {
           x: '-100%',
           opacity: 0,
-          duration: 1.5,
+          duration: 1,
           display: "none",
           ease: "power2.inOut",
         })
@@ -65,7 +64,7 @@ const Loader: React.FC = () => {
           display: "none",
           duration: 1.4,
           ease: "expo.inOut",
-        })
+        }, "-=0.4")
         .to(
           ".loader-main",
           {
@@ -74,7 +73,6 @@ const Loader: React.FC = () => {
             display: "none",
             ease: "expo.inOut",
             onComplete: () => {
-              // Enable scrolling after the animation completes
               const bodyStyle = document.body.style;
               bodyStyle.overflow = '';
               bodyStyle.position = '';

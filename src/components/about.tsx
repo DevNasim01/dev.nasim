@@ -1,7 +1,6 @@
 import Link from "next/link";
 import AnimatedLine from "./AnimatedLine";
 import Button from "./button";
-import LetterPullup from "./LetterPullup";
 import { FlipWords } from "./ui/flip-words";
 import { LinkPreview } from "./ui/link-preview";
 import useIsMobile from "@/hooks/useIsMobile";
@@ -13,6 +12,7 @@ const WordPullup = dynamic(() => import("./wordPullup"), { ssr: false });
 const ImageParallex = dynamic(() => import("./img-parallex-section"), { ssr: false });
 const Dock = dynamic(() => import("./magicui/dock").then(mod => mod.Dock), { ssr: false });
 const DockIcon = dynamic(() => import("./magicui/dock").then(mod => mod.DockIcon), { ssr: false });
+const LetterPullup = dynamic(() => import("./LetterPullup"), { ssr: false });
 
 export default function About() {
   const isMobile = useIsMobile();
@@ -95,12 +95,12 @@ export default function About() {
               <i className="fa-solid fa-building-columns"></i>
             </div>
           </LinkPreview>
-          <div>
-            <LetterPullup
+          <div className="w-fit">
+            {isMobile ? <FadeIn y={false}> <h1 className="text-xl font-1 leading-none">Narula Institute of Technology</h1></FadeIn> : <LetterPullup
               words="Narula Institute of Technology"
               stagger={isMobile ? 0.02 : undefined}
-              className="text-xl lg:text-[2.5vw]"
-            />
+              className="text-[2.5vw]"
+            />}
             <AnimatedLine padding={false} />
           </div>
         </div>

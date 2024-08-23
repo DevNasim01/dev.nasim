@@ -141,7 +141,7 @@ export default function Footer() {
               to=""
               className="pointer-inner-none-2 lg:hover:drop-shadow-lg cursor-none hover:opacity-100 lg:hover:scale-110 transition-all duration-300 opacity-80"
             > <FadeIn>
-              Terms and <br /> Conditions
+              Terms and Conditions
             </FadeIn>
             </Link>
           </div>

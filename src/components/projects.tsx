@@ -1,33 +1,42 @@
-import LetterPullup from "./LetterPullup";
-import WordPullup from "./wordPullup";
 import Button from "./button";
 import { HoverEffect } from "./ui/card-hover-effect";
 import Contact from "./contact";
 import ImageParallex from "./img-parallex-section";
+import dynamic from "next/dynamic";
+import useIsMobile from "@/hooks/useIsMobile";
 
 
+const LetterPullup = dynamic(() => import("./LetterPullup"), { ssr: false });
+const WordPullup = dynamic(() => import("./wordPullup"), { ssr: false });
+const FadeIn = dynamic(() => import("./fade-in"), { ssr: false });
 
 export default function Projects() {
+  const isMobile = useIsMobile();
   return (
     <>
       <div id="project" className="w-full flex justify-center flex-col overflow-hidden items-center text-center gap-[1vw] z-20">
         <div className="mt-[10vw]">
-          <LetterPullup
+          {isMobile ? <>
+          <FadeIn y={false} className="font-1 text-[15vw] leading-none text-[#273B52]">FEATURED</FadeIn>
+          <FadeIn y={false} className="font-1 text-[15vw] leading-none relative -top-[2.7vw] text-[#273B52]">PROJECTS</FadeIn>
+          </> : <>
+            <LetterPullup
             words="FEATURED"
-            className="font-bold text-[15vw] lg:text-[12vw] text-[#273B52]"
+            className="text-[12vw] text-[#273B52]"
           />
           <LetterPullup
             words="PROJECTS"
-            className="font-bold text-[15vw] lg:text-[12vw] relative -top-[2.7vw] text-[#273B52]"
+            className="text-[12vw] relative -top-[2.7vw] text-[#273B52]"
           />
+          </>}
         </div>
 
         <div className="lg:w-[35%] w-2/3">
-          <WordPullup
+          {isMobile ? <FadeIn className="!text-center text-[3.5vw] text-[#273B52] font-bold font-2 leading-snug mt-5">Learn more about the projects I&apos;ve successfully builded with latest teachnology and featurs.</FadeIn> : <WordPullup
             text="Learn more about the projects I&apos;ve successfully builded with latest teachnology and featurs."
-            className="!text-center text-[3.5vw] lg:text-[1.5vw] text-[#273B52] font-bold "
+            className="!text-center text-[1.5vw] text-[#273B52] font-bold "
             centered
-          />
+          />}
         </div>
 
         <Button

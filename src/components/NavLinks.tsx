@@ -77,7 +77,7 @@ const NavLinks = () => {
             </FadeIn>
           </Link>
         </div>
-      </nav> : <nav className="flex w-1/2 absolute top-[30%] rotate-45 font-2 justify-between text-[1.1vw] lowercase tracking-wide text-[#D8D8D8]">
+      </nav> : <nav className="flex w-1/2 absolute top-[27%] rotate-45 font-2 justify-between text-[1.1vw] lowercase tracking-wide text-[#D8D8D8]">
         <Link
           to="about"
           spy={true}

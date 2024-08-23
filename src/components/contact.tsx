@@ -1,15 +1,16 @@
 import Link from "next/link";
 import AnimatedLine from "./AnimatedLine";
+import FadeIn from "./fade-in";
 
 export default function Contact() {
   return (
     <div id="contact" className="h-[90%] lg:h-full w-full flex flex-col gap-[1.5vw] relative">
-      <h1 className="lg:text-[5vw] text-[10vw] font-1 font-extrabold text-nowrap leading-none text-[#273B52] mt-[5vw]">
+      <FadeIn y={false} className="lg:text-[5vw] text-[10vw] font-1 font-extrabold text-nowrap leading-none text-[#273B52] mt-[5vw]">
         Say something
-      </h1>
+      </FadeIn>
       <AnimatedLine padding={false} color="#273B52" />
-      <div className="mt-[10vw] lg:mt-[5vw] pl-[5vw] text-[4vw] lg:text-[1.2vw] flex flex-col gap-1">
-       <div className="flex items-center">
+      <div className="mt-[15vw] lg:mt-[8vw] pl-[5vw] text-[4vw] lg:text-[1.2vw] flex flex-col gap-1">
+       <FadeIn className="flex items-center">
        <div className="font-2 flex items-center gap-2 group px-2  pointer-inner-none-2">
           <i className="fa-solid fa-circle-dot text-[#D8D8D8] text-[3vw] lg:text-[1vw]"></i>
           <span className="font-2 font-bold"> 91+</span>
@@ -23,9 +24,9 @@ export default function Contact() {
             </Link>
           </span>
         </div>
-       </div>
+       </FadeIn>
         
-        <div className="flex items-center">
+        <FadeIn className="flex items-center">
     <div className="font-2 inline-flex items-center gap-2 group px-2 pointer-inner-none-2">
           <i className="fa-solid fa-circle-dot text-[#D8D8D8] text-[3vw] lg:text-[1vw]"></i>
           <Link href={'https://mail.google.com/mail/?view=cm&fs=1&to=sknasimpc@gmail.com&body=Hello%2C%20I%20am%20Sk%20Nasim%20Ali'} target="_blank" className="lg:hidden">sknasimpc@gmail.com</Link>
@@ -36,7 +37,7 @@ export default function Contact() {
             </Link>
           </span>
         </div>
-        </div>
+        </FadeIn>
 
       </div>
 

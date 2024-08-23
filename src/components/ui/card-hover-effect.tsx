@@ -6,7 +6,6 @@ import Button from "../button";
 import AnimatedLine from "../AnimatedLine";
 import useIsMobile from "@/hooks/useIsMobile";
 import FadeIn from "../fade-in";
-import LetterPullup from "../LetterPullup";
 
 export const projects = [
   {

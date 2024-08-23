@@ -5,9 +5,13 @@ import ScrollTrigger from "gsap/ScrollTrigger";
 import { useRef } from "react";
 import React from "react";
 import { useGSAP } from "@gsap/react";
-import LetterPullup from "./LetterPullup";
 import Button from "./button";
 import useIsMobile from "@/hooks/useIsMobile";
+import dynamic from "next/dynamic";
+
+
+const FadeIn = dynamic(() => import("./fade-in"), { ssr: false });
+const LetterPullup = dynamic(() => import("./LetterPullup"), { ssr: false });
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -46,14 +50,17 @@ export default function HorizontalScroll() {
     >
       <section className=" min-w-[100vw] h-full flex flex-col justify-center items-center ">
         <div className="flex flex-col items-center justify-center">
-          <LetterPullup
+          {isMobile ? <><FadeIn className="w-full text-center text-[12vw] uppercase text-[#9B9E9B] font-1 leading-none">building websites </FadeIn>
+          <FadeIn className="w-full text-center text-[12vw] uppercase text-[#fe5c2fcf] font-1 opacity-70 tracking-normal relative -top-1 leading-none">with latest technology</FadeIn></> : <>
+            <LetterPullup
             words={"building websites"}
-            className=" lg:text-[10vw] text-[12vw] uppercase text-[#9B9E9B] !leading-none heading font-bold"
+            className="text-[10vw] uppercase text-[#9B9E9B]"
           />
           <LetterPullup
             words={"with latest technology"}
-            className=" lg:text-[10vw] text-[12vw] uppercase text-[#fe5c2fcf] opacity-70 tracking-normal !leading-none font-bold relative -top-2 lg:-top-5"
+            className="text-[10vw] uppercase text-[#fe5c2fcf] opacity-70 tracking-normal relative -top-5"
           />
+          </>}
         </div>
       </section>
 
@@ -119,12 +126,12 @@ export default function HorizontalScroll() {
       <section
         className={` h-full flex flex-col justify-center items-center font-bold min-w-[100vw]`}
       >
-        <h1 className="lg:text-[10vw] text-[12vw] uppercase text-[#fe5c2fcf] heading leading-none text-center drop-shadow-sm font-bold font-1 text-nowrap">
+        <FadeIn className="lg:text-[10vw] text-[12vw] uppercase text-[#fe5c2fcf] heading leading-none text-center drop-shadow-sm font-bold font-1 text-nowrap">
           Creating websites
-        </h1>
-        <h1 className="lg:text-[10vw] text-[12vw] uppercase text-[#9B9E9B] text-center leading-none drop-shadow-sm  font-bold font-1 relative -top-1 lg:-top-4 text-nowrap">
+        </FadeIn>
+        <FadeIn className="lg:text-[10vw] text-[12vw] uppercase text-[#9B9E9B] text-center leading-none drop-shadow-sm  font-bold font-1 relative -top-1 lg:-top-4 text-nowrap">
           with cool Animations
-        </h1>
+        </FadeIn>
       </section>
 
       <section
