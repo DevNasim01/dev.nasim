@@ -60,7 +60,7 @@ const MobileLandingPage = () => {
 
         
       <div className="absolute bottom-0 left-0 w-full">
-      <div className="text-[8.2vw] font-1 flex flex-col items-end w-full leading-none uppercase text-[#D8D8D8] mix-blend-difference px-1">
+      <div className="text-[10vw] font-1 flex flex-col items-end w-full leading-none uppercase text-[#D8D8D8] mix-blend-difference px-1">
           <span>Turning Ideas</span>
           <span>into</span>
           <span>Interactive Realities</span>
@@ -68,7 +68,7 @@ const MobileLandingPage = () => {
       <TextUpParallex
             text=". web Dev"
             default_velocity={3}
-            className="bg-[#F7FCFE] border-y-2 border-black will-change-transform"
+            className="bg-[#F7FCFE] border-y-2 border-black will-change-transform text-4xl"
           />
         <Illastration />
         

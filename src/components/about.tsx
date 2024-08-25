@@ -31,32 +31,38 @@ export default function About() {
         {isMobile ? (
           <>
             <div className=" w-[30%] flex items-center flex-col text-base justify-center gap-2 py-5">
+              <FadeIn y={false}>
               <Link
                 target="_blank"
                 href="https://github.com/DevNasim01"
-                className="rounded-full cursor-none bg-neutral-400/40 h-12 w-12 flex justify-center items-center"
+                className="rounded-full cursor-none bg-neutral-400/40 h-12 w-12 flex justify-center items-center drop-shadow-lg"
               >
                 <i className="fa-brands fa-github"></i>
               </Link>
+              </FadeIn>
 
+              <FadeIn y={false}>
               <Link
                 target="_blank"
                 href={""}
-                className="rounded-full cursor-none bg-neutral-400/40 h-12 w-12 flex justify-center items-center"
+                className="rounded-full cursor-none bg-neutral-400/40 h-12 w-12 flex justify-center items-center drop-shadow-lg"
               >
                 <i className="fa-brands fa-linkedin"></i>
               </Link>
+              </FadeIn>
 
+              <FadeIn y={false}>
               <Link
                 target="_blank"
                  href="https://www.instagram.com/sk.nasim__/"
-                className="rounded-full cursor-none bg-neutral-400/40 h-12 w-12 flex justify-center items-center"
+                className="rounded-full cursor-none bg-neutral-400/40 h-12 w-12 flex justify-center items-center drop-shadow-lg"
               >
                 <i className="fa-brands fa-instagram"></i>
               </Link>
+              </FadeIn>
             </div>
 
-            <ImageParallex className="h-[30vh] w-full relative overflow-hidden rounded-xl">
+            <ImageParallex className="h-[30vh] w-full relative overflow-hidden rounded-xl drop-shadow-lg">
               <img
                 src="/assets/me-2.jpg"
                 alt="img"

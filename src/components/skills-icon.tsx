@@ -10,7 +10,7 @@ export default function SkillsIcone() {
         >
           <img
             src="/js.svg"
-            alt="TypeScript"
+            alt="img"
             className="h-[4vw] w-[4vw] hover:bg-slate-100 hover:scale-110 transition-all drop-shadow-lg duration-300"
           />
           <div className="absolute hover:bg-slate-100 -z-10 h-full w-full transition-colors duration-300"></div>
@@ -24,7 +24,7 @@ export default function SkillsIcone() {
         >
           <img
             src="/typescript.svg"
-            alt="TypeScript"
+            alt="img"
             className="h-[4vw] w-[4vw] hover:bg-slate-100 hover:scale-110 transition-all drop-shadow-lg duration-300"
           />
           <div className="absolute hover:bg-slate-100 -z-10 h-full w-full transition-colors duration-300"></div>
@@ -38,7 +38,7 @@ export default function SkillsIcone() {
         >
           <img
             src="/java.svg"
-            alt="TypeScript"
+            alt="img"
             className="h-[4vw] w-[4vw] hover:bg-slate-100 hover:scale-110 transition-all drop-shadow-lg duration-300"
           />
           <div className="absolute hover:bg-slate-100 -z-10 h-full w-full transition-colors duration-300"></div>
@@ -52,7 +52,7 @@ export default function SkillsIcone() {
         >
           <img
             src="/python.svg"
-            alt="TypeScript"
+            alt="img"
             className="h-[4vw] w-[4vw] hover:bg-slate-100 hover:scale-110 transition-all drop-shadow-lg duration-300"
           />
           <div className="absolute hover:bg-slate-100 -z-10 h-full w-full transition-colors duration-300"></div>
@@ -68,7 +68,7 @@ export default function SkillsIcone() {
         >
           <img
             src="/react.svg"
-            alt="TypeScript"
+            alt="img"
             className="h-[4vw] w-[4vw] hover:bg-slate-100 hover:scale-110 transition-all drop-shadow-lg duration-300"
           />
           <div className="absolute hover:bg-slate-100 -z-10 h-full w-full transition-colors duration-300"></div>
@@ -82,7 +82,7 @@ export default function SkillsIcone() {
         >
           <img
             src="/nextjs.svg"
-            alt="TypeScript"
+            alt="img"
             className="h-[4vw] w-[4vw] hover:bg-slate-100 hover:scale-110 transition-all drop-shadow-lg duration-300"
           />
           <div className="absolute hover:bg-slate-100 -z-10 h-full w-full transition-colors duration-300"></div>
@@ -96,7 +96,7 @@ export default function SkillsIcone() {
         >
           <img
             src="/nodejs.svg"
-            alt="TypeScript"
+            alt="img"
             className="h-[4vw] w-[4vw] hover:bg-slate-100 hover:scale-110 transition-all drop-shadow-lg duration-300"
           />
           <div className="absolute hover:bg-slate-100 -z-10 h-full w-full transition-colors duration-300"></div>
@@ -110,7 +110,7 @@ export default function SkillsIcone() {
         >
           <img
             src="/express.svg"
-            alt="TypeScript"
+            alt="img"
             className="h-[4vw] w-[4vw] hover:bg-slate-100 hover:scale-110 transition-all drop-shadow-lg duration-300"
           />
           <div className="absolute hover:bg-slate-100 -z-10 h-full w-full transition-colors duration-300"></div>
@@ -126,7 +126,7 @@ export default function SkillsIcone() {
         >
           <img
             src="/mongo-db.svg"
-            alt="TypeScript"
+            alt="img"
             className="h-[4vw] w-[4vw] hover:bg-slate-100 hover:scale-110 transition-all drop-shadow-lg duration-300"
           />
           <div className="absolute hover:bg-slate-100 -z-10 h-full w-full transition-colors duration-300"></div>
@@ -140,7 +140,7 @@ export default function SkillsIcone() {
         >
           <img
             src="/firebase.svg"
-            alt="TypeScript"
+            alt="img"
             className="h-[4vw] w-[4vw] hover:bg-slate-100 hover:scale-110 transition-all drop-shadow-lg duration-300"
           />
           <div className="absolute hover:bg-slate-100 -z-10 h-full w-full transition-colors duration-300"></div>
@@ -154,7 +154,7 @@ export default function SkillsIcone() {
         >
           <img
             src="/tailwind.svg"
-            alt="TypeScript"
+            alt="img"
             className="h-[4vw] w-[4vw] hover:bg-slate-100 hover:scale-110 transition-all drop-shadow-lg duration-300"
           />
           <div className="absolute hover:bg-slate-100 -z-10 h-full w-full transition-colors duration-300"></div>
@@ -168,7 +168,7 @@ export default function SkillsIcone() {
         >
           <img
             src="/scss.svg"
-            alt="TypeScript"
+            alt="img"
             className="h-[4vw] w-[4vw] hover:bg-slate-100 hover:scale-110 transition-all drop-shadow-lg duration-300"
           />
           <div className="absolute hover:bg-slate-100 -z-10 h-full w-full transition-colors duration-300"></div>

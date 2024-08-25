@@ -12,6 +12,7 @@ import {
 } from "framer-motion";
 
 import { cn } from "@/lib/utils";
+import useIsMobile from "@/hooks/useIsMobile";
 
 interface TextUpParallexProps {
   text: string;
@@ -35,6 +36,7 @@ export function TextUpParallex({
   default_velocity = 5,
   className,
 }: TextUpParallexProps) {
+  const isMobile = useIsMobile();
   function ParallaxText({
     children,
     baseVelocity = 100,
@@ -110,9 +112,9 @@ export function TextUpParallex({
       <ParallaxText baseVelocity={default_velocity} className={className}>
         {text}
       </ParallaxText>
-      <ParallaxText baseVelocity={-default_velocity} className={className}>
+      {!isMobile && <ParallaxText baseVelocity={default_velocity} className={className}>
         {text}
-      </ParallaxText>
+      </ParallaxText>}
     </section>
   );
 }

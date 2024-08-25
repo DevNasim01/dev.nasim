@@ -46,8 +46,8 @@ export default function FadeIn({
 
   // Define the child variants
   const childVariants = {
-    hidden: { opacity: 0, [direction]: rev ? 0 : 20 },
-    visible: { opacity: 1, [direction]: rev ? 20 : 0 },
+    hidden: { opacity: 0, [direction]: rev ? -20 : 20 },
+    visible: { opacity: 1, [direction]: 0 },
   };
 
   return (
