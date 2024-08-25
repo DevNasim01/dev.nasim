@@ -9,7 +9,7 @@ interface SmoothScrollProps {
 
 export default function Lenis({ children }: SmoothScrollProps) {
   const isMobile = useIsMobile();
-  const lerp = isMobile ? 0.04 : 0.02;
+  const lerp = isMobile ? 0.005 : 0.02;
 
   useLayoutEffect(() => {
     const preventRightClick = (e: MouseEvent) => {
