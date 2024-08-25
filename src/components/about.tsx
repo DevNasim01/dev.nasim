@@ -141,10 +141,12 @@ export default function About() {
           )}
 
           <Button
-            text="download CV"
-            href=""
+            text="download Resume"
+            href="/Resume.pdf"
+            download
             className="hover:text-white pointer-none"
-          />
+          >
+          </Button>
         </div>
       </div>
     </section>
