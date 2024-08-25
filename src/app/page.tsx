@@ -11,6 +11,7 @@ import dynamic from "next/dynamic";
 import useIsMobile from "@/hooks/useIsMobile";
 import { useEffect, useState } from "react";
 
+const Toast = dynamic(() => import("@/components/tost"), { ssr: false });
 const Courser = dynamic(() => import("@/components/courser"), { ssr: false });
 const LandingPage = dynamic(() => import("@/components/landingPage"), { ssr: false });
 const MobileLandingPage = dynamic(
@@ -35,7 +36,8 @@ export default function Home() {
   }
 
   return (
-    <>
+    <> 
+    {isMobile && <Toast />}
       {!isMobile && <Courser />}
       {isMobile ? <MobileLandingPage /> : <LandingPage />}
       {isMobile ? <AnimatedLine /> : <AnimatedLine scrub={1} padding={false} />}
