@@ -57,7 +57,7 @@ export default function My_Skills() {
       </div>
       <TracingBeam>
       {isMobile ? 
-          <div className=" w-full pl-14 pr-8 pt-12 pb-8 grid font-1 text-xl gap-2">
+          <div className=" w-full pl-14 pr-8 pt-12 grid font-1 text-xl gap-2">
             <FadeIn y={false} delay={0.2}>
               <Circle className="justify-start border">
                 <img
@@ -199,7 +199,7 @@ export default function My_Skills() {
         {isMobile ? (
           <>
             <FadeIn y={false}>
-              <h1 className="text-[8vw] font-1 mt-4">Technology and Tools</h1>
+              <h1 className="text-[8vw] font-1 mt-8">Technology and Tools</h1>
             </FadeIn>
             <FadeIn className="text-[3.2vw] leading-snug lowercase font-2">
               <ReadMoreParagraph

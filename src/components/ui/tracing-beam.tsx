@@ -4,7 +4,6 @@ import {
   motion,
   useTransform,
   useScroll,
-  useVelocity,
   useSpring,
 } from "framer-motion";
 import { cn } from "@/utils/cn";
@@ -26,10 +25,25 @@ export const TracingBeam = ({
   const [svgHeight, setSvgHeight] = useState(0);
 
   useEffect(() => {
+    const updateSvgHeight = () => {
+      if (contentRef.current) {
+        setSvgHeight(contentRef.current.offsetHeight);
+      }
+    };
+
+    updateSvgHeight();
+
+    const resizeObserver = new ResizeObserver(updateSvgHeight);
     if (contentRef.current) {
-      setSvgHeight(contentRef.current.offsetHeight);
+      resizeObserver.observe(contentRef.current);
     }
-  }, []);
+
+    return () => {
+      if (contentRef.current) {
+        resizeObserver.unobserve(contentRef.current);
+      }
+    };
+  }, [children]);
 
   const y1 = useSpring(
     useTransform(scrollYProgress, [0, 0.8], [50, svgHeight]),
@@ -49,7 +63,7 @@ export const TracingBeam = ({
   return (
     <motion.div
       ref={ref}
-      className={cn("relative w-full lg:max-w-[64vw] mx-auto h-full", className)}
+      className={cn("relative w-full lg:max-w-[64vw] mx-auto min-h-full", className)}
     >
       <div className="absolute left-0 lg:-left-4 md:-left-20 top-3">
         <motion.div
@@ -76,14 +90,14 @@ export const TracingBeam = ({
               borderColor:
                 scrollYProgress.get() > 0 ? "white" : "var(--emerald-600)",
             }}
-            className="h-2 w-2  rounded-full border border-neutral-300 bg-white"
+            className="h-2 w-2 rounded-full border border-neutral-300 bg-white"
           />
         </motion.div>
         <svg
           viewBox={`0 0 20 ${svgHeight}`}
           width="20"
-          height={svgHeight} // Set the SVG height
-          className=" ml-4 block"
+          height={svgHeight}
+          className="ml-4 block"
           aria-hidden="true"
         >
           <motion.path
@@ -111,8 +125,8 @@ export const TracingBeam = ({
               gradientUnits="userSpaceOnUse"
               x1="0"
               x2="0"
-              y1={y1} // set y1 for gradient
-              y2={y2} // set y2 for gradient
+              y1={y1}
+              y2={y2}
             >
               <stop stopColor="#18CCFC" stopOpacity="0"></stop>
               <stop stopColor="#18CCFC"></stop>
@@ -122,7 +136,7 @@ export const TracingBeam = ({
           </defs>
         </svg>
       </div>
-      <div ref={contentRef} className="relative">{children}</div>
+      <div ref={contentRef} className="relative min-h-full">{children}</div>
     </motion.div>
   );
 };
