@@ -1,5 +1,5 @@
 "use client";
-import { ReactLenis } from 'lenis/react';
+import { ReactLenis } from '@studio-freight/react-lenis'
 import { ReactNode, useLayoutEffect } from 'react';
 
 interface SmoothScrollProps {

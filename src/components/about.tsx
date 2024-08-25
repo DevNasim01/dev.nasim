@@ -60,7 +60,7 @@ export default function About() {
               <img
                 src="/assets/me-2.jpg"
                 alt="img"
-                className="h-[150%] w-full pointer-inner-none absolute top-0 left-0 parallax-content aspect-square"
+                className="h-[150%] w-full pointer-inner-none absolute top-0 left-0 parallax-content object-center object-cover"
               />
             </ImageParallex>
           </>
