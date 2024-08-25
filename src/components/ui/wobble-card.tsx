@@ -69,9 +69,9 @@ const Noise = () => {
   return (
     <div className="absolute inset-0 w-full h-full scale-[1.1]">
       <img
-        src=""
+        src="/assets/me.jpg"
         alt="photo"
-        className="h-full w-full object-center"
+        className="h-full w-full object-center object-cover"
       />
     </div>
   );

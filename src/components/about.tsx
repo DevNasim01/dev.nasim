@@ -58,7 +58,7 @@ export default function About() {
 
             <ImageParallex className="h-[30vh] w-full relative overflow-hidden rounded-xl">
               <img
-                src="/img-4.webp"
+                src="/assets/me-2.jpg"
                 alt="img"
                 className="h-[150%] w-full pointer-inner-none absolute top-0 left-0 parallax-content aspect-square"
               />
@@ -142,7 +142,7 @@ export default function About() {
 
           <Button
             text="download Resume"
-            href="/Resume.pdf"
+            href="/assets/Resume.pdf"
             download
             className="hover:text-white pointer-none"
           >
