@@ -26,7 +26,7 @@ const AnimatedLine: React.FC<AnimatedLineProps> = ({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const isMobile = useIsMobile(); // Hook must be inside the component
 
-  const calculatedHeight = height !== undefined ? height : isMobile ? 1 : 2;
+  const calculatedHeight = height !== undefined ? height : isMobile ? 1.3 : 2;
 
   useGSAP(() => {
     const line = lineRef.current;
@@ -47,7 +47,6 @@ const AnimatedLine: React.FC<AnimatedLineProps> = ({
               start: "top bottom",
               end: "bottom 10%",
               scrub: scrub,
-              markers: true,
             },
           }
         );
