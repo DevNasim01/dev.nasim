@@ -53,10 +53,8 @@ export default function Footer() {
                 devNasim
               </h2>
               </FadeIn>
-              <FadeIn y={false} rev>
-              <p className="font-2 text-right w-[80%] lowercase lg:text-[1.2vw] text-[2.8vw] leading-none">
+              <FadeIn y={false} rev className="font-2 text-right w-[80%] lg:w-full lowercase lg:text-[1.2vw] text-[2.8vw] leading-none">
                 WEB DEVELOPER & SOFTWARE ENGINEER
-              </p>
               </FadeIn>
             </div>
           </div>

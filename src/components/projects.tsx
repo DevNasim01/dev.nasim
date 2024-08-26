@@ -1,3 +1,4 @@
+"use client"
 import Button from "./button";
 import { HoverEffect } from "./ui/card-hover-effect";
 import Contact from "./contact";
@@ -51,11 +52,11 @@ export default function Projects() {
       </section>
 
       <section className="w-full h-screen rounded-t-3xl mt-[2vw] mb-[5vw] px-[3vw] flex gap-[1.5vw] flex-col lg:flex-row">
-      <ImageParallex className="h-full w-full overflow-hidden  relative rounded-lg lg:rounded-xl pointer">
+      <ImageParallex className="h-full w-full overflow-hidden relative rounded-lg lg:rounded-xl pointer">
           <img
             src="/pr-1.webp"
             alt="img"
-            className="absolute h-[140%] lg:h-[120%] lg:w-[120%] w-full top-0 left-0 parallax-content object-cover"
+            className="absolute h-[140%] lg:h-[120%] w-full left-0 parallax-content object-cover"
           />
         </ImageParallex>
 

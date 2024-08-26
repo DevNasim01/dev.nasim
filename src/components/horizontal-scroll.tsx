@@ -41,7 +41,7 @@ export default function HorizontalScroll() {
           );
         }
       }
-    }, 3500);
+    }, 2500);
   
     return () => clearTimeout(timer);
   }, [xPercent]);

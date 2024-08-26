@@ -22,7 +22,7 @@ export default function Lenis({ children }: SmoothScrollProps) {
   }, []);
 
   return (
-    <ReactLenis root options={{ lerp: 0.02, syncTouch: true, syncTouchLerp: 0.02, touchMultiplier: 0.78, touchInertiaMultiplier: 28}}>
+    <ReactLenis root options={{ lerp: 0.02, syncTouch: true, syncTouchLerp: 0.02, touchMultiplier: 0.78, touchInertiaMultiplier: 22}}>
       {children}
     </ReactLenis>
   );

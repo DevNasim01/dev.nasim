@@ -1,5 +1,5 @@
 "use client";
-import React, { useRef, useEffect } from "react";
+import React, { useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -32,24 +32,31 @@ const AnimatedLine: React.FC<AnimatedLineProps> = ({
     const line = lineRef.current;
     const container = containerRef.current;
 
-    if (animation && line && container) { // Check if animation is true
-      gsap.fromTo(
-        line,
-        { attr: { x2: "0%" } },
-        {
-          attr: { x2: "100%" },
-          duration: 2,
-          ease: "power3.inOut",
-          scrollTrigger: {
-            trigger: container,
-            start: "top bottom",
-            end: "bottom 10%",
-            scrub: scrub,
-          },
-        }
-      );
-    }
-  });
+    // Delay the whole animation setup using setTimeout
+    const timeoutId = setTimeout(() => {
+      if (animation && line && container) { // Check if animation is true
+        gsap.fromTo(
+          line,
+          { attr: { x2: "0%" } },
+          {
+            attr: { x2: "100%" },
+            duration: 2,
+            ease: "power3.inOut",
+            scrollTrigger: {
+              trigger: container,
+              start: "top bottom",
+              end: "bottom 10%",
+              scrub: scrub,
+              markers: true,
+            },
+          }
+        );
+      }
+    }, 2700); // Set the delay for the whole animation setup
+
+    // Cleanup function to clear the timeout when the component is unmounted or dependencies change
+    return () => clearTimeout(timeoutId);
+  }, [animation, scrub]); // Adding dependencies to ensure the effect re-runs if these props change
 
   // Effect to handle full-width line when animation is false
   useGSAP(() => {
