@@ -231,7 +231,7 @@ export default function My_Skills() {
           </>
         )}
         {isMobile ? (
-          <div className="h-[50vh] w-full bg-yellow-50 grid place-items-center font-1 text-xl">
+          <div className="h-[50svh] w-full bg-yellow-50 grid place-items-center font-1 text-xl">
             {" "}
             Under Devlopment{" "}
           </div>

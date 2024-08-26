@@ -46,7 +46,7 @@ export default function Projects() {
         />
       </div>
 
-      <section className="w-full my-[6vw] lg:h-[75dvh]">
+      <section className="w-full my-[6vw] lg:h-[75svh]">
         <HoverEffect />
       </section>
 

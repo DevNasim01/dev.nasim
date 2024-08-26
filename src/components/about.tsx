@@ -62,7 +62,7 @@ export default function About() {
               </FadeIn>
             </div>
 
-            <ImageParallex className="h-[30vh] w-full relative overflow-hidden rounded-xl drop-shadow-lg">
+            <ImageParallex className="h-[30svh] w-full relative overflow-hidden rounded-xl drop-shadow-lg">
               <img
                 src="/assets/me-2.jpg"
                 alt="img"
@@ -71,7 +71,7 @@ export default function About() {
             </ImageParallex>
           </>
         ) : (
-          <WobbleCard containerClassName="h-[50vh] w-1/2 pointer bg-transparent drop-shadow-2xl">
+          <WobbleCard containerClassName="h-[50svh] w-1/2 pointer bg-transparent drop-shadow-2xl">
             {""}
           </WobbleCard>
         )}

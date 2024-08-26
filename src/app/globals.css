@@ -2,6 +2,48 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  /* Define custom properties with fallback to vh */
+  --svh-unit: 1vh;
+  --dvh-unit: 1vh;
+  --lvh-unit: 1vh;
+
+  /* Check if the browser supports these units */
+  @supports (height: 100dvh) {
+    --dvh-unit: 1dvh;
+  }
+  @supports (height: 100svh) {
+    --svh-unit: 1svh;
+  }
+  @supports (height: 100lvh) {
+    --lvh-unit: 1lvh;
+  }
+}
+
+/* Apply the custom properties as fallbacks */
+.h-dvh {
+  height: calc(var(--dvh-unit) * 100);
+}
+.h-svh {
+  height: calc(var(--svh-unit) * 100);
+}
+.h-lvh {
+  height: calc(var(--lvh-unit) * 100);
+}
+
+/* Fallback for arbitrary values like h-[50svh] */
+.h-\[50svh\] {
+  height: calc(var(--svh-unit) * 50);
+}
+.h-\[50dvh\] {
+  height: calc(var(--dvh-unit) * 50);
+}
+.h-\[50lvh\] {
+  height: calc(var(--lvh-unit) * 50);
+}
+
+/* Add more fallback utility classes as needed for other percentages */
+
 @font-face {
   font-family: 'Bebas Neue Pro';
   src: url('/fonts/FONTSPRINGDEMO-BebasNeueProBold.woff2') format('woff2'),

@@ -2,13 +2,11 @@
 
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
 import React from "react";
-import { useGSAP } from "@gsap/react";
 import Button from "./button";
 import useIsMobile from "@/hooks/useIsMobile";
 import dynamic from "next/dynamic";
-
 
 const FadeIn = dynamic(() => import("./fade-in"), { ssr: false });
 const LetterPullup = dynamic(() => import("./LetterPullup"), { ssr: false });
@@ -20,33 +18,43 @@ export default function HorizontalScroll() {
   const isMobile = useIsMobile();
   const xPercent = isMobile ? -82 : -75;
 
-  // useGSAP hook that runs only once (no dependencies)
-  useGSAP(() => {
+  // State to track if GSAP initialization should occur
+  const [isGsapInitialized, setIsGsapInitialized] = useState(false);
+
+  // Initialize GSAP when the component mounts and dynamic imports are ready
+  useEffect(() => {
     if (section.current) {
-      gsap.fromTo(
-        section.current,
-        { xPercent: 0 },
-        { 
-          xPercent: xPercent, 
-          duration: 2, 
-          ease: "none",
-          scrollTrigger: {
-            trigger: section.current!,
-            pin: true,
-            scrub: 1.4,
-            start: "top top",
-            end: () => `+=${section.current!.scrollWidth - window.innerWidth}`,
-          },
-        }
-      );
+      // Delay initialization to ensure dynamic components have mounted
+      const timer = setTimeout(() => {
+        gsap.fromTo(
+          section.current,
+          { xPercent: 0 },
+          {
+            xPercent: xPercent,
+            duration: 2,
+            ease: "none",
+            scrollTrigger: {
+              trigger: section.current!,
+              pin: true,
+              scrub: 1.4,
+              start: "top top",
+              end: () =>
+                `+=${section.current!.scrollWidth - window.innerWidth}`,
+            },
+          }
+        );
+        setIsGsapInitialized(true); // Mark GSAP as initialized
+      }, 3500); // Adjust the delay as needed
+
+      return () => clearTimeout(timer); // Cleanup timer on unmount
     }
-  }, []); 
+  }, [xPercent]);
 
   return (
     <main id="what-i-do" className="overflow-x-hidden pointer-org bg-[#212321]">
       <div
       ref={section}
-      className={`min-w-[600vw] lg:min-w-[400vw] h-lvh bg-[#212321] relative flex will-change-transform justify-around `}
+      className={`min-w-[600vw] lg:min-w-[400vw] h-svh bg-[#212321] relative flex will-change-transform justify-around `}
     >
       <section className=" min-w-[100vw] h-full flex flex-col justify-center items-center ">
         <div className="flex flex-col items-center justify-center">

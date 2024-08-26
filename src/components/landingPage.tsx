@@ -7,7 +7,7 @@ import FadeIn from "./fade-in";
 export default function LandingPage() {
   return (
     <>
-      <main id="top" className="h-lvh w-full relative overflow-hidden">
+      <main id="top" className="h-svh w-full relative overflow-hidden">
         <div className="left-0 bg-[#273B52] absolute  top-0 rotate-45 h-full -z-10 w-[32vw] overflow-hidden"></div>
         <div className="left-0 absolute  top-0 rotate-45 h-full z-10 w-[32vw] pointer-white overflow-x-hidden "></div>
         <div className="right-0 bg-[#273B52] absolute -top-[42%] h-[40vw] w-[50vw] -rotate-45 pointer-inner-none-white">
