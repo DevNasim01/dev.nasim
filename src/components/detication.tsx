@@ -13,13 +13,13 @@ const Detication = () => {
       <section id="detication"
         className="bg-[#212321] pb-[15vw] lg:pt-[7vw] relative flex flex-col justify-center -top-1 items-center overflow-hidden pointer-org"
       >
-        <div className="w-3/4 flex h-[70svh] lg:h-[95svh] flex-col lg:flex-row">
+        <div className="w-3/4 flex h-[70vh] lg:h-[95vh] flex-col lg:flex-row">
           <div className="lg:h-full w-full flex flex-col items-center justify-center lg:items-start lg:mt-[10vw] relative gap-5 lg:gap-0 lg:flex-row">
             {!isMobile && <ImageParallex className="h-[35%] w-1/2 rounded-3xl relative overflow-hidden">
               <img
                 src="/img-3.webp"
                 alt="img"
-                className="h-[120%] w-full object-cover pointer-inner-none absolute top-0 left-0 parallax-content"
+                className="h-[120%] w-full object-cover pointer-inner-none absolute top-0 left-0 parallax-content will-change-transform"
               />
             </ImageParallex>}
             <h1 className="lg:absolute bottom-0 left-0 z-10 mb-5 lg:my-0">
@@ -45,7 +45,7 @@ const Detication = () => {
             <img
               src="/img-4.webp"
               alt="img"
-              className="h-[140%] lg:h-[120%] w-full pointer-inner-none absolute top-0 left-0 parallax-content aspect-square"
+              className="h-[140%] lg:h-[120%] w-full pointer-inner-none absolute top-0 left-0 parallax-content aspect-square will-change-transform"
             />
           </ImageParallex>
         </div>

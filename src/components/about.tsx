@@ -62,11 +62,11 @@ export default function About() {
               </FadeIn>
             </div>
 
-            <ImageParallex className="h-[30svh] w-full relative overflow-hidden rounded-xl drop-shadow-lg">
+            <ImageParallex className="h-[30vh] w-full relative overflow-hidden rounded-xl">
               <img
                 src="/assets/me-2.jpg"
                 alt="img"
-                className="h-[150%] w-full pointer-inner-none absolute top-0 left-0 parallax-content object-center object-cover"
+                className="h-[150%] w-full pointer-inner-none absolute top-0 left-0 parallax-content object-center object-cover opacity-90"
               />
             </ImageParallex>
           </>

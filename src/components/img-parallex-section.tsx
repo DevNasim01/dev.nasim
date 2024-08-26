@@ -1,7 +1,6 @@
-"use client"
+"use client";
 
-import { useGSAP } from '@gsap/react';
-import React, { useRef } from 'react';
+import React, { useRef, useLayoutEffect } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
@@ -14,7 +13,7 @@ interface ImageProp {
 const ImageParallex: React.FC<ImageProp> = ({ children, className }) => {
     const sectionRef = useRef<HTMLDivElement | null>(null);
 
-    useGSAP(() => {
+    useLayoutEffect(() => {
         if (sectionRef.current) {
             const element = sectionRef.current.querySelector(".parallax-content") as HTMLElement;
             if (element) {
@@ -28,14 +27,17 @@ const ImageParallex: React.FC<ImageProp> = ({ children, className }) => {
                         y: 0,
                         ease: "none",
                         scrollTrigger: {
-                            trigger: element,
+                            trigger: sectionRef.current, // Use sectionRef.current as the trigger
+                            start: "top bottom", // Adjust to ensure the animation starts when needed
+                            end: "bottom top", // Adjust as necessary
                             scrub: true,
+                            // markers: true, // Uncomment for debugging
                         },
                     }
                 );
             }
         }
-    });
+    }, []); // Empty dependency array to run only once after mount
 
     return (
         <section className={className} ref={sectionRef}>

@@ -1,5 +1,4 @@
 "use client";
-import useIsMobile from "@/hooks/useIsMobile";
 import { ReactLenis } from "@studio-freight/react-lenis";
 import { ReactNode, useLayoutEffect } from "react";
 
@@ -8,8 +7,6 @@ interface SmoothScrollProps {
 }
 
 export default function Lenis({ children }: SmoothScrollProps) {
-  const isMobile = useIsMobile();
-  const lerp = isMobile ? 0.005 : 0.02;
 
   useLayoutEffect(() => {
     const preventRightClick = (e: MouseEvent) => {
@@ -25,7 +22,7 @@ export default function Lenis({ children }: SmoothScrollProps) {
   }, []);
 
   return (
-    <ReactLenis root options={{ lerp: lerp, smoothTouch: true, duration: 1.5 }}>
+    <ReactLenis root options={{ lerp: 0.02, syncTouch: true, syncTouchLerp: 0.02, touchMultiplier: 0.78, touchInertiaMultiplier: 28}}>
       {children}
     </ReactLenis>
   );
