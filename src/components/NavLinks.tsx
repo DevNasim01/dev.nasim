@@ -77,69 +77,77 @@ const NavLinks = () => {
             </FadeIn>
           </Link>
         </div>
-      </nav> : <nav className="flex w-1/2 absolute top-[27%] rotate-45 font-2 justify-between text-[1.1vw] lowercase tracking-wide text-[#D8D8D8]">
+      </nav> : <nav className="absolute top-5 text-zinc-700 w-full flex justify-end pr-[2.5vw] gap-[2.5vw] text-base font-2 font-bold">
+        <div className="flex flex-col gap-y-[1vw]">
+          <Link
+            to="about"
+            spy={true}
+            smooth={true}
+            duration={700}
+            className="hover:text-zinc-950 transition-all duration-300 hover:scale-125 cursor-none pointer-inner-none-2"
+          >
+            <FadeIn rev className="">
+            About
+              
+            </FadeIn>
+          </Link>
+          <Link
+            to="skills"
+            spy={true}
+            smooth={true}
+            duration={1000}
+            className="hover:text-zinc-950 transition-all duration-300 hover:scale-125 cursor-none pointer-inner-none-2"
+          >
+            <FadeIn rev className="">
+            Skills
+              
+            </FadeIn>
+          </Link>
+          
+        </div>
+        <div className="flex flex-col gap-y-[1vw]">
         <Link
-          to="about"
-          spy={true}
-          smooth={true}
-          duration={700}
-          className="pointer-inner-none-2 hover:text-white transition-all duration-300 hover:scale-125 cursor-none"
-        >
-          <FadeIn rev>
-          About
-            
-          </FadeIn>
-        </Link>
+            to="what-i-do"
+            spy={true}
+            smooth={true}
+            duration={1700}
+            className="hover:text-zinc-950 transition-all duration-300 hover:scale-125 cursor-none pointer-inner-none-2"
+          >
+            <FadeIn rev className="">
+            What i do
+              
+            </FadeIn>
+          </Link>
+
+          <Link
+            to="project"
+            spy={true}
+            smooth={true}
+            offset={50}
+            duration={4500}
+            className="hover:text-zinc-950 transition-all duration-300 hover:scale-125 cursor-none pointer-inner-none-2"
+          >
+            <FadeIn rev className="">
+            Project
+              
+            </FadeIn>
+          </Link>
+          
+        </div>
+
         <Link
-          to="skills"
-          spy={true}
-          smooth={true}
-          duration={1000}
-          className="pointer-inner-none-2 hover:text-white transition-all duration-300 hover:scale-125 cursor-none"
-        >
-          <FadeIn rev>
-          Skills
-            
-          </FadeIn>
-        </Link>
-        <Link
-          to="what-i-do"
-          spy={true}
-          smooth={true}
-          duration={1700}
-          className="pointer-inner-none-2 hover:text-white transition-all duration-300 hover:scale-125 cursor-none"
-        >
-          <FadeIn rev>
-          What i do
-            
-          </FadeIn>
-        </Link>
-        <Link
-          to="project"
-          spy={true}
-          smooth={true}
-          offset={0}
-          duration={4500}
-          className="pointer-inner-none-2 hover:text-white transition-all duration-300 hover:scale-125 cursor-none"
-        >
-          <FadeIn rev>
-          Project
-            
-          </FadeIn>
-        </Link>
-        <Link
-          to="contact"
-          spy={true}
-          smooth={true}
-          offset={-10}
-          duration={4500}
-          className="pointer-inner-none-2 hover:text-white transition-all duration-300 hover:scale-125 cursor-none"
-        >
-          <FadeIn rev>
-          Contact
-            
-          </FadeIn>
-        </Link>
+            to="contact"
+            spy={true}
+            smooth={true}
+            offset={-10}
+            duration={4500}
+            className="hover:text-zinc-950 transition-all duration-300 hover:scale-125 cursor-none pointer-inner-none-2"
+          >
+            <FadeIn rev className="">
+            Contact
+              
+            </FadeIn>
+          </Link>
       </nav>}
 
       

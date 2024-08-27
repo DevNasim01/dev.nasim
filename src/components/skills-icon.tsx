@@ -6,7 +6,7 @@ export default function SkillsIcone() {
         <MagicCard
           size={250}
           spotlightColor="#0e056d"
-          className="flex w-full pointer flex-col items-center justify-center overflow-hidden p-[2.3vw] shadow-2xl "
+          className="flex w-full pointer flex-col items-center justify-center overflow-hidden p-[2.3vw] 2xl:p-[2.8vw] shadow-2xl "
         >
           <img
             src="/js.svg"
@@ -14,13 +14,13 @@ export default function SkillsIcone() {
             className="h-[4vw] w-[4vw] hover:bg-slate-100 hover:scale-110 transition-all drop-shadow-lg duration-300"
           />
           <div className="absolute hover:bg-slate-100 -z-10 h-full w-full transition-colors duration-300"></div>
-          <p className="font-mono py-2 capitalize text-[1vw]">javascript</p>
+          <p className="font-mono py-2 capitalize text-[1vw] 2xl:text-[1.3vw]">javascript</p>
         </MagicCard>
 
         <MagicCard
           size={250}
           spotlightColor="#0e056d"
-          className="flex w-full pointer flex-col items-center justify-center overflow-hidden p-[2.3vw] shadow-2xl "
+          className="flex w-full pointer flex-col items-center justify-center overflow-hidden p-[2.3vw] 2xl:p-[2.8vw] shadow-2xl "
         >
           <img
             src="/typescript.svg"
@@ -28,13 +28,13 @@ export default function SkillsIcone() {
             className="h-[4vw] w-[4vw] hover:bg-slate-100 hover:scale-110 transition-all drop-shadow-lg duration-300"
           />
           <div className="absolute hover:bg-slate-100 -z-10 h-full w-full transition-colors duration-300"></div>
-          <p className="font-mono py-2 capitalize text-[1vw]">TypeScript</p>
+          <p className="font-mono py-2 capitalize text-[1vw] 2xl:text-[1.3vw]">TypeScript</p>
         </MagicCard>
 
         <MagicCard
           size={250}
           spotlightColor="#0e056d"
-          className="flex w-full pointer flex-col items-center justify-center overflow-hidden p-[2.3vw] shadow-2xl "
+          className="flex w-full pointer flex-col items-center justify-center overflow-hidden p-[2.3vw] 2xl:p-[2.8vw] shadow-2xl "
         >
           <img
             src="/java.svg"
@@ -42,13 +42,13 @@ export default function SkillsIcone() {
             className="h-[4vw] w-[4vw] hover:bg-slate-100 hover:scale-110 transition-all drop-shadow-lg duration-300"
           />
           <div className="absolute hover:bg-slate-100 -z-10 h-full w-full transition-colors duration-300"></div>
-          <p className="font-mono py-2 capitalize text-[1vw]">java</p>
+          <p className="font-mono py-2 capitalize text-[1vw] 2xl:text-[1.3vw]">java</p>
         </MagicCard>
 
         <MagicCard
           size={250}
           spotlightColor="#0e056d"
-          className="flex w-full pointer flex-col items-center justify-center overflow-hidden p-[2.3vw] shadow-2xl "
+          className="flex w-full pointer flex-col items-center justify-center overflow-hidden p-[2.3vw] 2xl:p-[2.8vw] shadow-2xl "
         >
           <img
             src="/python.svg"
@@ -56,7 +56,7 @@ export default function SkillsIcone() {
             className="h-[4vw] w-[4vw] hover:bg-slate-100 hover:scale-110 transition-all drop-shadow-lg duration-300"
           />
           <div className="absolute hover:bg-slate-100 -z-10 h-full w-full transition-colors duration-300"></div>
-          <p className="font-mono py-2 capitalize text-[1vw]">python</p>
+          <p className="font-mono py-2 capitalize text-[1vw] 2xl:text-[1.3vw]">python</p>
         </MagicCard>
       </MagicContainer>
 
@@ -64,7 +64,7 @@ export default function SkillsIcone() {
         <MagicCard
           size={250}
           spotlightColor="#0e056d"
-          className="flex w-full pointer flex-col items-center justify-center overflow-hidden p-[2.3vw] shadow-2xl "
+          className="flex w-full pointer flex-col items-center justify-center overflow-hidden p-[2.3vw] 2xl:p-[2.8vw] shadow-2xl "
         >
           <img
             src="/react.svg"
@@ -72,13 +72,13 @@ export default function SkillsIcone() {
             className="h-[4vw] w-[4vw] hover:bg-slate-100 hover:scale-110 transition-all drop-shadow-lg duration-300"
           />
           <div className="absolute hover:bg-slate-100 -z-10 h-full w-full transition-colors duration-300"></div>
-          <p className="font-mono py-2 capitalize text-[1vw]">react.js</p>
+          <p className="font-mono py-2 capitalize text-[1vw] 2xl:text-[1.3vw]">react.js</p>
         </MagicCard>
 
         <MagicCard
           size={250}
           spotlightColor="#0e056d"
-          className="flex w-full pointer flex-col items-center justify-center overflow-hidden p-[2.3vw] shadow-2xl "
+          className="flex w-full pointer flex-col items-center justify-center overflow-hidden p-[2.3vw] 2xl:p-[2.8vw] shadow-2xl "
         >
           <img
             src="/nextjs.svg"
@@ -86,13 +86,13 @@ export default function SkillsIcone() {
             className="h-[4vw] w-[4vw] hover:bg-slate-100 hover:scale-110 transition-all drop-shadow-lg duration-300"
           />
           <div className="absolute hover:bg-slate-100 -z-10 h-full w-full transition-colors duration-300"></div>
-          <p className="font-mono py-2 capitalize text-[1vw]">next.js</p>
+          <p className="font-mono py-2 capitalize text-[1vw] 2xl:text-[1.3vw]">next.js</p>
         </MagicCard>
 
         <MagicCard
           size={250}
           spotlightColor="#0e056d"
-          className="flex w-full pointer flex-col items-center justify-center overflow-hidden p-[2.3vw] shadow-2xl "
+          className="flex w-full pointer flex-col items-center justify-center overflow-hidden p-[2.3vw] 2xl:p-[2.8vw] shadow-2xl "
         >
           <img
             src="/nodejs.svg"
@@ -100,13 +100,13 @@ export default function SkillsIcone() {
             className="h-[4vw] w-[4vw] hover:bg-slate-100 hover:scale-110 transition-all drop-shadow-lg duration-300"
           />
           <div className="absolute hover:bg-slate-100 -z-10 h-full w-full transition-colors duration-300"></div>
-          <p className="font-mono py-2 capitalize text-[1vw]">node.js</p>
+          <p className="font-mono py-2 capitalize text-[1vw] 2xl:text-[1.3vw]">node.js</p>
         </MagicCard>
 
         <MagicCard
           size={250}
           spotlightColor="#0e056d"
-          className="flex w-full pointer flex-col items-center justify-center overflow-hidden p-[2.3vw] shadow-2xl "
+          className="flex w-full pointer flex-col items-center justify-center overflow-hidden p-[2.3vw] 2xl:p-[2.8vw] shadow-2xl "
         >
           <img
             src="/express.svg"
@@ -114,7 +114,7 @@ export default function SkillsIcone() {
             className="h-[4vw] w-[4vw] hover:bg-slate-100 hover:scale-110 transition-all drop-shadow-lg duration-300"
           />
           <div className="absolute hover:bg-slate-100 -z-10 h-full w-full transition-colors duration-300"></div>
-          <p className="font-mono py-2 capitalize text-[1vw]">express.js</p>
+          <p className="font-mono py-2 capitalize text-[1vw] 2xl:text-[1.3vw]">express.js</p>
         </MagicCard>
       </MagicContainer>
 
@@ -122,7 +122,7 @@ export default function SkillsIcone() {
         <MagicCard
           size={250}
           spotlightColor="#0e056d"
-          className="flex w-full pointer flex-col items-center justify-center overflow-hidden p-[2.3vw] shadow-2xl "
+          className="flex w-full pointer flex-col items-center justify-center overflow-hidden p-[2.3vw] 2xl:p-[2.8vw] shadow-2xl "
         >
           <img
             src="/mongo-db.svg"
@@ -130,13 +130,13 @@ export default function SkillsIcone() {
             className="h-[4vw] w-[4vw] hover:bg-slate-100 hover:scale-110 transition-all drop-shadow-lg duration-300"
           />
           <div className="absolute hover:bg-slate-100 -z-10 h-full w-full transition-colors duration-300"></div>
-          <p className="font-mono py-2 capitalize text-[1vw]">MongoDB</p>
+          <p className="font-mono py-2 capitalize text-[1vw] 2xl:text-[1.3vw]">MongoDB</p>
         </MagicCard>
 
         <MagicCard
           size={250}
           spotlightColor="#0e056d"
-          className="flex w-full pointer flex-col items-center justify-center overflow-hidden p-[2.3vw] shadow-2xl "
+          className="flex w-full pointer flex-col items-center justify-center overflow-hidden p-[2.3vw] 2xl:p-[2.8vw] shadow-2xl "
         >
           <img
             src="/firebase.svg"
@@ -144,13 +144,13 @@ export default function SkillsIcone() {
             className="h-[4vw] w-[4vw] hover:bg-slate-100 hover:scale-110 transition-all drop-shadow-lg duration-300"
           />
           <div className="absolute hover:bg-slate-100 -z-10 h-full w-full transition-colors duration-300"></div>
-          <p className="font-mono py-2 capitalize text-[1vw]">firebase</p>
+          <p className="font-mono py-2 capitalize text-[1vw] 2xl:text-[1.3vw]">firebase</p>
         </MagicCard>
 
         <MagicCard
           size={250}
           spotlightColor="#0e056d"
-          className="flex w-full pointer flex-col items-center justify-center overflow-hidden p-[2.3vw] shadow-2xl "
+          className="flex w-full pointer flex-col items-center justify-center overflow-hidden p-[2.3vw] 2xl:p-[2.8vw] shadow-2xl "
         >
           <img
             src="/tailwind.svg"
@@ -158,13 +158,13 @@ export default function SkillsIcone() {
             className="h-[4vw] w-[4vw] hover:bg-slate-100 hover:scale-110 transition-all drop-shadow-lg duration-300"
           />
           <div className="absolute hover:bg-slate-100 -z-10 h-full w-full transition-colors duration-300"></div>
-          <p className="font-mono py-2 capitalize text-[1vw]">tailwind</p>
+          <p className="font-mono py-2 capitalize text-[1vw] 2xl:text-[1.3vw]">tailwind</p>
         </MagicCard>
 
         <MagicCard
           size={250}
           spotlightColor="#0e056d"
-          className="flex w-full pointer flex-col items-center justify-center overflow-hidden p-[2.3vw] shadow-2xl "
+          className="flex w-full pointer flex-col items-center justify-center overflow-hidden p-[2.3vw] 2xl:p-[2.8vw] shadow-2xl "
         >
           <img
             src="/scss.svg"
@@ -172,7 +172,7 @@ export default function SkillsIcone() {
             className="h-[4vw] w-[4vw] hover:bg-slate-100 hover:scale-110 transition-all drop-shadow-lg duration-300"
           />
           <div className="absolute hover:bg-slate-100 -z-10 h-full w-full transition-colors duration-300"></div>
-          <p className="font-mono py-2 capitalize text-[1vw]">scss</p>
+          <p className="font-mono py-2 capitalize text-[1vw] 2xl:text-[1.3vw]">scss</p>
         </MagicCard>
       </MagicContainer>
     </MagicContainer>

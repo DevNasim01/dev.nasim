@@ -86,11 +86,11 @@ export const Card = ({
   return (
     <div
       className={cn(
-        "rounded-lg lg:rounded-2xl h-full w-full p-4 overflow-hidden border-2 border-[#273B52] hover:border-[#F5F5F5] relative z-20 group transition-colors duration-150",
+        "rounded-lg lg:rounded-2xl h-full w-full p-[2vw] overflow-hidden border-2 border-[#273B52] hover:border-[#F5F5F5] relative z-20 group transition-colors duration-150",
         className
       )}
     >
-      <div className="flex w-full p-4 justify-end gap-[1vw] h-full items-end group absolute top-0 left-0 z-40 pointer-white">
+      <div className="flex w-full p-[2vw] justify-end gap-[1vw] h-full items-end group absolute top-0 left-0 z-40 pointer-white">
         <Button
           text="Live link"
           className="group-hover:text-[#273B52] group-hover:border-[#F5F5F5] bg-transparent"

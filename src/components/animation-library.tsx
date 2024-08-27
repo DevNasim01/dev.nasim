@@ -21,11 +21,11 @@ export default function AnimationLibrary(){
         
           <LetterPullup
           words="Other animation librays"
-          className="text-[8vw] lg:text-[4vw] font-bold lg:pb-3 pb-1"
+          className="text-[4vw] 2xl:text-[5vw] font-bold lg:pb-3 pb-1"
           stagger={0.01}
         /> <WordPullup
           text="Experience cutting-edge animations on our modern website, where we seamlessly integrate Lenis for smooth scrolling, GSAP for powerful animations, Framer Motion for dynamic transitions, and Locomotive Scroll for enhanced scroll interactions, creating an engaging and visually captivating experience."
-          className="text-[1.2vw] leading-snug lowercase"
+          className="text-[1.2vw] 2xl:text-[1.5vw] leading-snug lowercase"
           stagger={0.01}
         />
         

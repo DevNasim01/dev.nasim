@@ -35,6 +35,9 @@ export default function Cursor() {
     } else if (target.classList.contains("pointer-inner-none")) {
       gsap.to(inner, { scale: 0, duration: 0.6, ease: "power3" });
       gsap.to(outer, { zIndex: 100, scale: 4, duration: 0.6, ease: "power3" });
+    } else if (target.classList.contains("pointer-inner-none-s")) {
+      gsap.to(inner, { scale: 0, duration: 0.6, ease: "power3" });
+      gsap.to(outer, { zIndex: 100, borderColor: "#FE5D2F", duration: 0.6, ease: "power3" });
     } else if (target.classList.contains("pointer-org")) {
       gsap.to(inner, { backgroundColor: '#FE5D2F' });
       gsap.to(outer, { borderColor: '#FE5D2F' });
@@ -62,19 +65,22 @@ export default function Cursor() {
     } else if (target.classList.contains("pointer-org") || target.classList.contains("pointer-inner-none-white")) {
       gsap.to(inner, { backgroundColor: '#273B52' });
       gsap.to(outer, { borderColor: '#212321' });
+    } else if (target.classList.contains("pointer-inner-none-s")) {
+      gsap.to(inner, { scale: 1, backgroundColor: '#273B52', duration: 0.6, ease: "power3" });
+      gsap.to(outer, { scale: 1, borderColor: '#212321', duration: 0.6, ease: "power3" });
     }
   }, []);
 
   useEffect(() => {
     window.addEventListener("mousemove", handleMouseMove);
-    document.querySelectorAll<HTMLElement>('.pointer, .pointer-none, .pointer-white, .pointer-inner-none, .pointer-org, .pointer-inner-none-2, .pointer-inner-none-white').forEach(el => {
+    document.querySelectorAll<HTMLElement>('.pointer, .pointer-none, .pointer-white, .pointer-inner-none, .pointer-org, .pointer-inner-none-2, .pointer-inner-none-white, .pointer-inner-none-s').forEach(el => {
       el.addEventListener('mouseenter', handleMouseEnter);
       el.addEventListener('mouseleave', handleMouseLeave);
     });
 
     return () => {
       window.removeEventListener("mousemove", handleMouseMove);
-      document.querySelectorAll<HTMLElement>('.pointer, .pointer-none, .pointer-white, .pointer-inner-none, .pointer-org, .pointer-inner-none-2, .pointer-inner-none-white').forEach(el => {
+      document.querySelectorAll<HTMLElement>('.pointer, .pointer-none, .pointer-white, .pointer-inner-none, .pointer-org, .pointer-inner-none-2, .pointer-inner-none-white, .pointer-inner-none-s').forEach(el => {
         el.removeEventListener('mouseenter', handleMouseEnter);
         el.removeEventListener('mouseleave', handleMouseLeave);
       });

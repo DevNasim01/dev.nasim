@@ -44,12 +44,12 @@ export default function My_Skills() {
           <>
             <LetterPullup
               words="Languages and Frameworks"
-              className="text-[4vw] pb-3 "
+              className="text-[4vw] pb-3 2xl:text-[5vw]"
               stagger={0.01}
             />
             <WordPullup
               text="Languages and frameworks go beyond mere tools; they are catalysts for innovation and progress. They empower individuals and organizations to envision, create, and implement transformative solutions. With expertise in versatile programming languages and robust frameworks, I leverage their power to drive efficiency, scalability, and excellence. Integrating advanced tools with strategic vision, I propel projects forward to achieve impactful outcomes in today's dynamic digital landscape."
-              className="text-[1.2vw] leading-snug lowercase"
+              className="text-[1.2vw] 2xl:text-[1.5vw] leading-snug lowercase"
               stagger={0.01}
             />
           </>
@@ -219,13 +219,13 @@ export default function My_Skills() {
           <>
             <LetterPullup
               words="Technology and Tools"
-              className="text-[8vw] lg:text-[4vw] font-bold lg:pb-3 pb-1"
+              className="text-[4vw] 2xl:text-[5vw] font-bold lg:pb-3 pb-1"
               stagger={0.01}
             />
 
             <WordPullup
               text="In today's digital landscape, technology and tools form the backbone of efficient and innovative workflows. From versatile integrated development environments like VS Code to powerful version control systems such as Git, these tools are indispensable for driving productivity and ensuring seamless collaboration. By harnessing the power of these tools, professionals can accelerate development cycles, optimize resource utilization, and deliver transformative solutions that meet the demands of a dynamic global market."
-              className="text-[1.2vw] leading-snug lowercase"
+              className="text-[1.2vw] 2xl:text-[1.5vw] leading-snug lowercase"
               stagger={0.01}
             />
           </>

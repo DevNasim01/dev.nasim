@@ -22,7 +22,7 @@ export default function Tools() {
               alt="Git"
               className="h-[3vw] w-[3.2vw] border-r-2 px-1"
             />
-            <p className="font-mono capitalize text-sm">Git</p>
+            <p className="font-mono capitalize text-sm 2xl:text-base">Git</p>
           </Circle>
 
           <Circle ref={div2Ref} className="relative sm:top-0">
@@ -31,7 +31,7 @@ export default function Tools() {
               alt="vsCode"
               className="h-[3vw] w-[3.2vw] border-r-2 px-1"
             />
-            <p className="font-mono text-sm">vsCode</p>
+            <p className="font-mono text-sm 2xl:text-base">vsCode</p>
           </Circle>
 
           <Circle ref={div3Ref} className="relative left-0 sm:left-40">
@@ -40,7 +40,7 @@ export default function Tools() {
               alt="Vercel"
               className="h-[3vw] w-[3.2vw] border-r-2 px-1"
             />
-            <p className="font-mono capitalize text-sm">Vercel</p>
+            <p className="font-mono capitalize text-sm 2xl:text-base">Vercel</p>
           </Circle>
 
           <Circle ref={div4Ref} className="relative sm:top-8">
@@ -49,7 +49,7 @@ export default function Tools() {
               alt="netlify"
               className="h-[3vw] w-[3.2vw] border-r-2 px-1"
             />
-            <p className="font-mono capitalize text-sm">Postman</p>
+            <p className="font-mono capitalize text-sm 2xl:text-base">Postman</p>
           </Circle>
 
           <Circle ref={div5Ref} className="relative left-0 sm:left-64">
@@ -58,7 +58,7 @@ export default function Tools() {
               alt="IntelliJ"
               className="h-[3vw] w-[3.2vw] border-r-2 px-1"
             />
-            <p className="font-mono capitalize text-sm">IntelliJ</p>
+            <p className="font-mono capitalize text-sm 2xl:text-base">IntelliJ</p>
           </Circle>
         </div>
         <div className="h-full w-full flex items-center justify-center">

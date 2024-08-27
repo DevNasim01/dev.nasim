@@ -40,7 +40,7 @@ export default function Home() {
     {isMobile && <Toast />}
       {!isMobile && <Courser />}
       {isMobile ? <MobileLandingPage /> : <LandingPage />}
-      {isMobile ? <AnimatedLine /> : <AnimatedLine scrub={1} padding={false} />}
+      {isMobile ? <AnimatedLine /> : null}
 
       <About />
       <AnimatedLine />

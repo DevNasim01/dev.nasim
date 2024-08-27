@@ -24,10 +24,8 @@ export default function About() {
       id="about"
       className="w-full flex flex-col-reverse lg:flex-row bg-transparent relative overflow-hidden py-10 lg:py-[6vw]"
     >
-      <div className="hidden lg:block w-[40%] h-[20%] bg-[#273B52] absolute -top-[25%] -right-[20%] -rotate-45"></div>
-      <div className="hidden lg:block w-[40%] h-[20%] bg-[#273B52] absolute -top-[8%] right-10 -rotate-45"></div>
 
-      <div className=" w-full lg:w-[80%] flex px-16 lg:px-0 items-center justify-center pt-5 lg:pt-0 gap-2">
+      <div className=" w-full lg:w-[70%] flex px-16 lg:px-0 items-center justify-center pt-5 lg:pt-0 gap-2">
         {isMobile ? (
           <>
             <div className=" w-[30%] flex items-center flex-col text-base justify-center gap-2 py-5">
@@ -86,7 +84,7 @@ export default function About() {
         </div>
 
         {isMobile ? <FadeIn >
-          <p className="text-[3.5vw] text-center tracking-wide leading-snug drop-shadow-sm font-2"> I am a dedicated and innovative web developer with extensive experience in front-end development, animation, and database management. With a strong command of programming languages such as Java, Python, and JavaScript, I excel at creating seamless and interactive user experiences. My passion for technology and attention to detail drive my commitment to delivering high-quality, dynamic websites and applications. By continuously expanding my skills in back-end development, I provide comprehensive and robust solutions to meet diverse project needs.</p>
+          <p className="text-[3.5vw] 2xl:text-[1.4vw] text-center tracking-wide leading-snug drop-shadow-sm font-2"> I am a dedicated and innovative web developer with extensive experience in front-end development, animation, and database management. With a strong command of programming languages such as Java, Python, and JavaScript, I excel at creating seamless and interactive user experiences. My passion for technology and attention to detail drive my commitment to delivering high-quality, dynamic websites and applications. By continuously expanding my skills in back-end development, I provide comprehensive and robust solutions to meet diverse project needs.</p>
         </FadeIn> : <WordPullup
           text="I am a dedicated and innovative web developer with extensive experience in front-end development, animation, and database management. With a strong command of programming languages such as Java, Python, and JavaScript, I excel at creating seamless and interactive user experiences. My passion for technology and attention to detail drive my commitment to delivering high-quality, dynamic websites and applications. By continuously expanding my skills in back-end development, I provide comprehensive and robust solutions to meet diverse project needs."
           className="text-[1.2vw] tracking-wide leading-snug drop-shadow-sm"
@@ -115,7 +113,7 @@ export default function About() {
           <p className="text-[3.6vw] font-2 font-bold drop-shadow-md leading-tight text-[#273B52] ">Currently pursuing Bachelor&apos;s of Computer Applications (BCA), demonstrating my commitment to continuous learning and academic excellence in the field of technology.</p> 
         </FadeIn> : <WordPullup
           text="Currently pursuing Bachelor&apos;s of Computer Applications (BCA), demonstrating my commitment to continuous learning and academic excellence in the field of technology."
-          className=""
+          className="2xl:text-[1.5vw] font-semibold drop-shadow-sm"
           delay={2}
         />}
 

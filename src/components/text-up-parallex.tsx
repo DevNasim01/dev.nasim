@@ -93,7 +93,7 @@ export function TextUpParallex({
 
     return ( 
       <div
-        className="w-full overflow-hidden whitespace-nowrap my-[1.1vw] will-change-transform uppercase font-1 text-[11vw] lg:text-[7vw] leading-none text-zinc-500 border-opacity-45"
+        className="w-full overflow-hidden whitespace-nowrap my-[1.1vw] lg:my-0 lg:flex lg:flex-col lg:gap-2 will-change-transform uppercase font-1 text-[11vw] lg:text-[6vw] leading-none text-zinc-500 border-opacity-45"
         ref={containerRef}
       >
         <motion.div className={cn("inline-block", className)} style={{ x }}>

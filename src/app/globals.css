@@ -135,7 +135,12 @@ html.lenis, html.lenis body {
  66%,100% {background-position: 100% 0,0   100%,50%  100%}
 }
 
-
+.b1{
+  border-radius: 0px 35px 35px 0px;
+-moz-border-radius: 0px 35px 35px 0px;
+-webkit-border-radius: 0px 35px 35px 0px;
+border: 0px solid #000000;
+}
 /* .img{
   box-shadow: 0 5px 15px 0px rgba(0,0,0,0.6);
 	transform: translateX(0px);
