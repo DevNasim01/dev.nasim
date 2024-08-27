@@ -44,9 +44,9 @@ export default function LandingPage() {
           
         </div>
 
-        <div className="w-full h-full bg-[#212321] relative -left-8 rounded-tr-3xl rounded-br-3xl grid place-items-center pl-8 pointer-inner-none-s">
+        <div className="w-full h-full bg-[#212321] relative -left-8 rounded-tr-3xl rounded-br-3xl grid place-items-center pl-8 pointer-org-s">
         <div className="text-[1.2vw] font-bold font-2 text-white leading-snug mix-blend-difference">
-            <div className=" pointer-inner-none w-fit">
+            <div className=" pointer-inner-none-s w-fit">
               <FadeIn className="text-center">Unleash the potential of your business with</FadeIn>
               <FadeIn className="text-center">
                 expert design, captivating your audience{" "}
@@ -57,9 +57,9 @@ export default function LandingPage() {
         </div>
 
 
-        <div className="w-[80%] flex items-center relative">
+        <div className="w-[80%] flex items-center justify-center relative">
              <NavLinks />
-        <FadeIn y={false} className="w-full -z-10 flex flex-col items-end">
+        <FadeIn y={false} className="w-full -z-10 flex flex-col items-center justify-center">
           <Illastration />
           <div className="hidden">
             <a href="https://storyset.com/people">

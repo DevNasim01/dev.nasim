@@ -18,7 +18,7 @@ export default function My_Skills() {
   return (
     <section
       id="skills"
-      className="min-h-screen w-full px-10 lg:px-28 relative"
+      className="min-h-screen w-full px-10 md:px-16 lg:px-28 relative"
     >
       <div className="py-[4vw]">
         {isMobile ? (
@@ -57,15 +57,15 @@ export default function My_Skills() {
       </div>
       <TracingBeam>
       {isMobile ? 
-          <div className=" w-full pl-14 pr-8 pt-12 grid font-1 text-xl gap-2">
+          <div className=" w-full pl-14 md:pl-40 md:pr-20 pr-8 pt-12 grid font-1 text-xl gap-2 md:gap-5">
             <FadeIn y={false} delay={0.2}>
               <Circle className="justify-start border">
                 <img
                   src="/js.svg"
                   alt="JavaScript"
-                  className="h-7 w-10 border-r-2 px-2"
+                  className="h-7 w-10 md:h-20 md:w-20 border-r-2 px-2 md:px-3"
                 />
-                <p className="font-mono capitalize text-xs">JavaScript</p>
+                <p className="font-mono capitalize text-xs md:text-xl md:pl-3">JavaScript</p>
               </Circle>
             </FadeIn>
 
@@ -74,9 +74,9 @@ export default function My_Skills() {
                 <img
                   src="/typescript.svg"
                   alt="TypeScript"
-                  className="h-7 w-10 border-r-2 px-2"
+                  className="h-7 w-10 md:h-20 md:w-20 border-r-2 px-2 md:px-3"
                 />
-                <p className="font-mono capitalize text-xs">TypeScript</p>
+                <p className="font-mono capitalize text-xs md:text-xl md:pl-3">TypeScript</p>
               </Circle>
             </FadeIn>
 
@@ -85,9 +85,9 @@ export default function My_Skills() {
                 <img
                   src="/java.svg"
                   alt="Java"
-                  className="h-7 w-10 border-r-2 px-2"
+                  className="h-7 w-10 md:h-20 md:w-20 border-r-2 px-2 md:px-3"
                 />
-                <p className="font-mono capitalize text-xs">Java</p>
+                <p className="font-mono capitalize text-xs md:text-xl md:pl-3">Java</p>
               </Circle>
             </FadeIn>
 
@@ -96,9 +96,9 @@ export default function My_Skills() {
                 <img
                   src="/python.svg"
                   alt="Python"
-                  className="h-7 w-10 border-r-2 px-2"
+                  className="h-7 w-10 md:h-20 md:w-20 border-r-2 px-2 md:px-3"
                 />
-                <p className="font-mono capitalize text-xs">Python</p>
+                <p className="font-mono capitalize text-xs md:text-xl md:pl-3">Python</p>
               </Circle>
             </FadeIn>
 
@@ -107,9 +107,9 @@ export default function My_Skills() {
                 <img
                   src="/react.svg"
                   alt="React"
-                  className="h-7 w-10 border-r-2 px-2"
+                  className="h-7 w-10 md:h-20 md:w-20 border-r-2 px-2 md:px-3"
                 />
-                <p className="font-mono capitalize text-xs">React</p>
+                <p className="font-mono capitalize text-xs md:text-xl md:pl-3">React</p>
               </Circle>
             </FadeIn>
 
@@ -118,9 +118,9 @@ export default function My_Skills() {
                 <img
                   src="/next.svg"
                   alt="Next.js"
-                  className="h-7 w-10 border-r-2 px-2"
+                  className="h-7 w-10 md:h-20 md:w-20 border-r-2 px-2 md:px-3"
                 />
-                <p className="font-mono capitalize text-xs">Next.js</p>
+                <p className="font-mono capitalize text-xs md:text-xl md:pl-3">Next.js</p>
               </Circle>
             </FadeIn>
 
@@ -129,9 +129,9 @@ export default function My_Skills() {
                 <img
                   src="/nodejs.svg"
                   alt="Node.js"
-                  className="h-7 w-10 border-r-2 px-2"
+                  className="h-7 w-10 md:h-20 md:w-20 border-r-2 px-2 md:px-3"
                 />
-                <p className="font-mono capitalize text-xs">Node.js</p>
+                <p className="font-mono capitalize text-xs md:text-xl md:pl-3">Node.js</p>
               </Circle>
             </FadeIn>
 
@@ -140,9 +140,9 @@ export default function My_Skills() {
                 <img
                   src="/express.svg"
                   alt="Express.js"
-                  className="h-7 w-10 border-r-2 px-2"
+                  className="h-7 w-10 md:h-20 md:w-20 border-r-2 px-2 md:px-3"
                 />
-                <p className="font-mono capitalize text-xs">Express.js</p>
+                <p className="font-mono capitalize text-xs md:text-xl md:pl-3">Express.js</p>
               </Circle>
             </FadeIn>
 
@@ -151,9 +151,9 @@ export default function My_Skills() {
                 <img
                   src="/mongo-db.svg"
                   alt="MongoDB"
-                  className="h-7 w-10 border-r-2 px-2"
+                  className="h-7 w-10 md:h-20 md:w-20 border-r-2 px-2 md:px-3"
                 />
-                <p className="font-mono capitalize text-xs">MongoDB</p>
+                <p className="font-mono capitalize text-xs md:text-xl md:pl-3">MongoDB</p>
               </Circle>
             </FadeIn>
 
@@ -162,9 +162,9 @@ export default function My_Skills() {
                 <img
                   src="/firebase.svg"
                   alt="Firebase"
-                  className="h-7 w-10 border-r-2 px-2"
+                  className="h-7 w-10 md:h-20 md:w-20 border-r-2 px-2 md:px-3"
                 />
-                <p className="font-mono capitalize text-xs">Firebase</p>
+                <p className="font-mono capitalize text-xs md:text-xl md:pl-3">Firebase</p>
               </Circle>
             </FadeIn>
 
@@ -173,9 +173,9 @@ export default function My_Skills() {
                 <img
                   src="/tailwind.svg"
                   alt="Tailwind CSS"
-                  className="h-7 w-10 border-r-2 px-2"
+                  className="h-7 w-10 md:h-20 md:w-20 border-r-2 px-2 md:px-3"
                 />
-                <p className="font-mono capitalize text-xs">Tailwind CSS</p>
+                <p className="font-mono capitalize text-xs md:text-xl md:pl-3">Tailwind CSS</p>
               </Circle>
             </FadeIn>
 
@@ -184,9 +184,9 @@ export default function My_Skills() {
                 <img
                   src="/scss.svg"
                   alt="SCSS"
-                  className="h-7 w-10 border-r-2 px-2"
+                  className="h-7 w-10 md:h-20 md:w-20 border-r-2 px-2 md:px-3"
                 />
-                <p className="font-mono capitalize text-xs">SCSS</p>
+                <p className="font-mono capitalize text-xs md:text-xl md:pl-3">SCSS</p>
               </Circle>
             </FadeIn>
           </div>

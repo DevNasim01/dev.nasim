@@ -38,10 +38,10 @@ export default function Footer() {
       >
         <div className="lg:w-[60%] w-[80%] h-full flex justify-end items-center flex-col">
           <div className="w-full h-[30%] lg:pt-[3.2vw] px-[2.2vw] font-2 flex flex-col justify-end gap-3 pb-4 lg:gap-0">
-            <p className="lg:text-[1.7vw] text-[4vw] font-semibold  lg:ml-[8vw] lg:leading-relaxed leading-none lg:text-nowrap">
+            <p className="lg:text-[1.7vw] md:text-[2.6vw] text-[4vw] font-semibold  lg:ml-[8vw] lg:leading-relaxed leading-none lg:text-nowrap">
               Ready to bring your vision to life?
             </p>
-            <p className="lg:text-[1.2vw] text-[2.8vw] leading-none lg:leading-normal">
+            <p className="lg:text-[1.2vw] md:text-[2.5vw] text-[2.8vw] leading-none lg:leading-normal">
               Let&apos;s start building something incredible together! Reach out to
               us today and let&apos;s kickstart your next project into high gear.
             </p>
@@ -60,7 +60,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="w-full bg-[#212321] h-full rounded-tl-3xl pointer-org flex gap-[2.5vw] pl-[5vw] items-start pb-[12vw] lg:text-[1.4vw] text-[4vw] flex-col">
+        <div className="w-full bg-[#212321] h-full rounded-tl-3xl pointer-org flex gap-[2.5vw] pl-[5vw] items-start pb-[12vw] lg:text-[1.4vw] md:text-[3.2vw] text-[4vw] flex-col">
           <div className="h-[30%]"> </div>
           <div className="h-full flex flex-col justify-center lg:flex-row lg:items-end">
           <div className=" lg:p-[2vw] p-[4vw] lg:gap-[1.2vw] gap-[2vw] font-2 text-white flex flex-col">

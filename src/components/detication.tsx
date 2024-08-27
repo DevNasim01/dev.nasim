@@ -13,7 +13,7 @@ const Detication = () => {
       <section id="detication"
         className="bg-[#212321] pb-[15vw] lg:pt-[7vw] relative flex flex-col justify-center -top-1 items-center overflow-hidden pointer-org"
       >
-        <div className="w-3/4 flex h-[70vh] lg:h-[95vh] flex-col lg:flex-row">
+        <div className="w-3/4 flex h-[70vh] md:h-[90vh] lg:h-[95vh] flex-col lg:flex-row">
           <div className="lg:h-full w-full flex flex-col items-center justify-center lg:items-start lg:mt-[10vw] relative gap-5 lg:gap-0 lg:flex-row">
             {!isMobile && <ImageParallex className="h-[35%] w-1/2 rounded-3xl relative overflow-hidden">
               <img
@@ -52,7 +52,7 @@ const Detication = () => {
         <div className="mt-[18vw] w-full">
           <AnimatedLine color="#FE5D2F" />
         </div>
-        <div className="lg:w-[45%] 2xl:w-[60%] mt-[10vw] px-10 lg:px-0">
+        <div className="lg:w-[45%] 2xl:w-[60%] mt-[10vw] px-10 md:px-16 lg:px-0">
           {isMobile ? <FadeIn>
             <p className="text-[#DDDDDD] text-[3.4vw] font-2 drop-shadow-sm text-center">Building software is more than just a job. it&apos;s a craft that I approach with enthusiasm and dedication. Every line of code is written with a commitment to excellence, ensuring that each project is not only functional but also elegant and efficient. My goal is to create digital experiences that resonate with users and stand the test of time, reflecting the passion and care that goes into every aspect of development.</p>
           </FadeIn> : <WordPullup

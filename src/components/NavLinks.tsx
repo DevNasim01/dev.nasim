@@ -10,8 +10,8 @@ const NavLinks = () => {
   const isMobile = useIsMobile();
   return (
     <>
-      {isMobile ? <nav className="absolute top-7 text-white w-full flex justify-end pr-10 gap-5 text-base font-2">
-        <div className="flex flex-col gap-y-0.5">
+      {isMobile ? <nav className="absolute top-7 md:top-10 text-white w-full flex justify-end pr-10 md:pr-14 gap-5 md:gap-10 text-base md:text-3xl font-2">
+        <div className="flex flex-col gap-y-0.5 md:gap-y-4">
           <Link
             to="about"
             spy={true}
@@ -77,7 +77,7 @@ const NavLinks = () => {
             </FadeIn>
           </Link>
         </div>
-      </nav> : <nav className="absolute top-5 text-zinc-700 w-full flex justify-end pr-[2.5vw] gap-[2.5vw] text-base font-2 font-bold">
+      </nav> : <nav className="absolute top-5 text-zinc-700 w-full flex justify-end pr-[2.5vw] gap-[2.5vw] text-[1.2vw] font-2 font-bold">
         <div className="flex flex-col gap-y-[1vw]">
           <Link
             to="about"

@@ -30,8 +30,8 @@ export default function TextParallex() {
   });
 
   return (
-    <main className="overflow-hidden pt-7 lg:pb-20 lg:pt-10 2xl:pb-24 pb-10">
-      <div ref={container} className="relative flex flex-col gap-2 lg:gap-5">
+    <main className="overflow-hidden pt-7 md:pb-20 md:pt-10 2xl:pb-24 pb-10">
+      <div ref={container} className="relative flex flex-col gap-2 md:gap-5">
         {textData.slice(0, -1).map((item, index) => (
           <Slide
             key={index}
@@ -70,13 +70,13 @@ const Slide = ({ direction, left, progress }: any) => {
 
 const Phrase = ({ src, text }: any) => {
   return (
-    <div className={"flex gap-4 lg:gap-6 2xl:gap-7 pl-4 lg:pl-6 2xl:pl-7 items-center uppercase"}>
-      <h1 className="lg:text-[5vw] 2xl:text-[6vw] text-[10vw] font-1 px-1 text-zinc-700 border-y lg:border-y-2 border-[#273B52] leading-tight">{text}</h1>
+    <div className={"flex gap-4 md:gap-6 2xl:gap-7 pl-4 md:pl-6 2xl:pl-7 items-center uppercase"}>
+      <h1 className="lg:text-[5vw] 2xl:text-[6vw] text-[10vw] font-1 px-1 text-zinc-700 border-y md:border-y-2 border-[#273B52] leading-tight">{text}</h1>
       <span className="relative h-[12vw] lg:h-[6vw] 2xl:h-[7vw] aspect-[1/1] overflow-hidden">
         <img
           src={src}
           alt="image"
-          className="lg:rounded-3xl rounded-sm object-contain pointer h-full w-full"
+          className="md:rounded-3xl rounded-sm object-contain pointer h-full w-full"
         />
       </span>
     </div>

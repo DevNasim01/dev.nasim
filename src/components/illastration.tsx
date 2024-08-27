@@ -10,7 +10,7 @@ export default function Illastration(){
 
   return (
     <img
-    className='drop-shadow-2xl px-14 lg:px-0'
+    className='drop-shadow-2xl px-14 md:px-10 lg:px-0'
       src="/web.svg"
       alt="loading..."
       width={500}

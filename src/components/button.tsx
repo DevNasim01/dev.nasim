@@ -12,7 +12,6 @@ interface ButtonProps {
   setIsButtonHovered?: (hovered: boolean) => void;
   duration?: number;
   href: string;
-  not?: boolean;
   download?: boolean; // Prop to enable download functionality
 }
 
@@ -24,14 +23,12 @@ const Button = forwardRef<HTMLAnchorElement, ButtonProps>(({
   setIsButtonHovered,
   duration = 0.8,
   href,
-  not = false,
   download = false, // Default to false
 }, ref) => {
   const innerDivRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLAnchorElement>(null);
 
   const handleMouseEnter = () => {
-    if (not) return; // Skip animation if disabled
     if (setIsButtonHovered) setIsButtonHovered(true);
     gsap.to(innerDivRef.current, {
       x: '100%',
@@ -41,7 +38,6 @@ const Button = forwardRef<HTMLAnchorElement, ButtonProps>(({
   };
 
   const handleMouseLeave = () => {
-    if (not) return; // Skip animation if disabled
     if (setIsButtonHovered) setIsButtonHovered(false);
     gsap.to(innerDivRef.current, {
       x: '-100%',
@@ -64,7 +60,7 @@ const Button = forwardRef<HTMLAnchorElement, ButtonProps>(({
         };
       }
     }
-  }, [parent, not]);
+  }, [parent]);
 
   // Conditionally use Next.js Link or <a> tag based on download prop
   if (download) {
@@ -75,7 +71,7 @@ const Button = forwardRef<HTMLAnchorElement, ButtonProps>(({
         ref={buttonRef}
         download={'Nasim__ resume.pdf'}
         className={cn(
-          "!px-[2.4vw] !py-[1.5vw] lg:!px-[1.5vw] lg:!py-[0.8vw] rounded lg:rounded-md text-[3vw] lg:text-[1.1vw] text-[#273B52] border border-[#273B52] relative overflow-hidden transition-colors duration-[800ms] cursor-none flex items-center gap-2 font-2 font-bold tracking-wide button",
+          "px-[2.4vw] py-[1.5vw] lg:px-[1.5vw] lg:py-[0.8vw] rounded md:rounded-lg lg:rounded-md text-[3vw] md:text-[2.5vw] lg:text-[1.1vw] text-[#273B52] border md:border-2 border-[#273B52] relative overflow-hidden transition-colors duration-[800ms] cursor-none flex items-center gap-2 font-2 font-bold tracking-wide button",
           className
         )}
         onMouseEnter={!parent ? handleMouseEnter : undefined}
@@ -100,7 +96,7 @@ const Button = forwardRef<HTMLAnchorElement, ButtonProps>(({
       rel="nonoopener noreferrer"
       ref={buttonRef}
       className={cn(
-        "!px-[2.4vw] !py-[1.5vw] lg:!px-[1.5vw] lg:!py-[0.8vw] rounded lg:rounded-md text-[3vw] lg:text-[1.1vw] text-[#273B52] border border-[#273B52] relative overflow-hidden transition-colors duration-[800ms] cursor-none flex items-center gap-2 font-2 font-bold tracking-wide button",
+        "px-[2.4vw] py-[1.5vw] lg:px-[1.5vw] lg:py-[0.8vw] rounded md:rounded-xl lg:rounded-md text-[3vw] md:text-[3vw] lg:text-[1.1vw] text-[#273B52] border md:border-2 border-[#273B52] relative overflow-hidden transition-colors duration-[800ms] cursor-none flex items-center gap-2 md:gap-4 font-2 font-bold tracking-wide button ",
         className
       )}
       onMouseEnter={!parent ? handleMouseEnter : undefined}

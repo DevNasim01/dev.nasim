@@ -82,11 +82,11 @@ export default function HorizontalScroll() {
         <section
           className={` h-full flex justify-center items-center gap-10 lg:gap-20 w-full px-5 lg:px-0`}
         >
-          <div className="bg-[#535852] lg:h-[75%] h-[64%] w-full lg:w-[40%] rounded-xl lg:rounded-3xl drop-shadow-xl lg:p-10 pt-[10vw] pr-[10vw] flex flex-col items-end relative con-1 pointer-inner-none overflow-hidden group">
-            <h4 className="lg:text-[6vw] text-[14vw] font-1 leading-none text-[#212321]">
+          <div className="bg-[#535852] lg:h-[75%] h-[64%] w-full lg:w-[40%] rounded-xl  md:rounded-3xl drop-shadow-xl lg:p-10 pt-[10vw] md:pt-[7vw] md:pr-[7vw] pr-[10vw] flex flex-col items-end relative con-1 pointer-inner-none overflow-hidden group">
+            <h4 className="lg:text-[6vw] md:text-[12vw] text-[14vw] font-1 leading-none text-[#212321]">
               React.js
             </h4>
-            <p className="lg:w-[80%] w-[90%] font-2 text-right pt-1 text-[4vw] lg:text-[1.5vw] text-[#DDDDDD] font-medium leading-snug">
+            <p className="lg:w-[80%] w-[90%] font-2 text-right pt-1 text-[4vw] md:text-[3.6vw] lg:text-[1.5vw] text-[#DDDDDD] font-medium leading-snug">
               React.js is a JavaScript library for building user interfaces,
               especially single-page applications. Developed by Facebook. it
               allows developers to create reusable components, making web
@@ -94,12 +94,12 @@ export default function HorizontalScroll() {
             </p>
             <Button
               text="Learn more"
-              className="mt-4 border-[#DDDDDD] !p-2  text-[#DDDDDD] group-hover:text-[#212321] group-hover:border-[#9B9E9B] text-[3.7vw]"
+              className="mt-4 md:mt-6 lg:mt-3 border-[#DDDDDD] p-2 md:py-4 md:px-8  text-[#DDDDDD] group-hover:text-[#212321] group-hover:border-[#9B9E9B] text-[3.7vw] md:text-[3.5vw]"
               innerDiv="bg-[#DDDDDD]"
               parent
               href="https://react.dev/"
             />
-            <div className="absolute bottom-[1%] -left-[2%] lg:left-[2%] lg:w-[40%] w-[65%] px-2">
+            <div className="absolute bottom-[1%] -left-[2%] lg:left-[2%] lg:w-[40%] w-[65%] md:w-1/2 px-2 -z-10">
               <svg
                 className="transition-all -z-10 duration-500"
                 width="100%"
@@ -118,23 +118,23 @@ export default function HorizontalScroll() {
               </svg>
             </div>
           </div>
-          <div className="bg-[#535852] lg:h-[75%] h-[64%] w-full lg:w-[40%] rounded-xl lg:rounded-3xl drop-shadow-xl p-[10vw] lg:p-10 flex flex-col items-end justify-end relative con-2 pointer-inner-none overflow-hidden group">
-            <h4 className="lg:text-[6vw] text-[14vw] font-1 leading-none text-[#212321]">
+          <div className="bg-[#535852] lg:h-[75%] h-[64%] w-full lg:w-[40%] rounded-xl lg:rounded-3xl drop-shadow-xl lg:p-10 pb-[10vw] md:pb-[7vw] md:pr-[7vw] pr-[10vw] flex flex-col items-end justify-end relative con-2 pointer-inner-none overflow-hidden group">
+            <h4 className="lg:text-[6vw] md:text-[12vw] text-[14vw] font-1 leading-none text-[#212321]">
               Next.js
             </h4>
-            <p className="lg:w-[80%] w-full font-2 text-right pt-1 text-[4vw] lg:text-[1.5vw] font-medium leading-snug text-[#DDDDDD]">
+            <p className="w-[80%] font-2 text-right pt-1 text-[4vw] md:text-[3.6vw] lg:text-[1.5vw] font-medium leading-snug text-[#DDDDDD]">
               Next.js is a React framework for building server-rendered and
               static web applications. It offers features like server-side
               rendering, and API routes, enhancing performance and SEO.
             </p>
             <Button
               text="Learn more"
-              className="mt-4 border-[#DDDDDD] !p-2 text-[#DDDDDD] group-hover:text-[#212321] group-hover:border-[#9B9E9B] text-[3.7vw]"
+              className="mt-4 md:mt-6 lg:mt-3 border-[#DDDDDD] p-2 md:py-4 md:px-8 text-[#DDDDDD] group-hover:text-[#212321] group-hover:border-[#9B9E9B] text-[3.7vw] md:text-[3.5vw]"
               innerDiv="bg-[#DDDDDD]"
               parent
               href="https://nextjs.org/"
             />
-            <div className="absolute -top-[8%] lg:top-[3%] left-2 lg:-left-[3%] h-[62%] lg:h-[50%] w-[62%] lg:w-[50%]">
+            <div className="absolute -top-[8%] md:-top-[4%] lg:top-[3%] left-2 lg:-left-[3%] h-[62%] lg:h-[50%] w-[62%] md:w-1/2 lg:w-[50%]">
               <svg
                 className="transition-all -z-10 duration-500"
                 width="100%"
@@ -168,11 +168,11 @@ export default function HorizontalScroll() {
         <section
           className={`h-full flex justify-center items-center gap-10 lg:gap-20 overflow-hidden w-full pr-16 pl-5 lg:pl-0 lg:pr-0`}
         >
-          <div className="bg-[#535852] lg:h-[75%] h-[64%] w-full lg:w-[40%] rounded-xl lg:rounded-3xl drop-shadow-xl p-[10vw] lg:p-10 flex flex-col items-end relative con-1 pointer-inner-none overflow-hidden group">
-            <h4 className="lg:text-[6vw] text-[14vw] font-1 leading-none text-[#212321]">
+          <div className="bg-[#535852] lg:h-[75%] h-[64%] w-full lg:w-[40%] rounded-xl lg:rounded-3xl drop-shadow-xl lg:p-10 pt-[10vw] md:pt-[7vw] md:pr-[7vw] pr-[10vw] flex flex-col items-end relative con-1 pointer-inner-none overflow-hidden group">
+            <h4 className="lg:text-[6vw] md:text-[12vw] text-[14vw] font-1 leading-none text-[#212321]">
               gsap
             </h4>
-            <p className="lg:w-[80%] w-full font-2 text-right pt-1 text-[4vw] lg:text-[1.5vw] leading-snug font-medium text-[#DDDDDD]">
+            <p className="w-[80%] font-2 text-right pt-1 text-[4vw] md:text-[3.6vw] lg:text-[1.5vw] leading-snug font-medium text-[#DDDDDD]">
               GSAP (GreenSock Animation Platform) is a JavaScript library for
               high-performance animations, supporting various effects like
               tweens and timelines. It&apos;s known for smooth, reliable
@@ -180,12 +180,12 @@ export default function HorizontalScroll() {
             </p>
             <Button
               text="Learn more"
-              className="mt-4 border-[#DDDDDD] !p-2 text-[#DDDDDD] group-hover:text-[#212321] group-hover:border-[#9B9E9B] text-[3.7vw]"
+              className="mt-4 md:mt-6 lg:mt-3 border-[#DDDDDD] p-2 md:py-4 md:px-8 text-[#DDDDDD] group-hover:text-[#212321] group-hover:border-[#9B9E9B] text-[3.7vw] md:text-[3.5vw]"
               innerDiv="bg-[#DDDDDD]"
               parent
               href="https://gsap.com/"
             />
-            <div className="absolute bottom-[-8%] lg:bottom-[1vw] -left-[0.5vw] lg:h-[45%] h-[56%] lg:w-[45%] w-[56%]">
+            <div className="absolute bottom-[-8%] md:bottom-[-4%] lg:bottom-[1vw] -left-[0.5vw] lg:h-[45%] h-[56%] md:w-[45%] w-[56%]">
               <img
                 src="/gsap-bw.svg"
                 alt="gsap"
@@ -193,11 +193,11 @@ export default function HorizontalScroll() {
               />
             </div>
           </div>
-          <div className="bg-[#535852] lg:h-[75%] h-[64%] w-full lg:w-[40%] rounded-xl lg:rounded-3xl drop-shadow-xl p-[10vw] lg:p-10 flex flex-col items-end justify-end relative con-2 pointer-inner-none overflow-hidden group">
+          <div className="bg-[#535852] lg:h-[75%] h-[64%] w-full lg:w-[40%] rounded-xl lg:rounded-3xl drop-shadow-xl lg:p-10 pb-[10vw] md:pb-[7vw] md:pr-[7vw] pr-[10vw] flex flex-col items-end justify-end relative con-2 pointer-inner-none overflow-hidden group">
             <h4 className="lg:text-[5.8vw] text-[12vw] font-1 leading-none text-[#212321]">
               Framer Motion
             </h4>
-            <p className="lg:w-[80%] w-full font-2 text-right pt-1 text-[4vw] lg:text-[1.5vw] font-medium leading-snug text-[#DDDDDD]">
+            <p className="w-[80%] font-2 text-right pt-1 text-[4vw] md:text-[3.6vw] lg:text-[1.5vw] font-medium leading-snug text-[#DDDDDD]">
               Framer Motion is a React library for creating animations and
               interactions. It offers a simple API for creating smooth,
               high-performance animations with ease, making it ideal for modern
@@ -205,12 +205,12 @@ export default function HorizontalScroll() {
             </p>
             <Button
               text="Learn more"
-              className="mt-4 border-[#DDDDDD] !p-2 text-[#DDDDDD] group-hover:text-[#212321] group-hover:border-[#9B9E9B] text-[3.7vw]"
+              className="mt-4 md:mt-6 lg:mt-3 border-[#DDDDDD] p-2 md:py-4 md:px-8 text-[#DDDDDD] group-hover:text-[#212321] group-hover:border-[#9B9E9B] text-[3.7vw] md:text-[3.5vw]"
               innerDiv="bg-[#DDDDDD]"
               parent
               href="https://www.framer.com/motion/"
             />
-            <div className="absolute top-[-12%] lg:-top-[1.8vw] -left-[1.8vw] lg:h-[52%] lg:w-[52%] h-[64%] w-[64%]">
+            <div className="absolute top-[-12%] lg:-top-[1.8vw] md:-left-[4.5vw] -left-[1.8vw] lg:-left-[1.8vw] lg:h-[52%] md:w-[52%] h-[64%] w-[64%]">
               <img
                 src="framer-motion-bw.svg"
                 alt="framer-motion"

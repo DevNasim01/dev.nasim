@@ -42,17 +42,17 @@ export default function Projects() {
 
         <Button
           text="discover all projects"
-          className="hover:text-[#F5F5F5] mt-[2vw] pointer-none"
+          className="hover:text-[#F5F5F5] mt-[2vw] pointer-none md:text-[3vw]"
           href="https://github.com/DevNasim01?tab=repositories"
         />
       </div>
 
-      <section className="w-full my-[6vw] lg:h-[75vh]">
+      <section className="w-full my-[6vw] lg:h-[80vh]">
         <HoverEffect />
       </section>
 
       <section className="w-full h-screen rounded-t-3xl mt-[2vw] mb-[5vw] px-[3vw] flex gap-[1.5vw] flex-col lg:flex-row">
-      <ImageParallex className="h-full w-full overflow-hidden relative rounded-lg lg:rounded-xl pointer">
+      <ImageParallex className="h-full w-full overflow-hidden relative rounded-lg md:rounded-2xl lg:rounded-xl pointer">
           <img
             src="/pr-1.webp"
             alt="img"

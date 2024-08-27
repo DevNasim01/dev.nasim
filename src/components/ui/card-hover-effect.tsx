@@ -44,14 +44,14 @@ export const HoverEffect = ({ className }: { className?: string }) => {
       {projects.map((project, index) => (
         <div
           key={index}
-          className="relative group block p-2 h-full w-full"
+          className="relative group block p-2 md:p-3 lg:p-2 h-full w-full"
           onMouseEnter={() => setHoveredIndex(index)}
           onMouseLeave={() => setHoveredIndex(null)}
         >
           <AnimatePresence>
             {hoveredIndex === index && (
               <motion.span
-                className="absolute inset-0 h-full w-full bg-[#273B52] dark:bg-slate-800/[0.8] block rounded-lg lg:rounded-2xl"
+                className="absolute inset-0 h-full w-full bg-[#273B52] dark:bg-slate-800/[0.8] block rounded-lg md:rounded-3xl lg:rounded-2xl"
                 layoutId="hoverBackground"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1, transition: { duration: 0.15 } }}
@@ -86,11 +86,11 @@ export const Card = ({
   return (
     <div
       className={cn(
-        "rounded-lg lg:rounded-2xl h-full w-full p-[2vw] overflow-hidden border-2 border-[#273B52] hover:border-[#F5F5F5] relative z-20 group transition-colors duration-150",
+        "rounded-lg md:rounded-3xl lg:rounded-2xl h-full w-full p-[5vw] lg:p-[2vw] overflow-hidden border-2 border-[#273B52] hover:border-[#F5F5F5] relative z-20 group transition-colors duration-150",
         className
       )}
     >
-      <div className="flex w-full p-[2vw] justify-end gap-[1vw] h-full items-end group absolute top-0 left-0 z-40 pointer-white">
+      <div className="flex w-full p-[5vw] lg:p-[2vw] justify-end gap-[1vw] h-full items-end group absolute top-0 left-0 z-40 pointer-white">
         <Button
           text="Live link"
           className="group-hover:text-[#273B52] group-hover:border-[#F5F5F5] bg-transparent"
@@ -109,13 +109,12 @@ export const Card = ({
           href={project.github}
         />
       </div>
-      <div className="relative z-30 flex flex-col h-full w-full gap-[2vw]">
+      <div className="relative z-30 flex flex-col h-full w-full gap-[2vw] lg:gap-[2vw] md:gap-[3vw]">
         {children}
       </div>
       {isMobile && (
         <div className="flex w-full lg:p-4 mt-4 justify-end gap-[1vw] h-full items-end top-0 left-0 z-40">
           <Button
-            {...(isMobile && { not: true })}
             text="Live link"
             className="bg-transparent"
             innerDiv="bg-[#F5F5F5]"
@@ -124,7 +123,6 @@ export const Card = ({
             href={project.link}
           />
           <Button
-            {...(isMobile && { not: true })}
             text="Github"
             className={`group-hover:border-[#F5F5F5] pointer-none ${
               isButtonHovered ? "text-[#273B52]" : "group-hover:text-white"

@@ -65,7 +65,7 @@ export const TracingBeam = ({
       ref={ref}
       className={cn("relative w-full lg:max-w-[64vw] mx-auto min-h-full", className)}
     >
-      <div className="absolute left-0 lg:-left-4 md:-left-20 top-3">
+      <div className="absolute left-0 lg:-left-4 md:left-10 top-3">
         <motion.div
           transition={{
             duration: 0.2,

@@ -12,7 +12,6 @@ import {
 } from "framer-motion";
 
 import { cn } from "@/lib/utils";
-import useIsMobile from "@/hooks/useIsMobile";
 
 interface TextUpParallexProps {
   text: string;
@@ -36,7 +35,6 @@ export function TextUpParallex({
   default_velocity = 5,
   className,
 }: TextUpParallexProps) {
-  const isMobile = useIsMobile();
   function ParallaxText({
     children,
     baseVelocity = 100,
@@ -91,10 +89,10 @@ export function TextUpParallex({
       baseX.set(baseX.get() + moveBy);
     });
 
-    return ( 
+    return (
       <div
-        className="w-full overflow-hidden whitespace-nowrap my-[1.1vw] lg:my-0 lg:flex lg:flex-col lg:gap-2 will-change-transform uppercase font-1 text-[11vw] lg:text-[6vw] leading-none text-zinc-500 border-opacity-45"
-        ref={containerRef}
+      className="h-fit overflow-hidden whitespace-nowrap will-change-transform uppercase font-1 leading-none text-zinc-500 border-opacity-45"
+      ref={containerRef}
       >
         <motion.div className={cn("inline-block", className)} style={{ x }}>
           {Array.from({ length: repetitions }).map((_, i) => (
@@ -112,9 +110,9 @@ export function TextUpParallex({
       <ParallaxText baseVelocity={default_velocity} className={className}>
         {text}
       </ParallaxText>
-      {!isMobile && <ParallaxText baseVelocity={default_velocity} className={className}>
+      <ParallaxText baseVelocity={-default_velocity} className={className}>
         {text}
-      </ParallaxText>}
+      </ParallaxText>
     </section>
   );
 }
