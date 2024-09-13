@@ -30,9 +30,7 @@ function ReadMoreParagraph({ text, word = 20 }: { text: string, word?: number })
     <>
       <p
         ref={ref}
-        className={`transition-all duration-500 ease-in-out overflow-hidden ${
-          isExpanded ? "max-h-[1000px]" : "max-h-[50px]"
-        }`}
+        className={`transition-all duration-500 ease-in-out overflow-hidden`}
       >
         {displayedText}
         {words.length > word && !isExpanded && "..."}
