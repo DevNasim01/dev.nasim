@@ -1,6 +1,7 @@
 "use client";
 import React, { useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
+import useIsMobile from "@/hooks/useIsMobile";
 
 interface Arc {
   order: number;
@@ -19,7 +20,7 @@ const World = dynamic(() => import("@/components/ui/globe").then((m) => m.World)
 
 export function GlobeDemo() {
   const [cachedSampleArcs, setCachedSampleArcs] = useState<Arc[]>([]);
-
+  const isMobile = useIsMobile();
 
   const globeConfig = useMemo(() => ({
     pointSize: 4,
@@ -42,7 +43,8 @@ export function GlobeDemo() {
     initialPosition: { lat: 22.3193, lng: 220.1694 },
     autoRotate: true,
     autoRotateSpeed: 0.5,
-  }), [])
+    cameraZ: isMobile ? 600 : 400,
+  }), [isMobile])
 
 
   const colors = ["#06b6d4", "#3b82f6", "#6366f1"];
@@ -427,7 +429,7 @@ export function GlobeDemo() {
 
   return (
     <span className="z-10 h-full w-full">
-    <World data={cachedSampleArcs} globeConfig={globeConfig} />
+    <World data={cachedSampleArcs} globeConfig={globeConfig}/>
     </span>
   );
 }

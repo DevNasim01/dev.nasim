@@ -16,6 +16,7 @@ export default function My_Skills() {
   const isMobile = useIsMobile();
 
   return (
+    <>
     <section
       id="skills"
       className="min-h-screen w-full px-10 md:px-16 lg:px-28 relative"
@@ -230,15 +231,9 @@ export default function My_Skills() {
             />
           </>
         )}
-        {isMobile ? (
-          <div className="h-[50svh] w-full bg-yellow-50 grid place-items-center font-1 text-xl">
-            {" "}
-            Under Devlopment{" "}
-          </div>
-        ) : (
-          <Tools />
-        )}
       </div>
     </section>
+        <Tools />
+    </>
   );
 }

@@ -12,10 +12,8 @@ declare module "@react-three/fiber" {
 }
 
 extend({ ThreeGlobe });
-
 const RING_PROPAGATION_SPEED = 4;
 const aspect = 1;
-const cameraZ = 400;
 
 type Position = {
   order: number;
@@ -51,6 +49,7 @@ export type GlobeConfig = {
   };
   autoRotate?: boolean;
   autoRotateSpeed?: number;
+  cameraZ: number;
 };
 
 interface WorldProps {
@@ -245,7 +244,6 @@ export function WebGLRendererConfig() {
 export function World(props: WorldProps) {
   const { globeConfig } = props;
   const scene = new Scene();
-  scene.fog = new Fog(0xffffff, 400, 2000);
   return (
     <Canvas scene={scene} camera={new PerspectiveCamera(50, aspect, 180, 1800)}>
       <WebGLRendererConfig />
@@ -267,8 +265,8 @@ export function World(props: WorldProps) {
       <OrbitControls
         enablePan={false}
         enableZoom={false}
-        minDistance={cameraZ}
-        maxDistance={cameraZ}
+        minDistance={globeConfig.cameraZ}
+        maxDistance={globeConfig.cameraZ}
         autoRotateSpeed={1}
         autoRotate={true}
         minPolarAngle={Math.PI / 3.5}

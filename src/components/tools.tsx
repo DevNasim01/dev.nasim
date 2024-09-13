@@ -1,5 +1,5 @@
 import { AnimatedBeam } from "@/components/magicui/animated-beam";
-import React, { forwardRef, useRef } from "react";
+import React, { useRef } from "react";
 import { GlobeDemo } from "./glob";
 import Circle from "./circale";
 
@@ -13,55 +13,55 @@ export default function Tools() {
   const div6Ref = useRef<HTMLDivElement>(null);
 
   return (
-    <div className="relative flex h-screen w-full overflow-hidden" ref={containerRef}>
-      <div className="flex h-full w-full flex-row justify-between gap-10">
-        <div className="flex flex-col justify-around items-start gap-2 w-full my-16">
-          <Circle ref={div1Ref} className="relative left-60">
+    <div className="relative flex h-[80vh] lg:h-screen w-full overflow-hidden lg:px-20" ref={containerRef}>
+      <div className="flex h-full w-full flex-row justify-between gap-5 lg:gap-10 ">
+        <div className="flex flex-col justify-around items-start gap-12 lg:gap-2 w-full my-16 pl-5 lg:pl-0">
+          <Circle ref={div1Ref} className="relative left-20 lg:left-60">
             <img
               src="/git.svg"
               alt="Git"
-              className="h-[3vw] w-[3.2vw] border-r-2 px-1"
+              className="lg:h-[3vw] lg:w-[3.2vw] h-8 w-8 border-r-2 px-1"
             />
-            <p className="font-mono capitalize text-sm 2xl:text-base">Git</p>
+            <p className="font-mono capitalize text-xs lg:text-sm 2xl:text-base">Git</p>
           </Circle>
 
-          <Circle ref={div2Ref} className="relative sm:top-0">
+          <Circle ref={div2Ref}>
             <img
               src="/vscode.svg"
               alt="vsCode"
-              className="h-[3vw] w-[3.2vw] border-r-2 px-1"
+              className="lg:h-[3vw] lg:w-[3.2vw] h-8 w-8 border-r-2 px-1"
             />
-            <p className="font-mono text-sm 2xl:text-base">vsCode</p>
+            <p className="font-mono text-xs lg:text-sm 2xl:text-base">vsCode</p>
           </Circle>
 
           <Circle ref={div3Ref} className="relative left-0 sm:left-40">
             <img
               src="/vercel.svg"
               alt="Vercel"
-              className="h-[3vw] w-[3.2vw] border-r-2 px-1"
+              className="lg:h-[3vw] lg:w-[3.2vw] h-8 w-8 border-r-2 px-1"
             />
-            <p className="font-mono capitalize text-sm 2xl:text-base">Vercel</p>
+            <p className="font-mono capitalize text-xs lg:text-sm 2xl:text-base">Vercel</p>
           </Circle>
 
-          <Circle ref={div4Ref} className="relative sm:top-8">
+          <Circle ref={div4Ref} className="relative lg:top-8">
             <img
               src="/postman.svg"
               alt="netlify"
-              className="h-[3vw] w-[3.2vw] border-r-2 px-1"
+              className="lg:h-[3vw] lg:w-[3.2vw] h-8 w-8 border-r-2 px-1"
             />
-            <p className="font-mono capitalize text-sm 2xl:text-base">Postman</p>
+            <p className="font-mono capitalize text-xs lg:text-sm 2xl:text-base">Postman</p>
           </Circle>
 
-          <Circle ref={div5Ref} className="relative left-0 sm:left-64">
+          <Circle ref={div5Ref} className="relative left-20 lg:left-64 pl-4">
             <img
               src="/intellij.svg"
               alt="IntelliJ"
-              className="h-[3vw] w-[3.2vw] border-r-2 px-1"
+              className="lg:h-[3vw] lg:w-[3.2vw] h-8 w-8 border-r-2 px-1"
             />
-            <p className="font-mono capitalize text-sm 2xl:text-base">IntelliJ</p>
+            <p className="font-mono capitalize text-xs lg:text-sm 2xl:text-base">IntelliJ</p>
           </Circle>
         </div>
-        <div className="h-full w-full flex items-center justify-center">
+        <div className="h-full w-full relativ flex justify-center items-center">
           <GlobeDemo />
           <div className="h-2 w-2 absolute" ref={div6Ref}></div>
         </div>
