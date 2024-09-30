@@ -42,7 +42,7 @@ export default function About() {
               <FadeIn y={false}>
               <Link
                 target="_blank"
-                href={""}
+                href={"https://www.linkedin.com/in/sk-nasim-ali/"}
                 className="rounded-full cursor-none bg-neutral-400/40 h-12 w-12 md:h-24 md:w-24 flex justify-center items-center drop-shadow-lg"
               >
                 <i className="fa-brands fa-linkedin"></i>

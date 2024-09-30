@@ -17,7 +17,7 @@ export default function SocialLink(){
             </Link>
 
             <Link target="_blank"
-              href=""
+              href="https://www.linkedin.com/in/sk-nasim-ali/"
               className="lg:text-[2.3vw] text-[4.7vw] opacity-70 lg:hover:opacity-100 transition-all lg:hover:scale-125 cursor-not-allowed pointer-events-none duration-300 pointer-inner-none-2"
             >
               <i className="fa-brands fa-linkedin"></i>
