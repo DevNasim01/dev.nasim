@@ -9,6 +9,13 @@ import FadeIn from "../fade-in";
 
 export const projects = [
   {
+    title: "Jobsy",
+    description:
+      "A full-stack platform for posting and finding jobs with advanced filtering functionality. Built a custom back-end using query strings for client-server communication. Features include user authentication, job posting, management, and search capabilities",
+    link: "https://jobsy-mauve.vercel.app",
+    github: "https://github.com/DevNasim01/Jobsy.git",
+  },
+  {
     title: "Colors",
     description:
       "A color palette generator application allows you to create different and wonderful colors for your projects. Easily obtain hex codes for every color generated. Perfect for designers and developers looking to enhance their applications with beautiful and cohesive color schemes.",
@@ -21,13 +28,6 @@ export const projects = [
       "NextIn: A sleek and innovative website that goes beyond traditional web design. Harness the power of animation to bring your site to life and captivate your audience with engaging and dynamic visual experiences.",
     link: "https://devnasim01.github.io/NEXTin/",
     github: "https://github.com/DevNasim01/NEXTin.git",
-  },
-  {
-    title: "getContact",
-    description:
-      "A contact management app stores phone numbers and emails, streamlining communication with both common and personal contacts. It offers separate sections for organizing personal and professional contacts, making it easy to manage and access your network.",
-    link: "https://contact-4gatofs17-sk-nasims-projects.vercel.app/",
-    github: "https://github.com/DevNasim01/Contact-App.git",
   },
 ];
 
