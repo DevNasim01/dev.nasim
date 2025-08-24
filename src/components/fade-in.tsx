@@ -1,5 +1,5 @@
 "use client";
-import React, { ReactNode } from "react";
+import React, { ReactNode, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import { cn } from "@/lib/utils";
@@ -13,6 +13,7 @@ interface FadeInProps {
   y?: boolean;
   rev?: boolean;
   className?: string;
+  triggerDirection?: "up" | "down"; // 👈 control when to animate
 }
 
 export default function FadeIn({
@@ -24,15 +25,52 @@ export default function FadeIn({
   y = true,
   rev = false,
   className,
+  triggerDirection = "up", // default: animate on scroll down
 }: FadeInProps) {
   const { ref, inView } = useInView({
     threshold,
-    triggerOnce: false, // Ensure it triggers multiple times
+    triggerOnce: false,
   });
 
-  const direction = y ? 'y' : 'x';
+  const [animateState, setAnimateState] = useState<"hidden" | "visible">("hidden");
 
-  // Define the parent container variants
+  const lastScrollY = useRef(0);
+  const scrollDir = useRef<"up" | "down">("down");
+
+  // detect scroll direction
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentY = window.scrollY;
+      if (currentY > lastScrollY.current) {
+        scrollDir.current = "down";
+      } else if (currentY < lastScrollY.current) {
+        scrollDir.current = "up";
+      }
+      lastScrollY.current = currentY;
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  // control animation
+  useEffect(() => {
+    if (inView) {
+      if (scrollDir.current === triggerDirection) {
+        setAnimateState("visible"); // animate only if matches triggerDirection
+      } else {
+        setAnimateState("visible"); // appear instantly otherwise
+      }
+    } else {
+      // reset only if leaving in the triggerDirection
+      if (scrollDir.current === triggerDirection) {
+        setAnimateState("hidden");
+      }
+    }
+  }, [inView, triggerDirection]);
+
+  const direction = y ? "y" : "x";
+
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -44,7 +82,6 @@ export default function FadeIn({
     },
   };
 
-  // Define the child variants
   const childVariants = {
     hidden: { opacity: 0, [direction]: rev ? -20 : 20 },
     visible: { opacity: 1, [direction]: 0 },
@@ -54,7 +91,7 @@ export default function FadeIn({
     <motion.div
       ref={ref}
       initial="hidden"
-      animate={inView ? "visible" : "hidden"}
+      animate={animateState}
       variants={containerVariants}
       className={cn(className)}
     >

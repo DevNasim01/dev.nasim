@@ -153,7 +153,7 @@ export default function Footer() {
           <SocialLink />
           <div className="opacity-80 hover:opacity-100 100 transition-opacity duration-300 flex gap-2 items-center font-2 lg:text-[1.2vw] text-[2.8vw]">
             <span className="border-r px-2 flex gap-2 items-center">
-              <i className="fa-regular fa-copyright"></i>devNasim 2024
+              <i className="fa-regular fa-copyright"></i>devNasim {new Date().getFullYear()}
             </span>
             All rights reserved.
           </div>
