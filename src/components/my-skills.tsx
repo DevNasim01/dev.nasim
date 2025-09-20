@@ -5,9 +5,6 @@ import Circle from "./circale";
 
 const SkillsIcone = dynamic(() => import("./skills-icon"), { ssr: false });
 const Tools = dynamic(() => import("./tools"), { ssr: false });
-const ReadMoreParagraph = dynamic(() => import("./ReadMoreParagraph"), {
-  ssr: false,
-});
 const FadeIn = dynamic(() => import("./fade-in"), { ssr: false });
 const WordPullup = dynamic(() => import("./wordPullup"), { ssr: false });
 const LetterPullup = dynamic(() => import("./LetterPullup"), { ssr: false });
@@ -28,17 +25,7 @@ export default function My_Skills() {
               <h1 className="text-[8vw] font-1">Languages and Frameworks</h1>
             </FadeIn>
             <FadeIn className="text-[3.2vw] font-2 leading-snug lowercase">
-              <ReadMoreParagraph
-                text="Languages and frameworks go beyond mere tools; they are
-                catalysts for innovation and progress. They empower individuals
-                and organizations to envision, create, and implement
-                transformative solutions. With expertise in versatile
-                programming languages and robust frameworks, I leverage their
-                power to drive efficiency, scalability, and excellence.
-                Integrating advanced tools with strategic vision, I propel
-                projects forward to achieve impactful outcomes in today's
-                dynamic digital landscape."
-              />
+              Languages and frameworks fuel innovation. I leverage them to craft scalable, efficient, and impactful solutions for today&apos;s digital world.
             </FadeIn>
           </>
         ) : (
@@ -203,17 +190,7 @@ export default function My_Skills() {
               <h1 className="text-[8vw] font-1 mt-8">Technology and Tools</h1>
             </FadeIn>
             <FadeIn className="text-[3.2vw] leading-snug lowercase font-2">
-              <ReadMoreParagraph
-                text="In today's digital landscape, technology and tools form the
-                backbone of efficient and innovative workflows. From versatile
-                integrated development environments like VS Code to powerful
-                version control systems such as Git, these tools are
-                indispensable for driving productivity and ensuring seamless
-                collaboration. By harnessing the power of these tools,
-                professionals can accelerate development cycles, optimize
-                resource utilization, and deliver transformative solutions that
-                meet the demands of a dynamic global market."
-              />
+              In today&apos;s digital era, tools like VS Code and Git drive productivity and seamless collaboration. Harnessing them accelerates development, optimizes resources, and delivers transformative solutions for a dynamic global market.
             </FadeIn>
           </>
         ) : (

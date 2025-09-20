@@ -25,10 +25,10 @@ export default function Lenis({ children }: SmoothScrollProps) {
     <ReactLenis
       root
       options={{
-        lerp: 0.02,
-        syncTouch: true,
-        syncTouchLerp: 0.02,
-        touchMultiplier: 0.78,
+        lerp: 0.07,          // higher = smoother easing
+        syncTouch: true,     
+        syncTouchLerp: 0.1,  // tweak to smooth out touch scroll
+        touchMultiplier: 1.2 // increase for more inertia feel
       }}
     >
       {children}

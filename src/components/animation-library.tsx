@@ -2,7 +2,6 @@ import useIsMobile from "@/hooks/useIsMobile";
 import TextParallex from "./text-parallax";
 import dynamic from "next/dynamic";
 
-const ReadMoreParagraph = dynamic(() => import("./ReadMoreParagraph"), { ssr: false });
 const FadeIn = dynamic(() => import("./fade-in"), { ssr: false });
 const WordPullup = dynamic(() => import("./wordPullup"), { ssr: false });
 const LetterPullup = dynamic(() => import("./LetterPullup"), { ssr: false });
@@ -16,7 +15,7 @@ export default function AnimationLibrary(){
 
         {isMobile ? <>
         <FadeIn y={false}><h1 className="text-[8vw] font-1">Other animation libraries</h1></FadeIn>
-          <FadeIn className="text-[3.2vw] leading-snug lowercase font-2" ><ReadMoreParagraph word={15} text="Experience cutting-edge animations on our modern website, where we seamlessly integrate Lenis for smooth scrolling, GSAP for powerful animations, Framer Motion for dynamic transitions, and Locomotive Scroll for enhanced scroll interactions, creating an engaging and visually captivating experience."/></FadeIn>
+          <FadeIn className="text-[3.2vw] leading-snug lowercase font-2" >Experience smooth scrolling, powerful animations, and dynamic transitions with Lenis, GSAP, Framer Motion, and Locomotive Scroll for a modern, engaging website.</FadeIn>
         </> : <>
         
           <LetterPullup
