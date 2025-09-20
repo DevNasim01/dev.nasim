@@ -1,14 +1,18 @@
 "use client";
 
-import { ReactLenis } from "lenis/react"; // ✅ updated import
-import { ReactNode, useLayoutEffect } from "react";
+import { ReactLenis } from "lenis/react";
+import { ReactNode, useLayoutEffect, useRef, useEffect } from "react";
+import gsap from "gsap";
 
 interface SmoothScrollProps {
   children: ReactNode;
 }
 
 export default function Lenis({ children }: SmoothScrollProps) {
+  const lenisRef = useRef<any>(null);
+
   useLayoutEffect(() => {
+    // Disable right click
     const preventRightClick = (e: MouseEvent) => {
       e.preventDefault();
     };
@@ -21,14 +25,30 @@ export default function Lenis({ children }: SmoothScrollProps) {
     };
   }, []);
 
+  useEffect(() => {
+    // Sync Lenis with GSAP’s ticker
+    const update = (time: number) => {
+      lenisRef.current?.lenis?.raf(time * 1000);
+    };
+
+    gsap.ticker.add(update);
+
+    return () => {
+      gsap.ticker.remove(update);
+    };
+  }, []);
+
   return (
     <ReactLenis
       root
+      ref={lenisRef}
       options={{
-        lerp: 0.07,          // higher = smoother easing
-        syncTouch: true,     
-        syncTouchLerp: 0.1,  // tweak to smooth out touch scroll
-        touchMultiplier: 1.2 // increase for more inertia feel
+        autoRaf: false,       // 🔑 disable Lenis’ internal RAF
+        lerp: 0.07,           // smooth easing
+        syncTouch: true,      
+        syncTouchLerp: 0.1,  
+        touchMultiplier: 0.7,
+        touchInertiaExponent: 1.4
       }}
     >
       {children}
