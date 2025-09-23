@@ -5,6 +5,7 @@ import Contact from "./contact";
 import ImageParallex from "./img-parallex-section";
 import dynamic from "next/dynamic";
 import useIsMobile from "@/hooks/useIsMobile";
+import Image from "next/image";
 
 
 const LetterPullup = dynamic(() => import("./LetterPullup"), { ssr: false });
@@ -53,7 +54,9 @@ export default function Projects() {
 
       <section className="w-full h-screen rounded-t-3xl mt-[2vw] mb-[5vw] px-[3vw] flex gap-[1.5vw] flex-col lg:flex-row">
       <ImageParallex className="h-full w-full overflow-hidden relative rounded-lg md:rounded-2xl lg:rounded-xl pointer">
-          <img
+          <Image
+            height={400}
+            width={400}
             src="/pr-1.webp"
             alt="img"
             className="absolute h-[140%] lg:h-[120%] w-full left-0 parallax-content object-cover"

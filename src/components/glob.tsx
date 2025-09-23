@@ -1,5 +1,5 @@
 "use client";
-import React, { useMemo } from "react";
+import React, { useMemo, useCallback } from "react";
 import dynamic from "next/dynamic";
 import useIsMobile from "@/hooks/useIsMobile";
 
@@ -96,21 +96,25 @@ export function GlobeDemo() {
     []
   );
 
-  // Generate arcs dynamically
-  const cachedSampleArcs = useMemo(() => {
+  // Generate arcs dynamically with useCallback to ensure stable reference
+  const generateArcs = useCallback(() => {
+    if (typeof window === 'undefined') return [];
+    
     const stored = localStorage.getItem("sampleArcs");
     if (stored) return JSON.parse(stored);
 
     const arcs: Arc[] = arcCoordinates.map((coords, index) => ({
-      order: Math.floor(index / 4) + 1, // group by 4 arcs per order
+      order: Math.floor(index / 4) + 1,
       ...coords,
-      arcAlt: parseFloat((Math.random() * 0.6 + 0.1).toFixed(2)), // 0.1-0.7
+      arcAlt: parseFloat((Math.random() * 0.6 + 0.1).toFixed(2)),
       color: colors[Math.floor(Math.random() * colors.length)],
     }));
 
     localStorage.setItem("sampleArcs", JSON.stringify(arcs));
     return arcs;
-  }, [arcCoordinates]);
+  }, [arcCoordinates, colors]);
+
+  const cachedSampleArcs = useMemo(() => generateArcs(), [generateArcs]);
 
   return (
     <div className="z-10 h-full w-full">

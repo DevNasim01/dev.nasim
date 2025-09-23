@@ -1,5 +1,5 @@
 import { AnimatedBeam } from "@/components/magicui/animated-beam";
-import React, { useRef } from "react";
+import React, { useRef, useMemo } from "react";
 import { GlobeDemo } from "./glob";
 import Circle from "./circale";
 import Image from "next/image";
@@ -14,8 +14,13 @@ const toolsData = [
 
 export default function Tools() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const toolRefs = toolsData.map(() => useRef<HTMLDivElement>(null));
   const centerRef = useRef<HTMLDivElement>(null);
+  
+  // Create refs using useMemo
+  const toolRefs = useMemo(() => 
+    toolsData.map(() => React.createRef<HTMLDivElement>()), 
+    [toolsData.length] // Recreate only if toolsData length changes
+  );
 
   return (
     <div className="relative flex h-[80vh] lg:h-screen w-full overflow-hidden lg:px-20" ref={containerRef}>

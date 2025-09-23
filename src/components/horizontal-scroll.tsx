@@ -196,7 +196,7 @@ export default function HorizontalScroll() {
                 width={400}
                 src="/gsap-bw.svg"
                 alt="gsap"
-                className=" h-full transition-all -z-10 duration-500"
+                className=" h-full transition-all -z-10 duration-500 img"
               />
             </div>
           </div>
@@ -223,7 +223,7 @@ export default function HorizontalScroll() {
                 width={400}
                 src="framer-motion-bw.svg"
                 alt="framer-motion"
-                className="h-full  transition-all -z-10 duration-500"
+                className="h-full  transition-all -z-10 duration-500 img"
               />
             </div>
           </div>
