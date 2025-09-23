@@ -3,6 +3,7 @@ import { forwardRef, useRef, useEffect } from "react";
 import gsap from "gsap";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
+import { useGSAP } from "@gsap/react";
 
 interface ButtonProps {
   className?: string;
@@ -46,7 +47,7 @@ const Button = forwardRef<HTMLAnchorElement, ButtonProps>(({
     });
   };
 
-  useEffect(() => {
+  useGSAP(() => {
     if (parent && buttonRef.current) {
       const parentElement = buttonRef.current.parentElement;
 
@@ -105,12 +106,12 @@ const Button = forwardRef<HTMLAnchorElement, ButtonProps>(({
       <div
         ref={innerDivRef}
         className={cn(
-          "h-full w-full bg-[#273B52] absolute top-0 -left-[100%] -z-10",
+          "h-full w-full bg-[#273B52] absolute top-0 -left-[100%] -z-10 will-change-transform transform-gpu",
           innerDiv
         )}
       >
       </div>
-      <i className="fa-solid fa-arrow-right -rotate-45 transition-transform duration-500"></i> {text}
+      <i className="fa-solid fa-arrow-right -rotate-45 transition-transform duration-500 will-change-transform transform-gpu"></i> {text}
     </Link>
     );
   }

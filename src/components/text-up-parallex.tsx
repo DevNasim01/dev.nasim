@@ -91,7 +91,7 @@ export function TextUpParallex({
 
     return (
       <div
-      className="h-fit overflow-hidden whitespace-nowrap will-change-transform uppercase font-1 leading-none text-zinc-500 border-opacity-45"
+      className="h-fit overflow-hidden whitespace-nowrap transform-gpu will-change-transform uppercase font-1 leading-none text-zinc-500 border-opacity-45"
       ref={containerRef}
       >
         <motion.div className={cn("inline-block", className)} style={{ x }}>

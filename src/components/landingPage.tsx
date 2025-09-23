@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Illastration from "./illastration";
-import { TextUpParallex } from "./text-up-parallex";
 import NavLinks from "@/components/NavLinks";
 import FadeIn from "./fade-in";
 

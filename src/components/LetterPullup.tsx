@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import { useRef, useEffect, useState } from "react";
 import { motion, useAnimation } from "framer-motion";
 import { useInView } from "react-intersection-observer";
@@ -17,7 +17,7 @@ const LetterPullup: React.FC<LetterPullupProps> = ({
   words,
   stagger = 0.03,
   duration = 0.7,
-  centered = false, 
+  centered = false,
 }) => {
   const letters = words.split("");
   const letterRefs = useRef<(HTMLHeadingElement | null)[]>([]);
@@ -28,7 +28,7 @@ const LetterPullup: React.FC<LetterPullupProps> = ({
     threshold: 1.0,
   });
 
-  const [prevY, setPrevY] = useState<number | null>(null);
+  const prevY = useRef<number | null>(null);
 
   useEffect(() => {
     if (entry) {
@@ -36,18 +36,18 @@ const LetterPullup: React.FC<LetterPullupProps> = ({
         controls.start((i) => ({
           y: 0,
           opacity: 1,
-          transition: {
-            duration,
-            ease: "easeOut",
-            delay: i * stagger,
-          },
+          transition: { duration, ease: "easeOut", delay: i * stagger },
         }));
-      } else if (!inView && prevY !== null && prevY < entry.boundingClientRect.top) {
+      } else if (
+        !inView &&
+        prevY.current !== null &&
+        prevY.current < entry.boundingClientRect.top
+      ) {
         controls.start({ y: 30, opacity: 0 });
       }
-      setPrevY(entry.boundingClientRect.top);
+      prevY.current = entry.boundingClientRect.top;
     }
-  }, [controls, inView, stagger, duration, entry, prevY]);
+  }, [controls, inView, stagger, duration, entry]);
 
   // Function to assign refs
   const handleRef = (el: HTMLHeadingElement | null, index: number) => {
@@ -55,7 +55,10 @@ const LetterPullup: React.FC<LetterPullupProps> = ({
   };
 
   return (
-    <div ref={ref} className={`flex overflow-hidden py-1 ${centered && 'justify-center'}`}>
+    <div
+      ref={ref}
+      className={`flex overflow-hidden py-1 ${centered && "justify-center"}`}
+    >
       {letters.map((letter, i) => (
         <motion.h1
           key={i}
@@ -76,9 +79,6 @@ const LetterPullup: React.FC<LetterPullupProps> = ({
 };
 
 export default LetterPullup;
-
-
-
 
 // gsap---------------------------------------------------------------------
 

@@ -1,6 +1,7 @@
 "use client";
 import useIsMobile from "@/hooks/useIsMobile";
 import { useScroll, useTransform, motion } from "framer-motion";
+import Image from "next/image";
 import { useRef } from "react";
 
 const textData = [
@@ -59,7 +60,7 @@ const Slide = ({ direction, left, progress }: any) => {
   return (
     <motion.div
       style={{ x: translateX, left: left }}
-      className="relative flex whitespace-nowrap will-change-transform"
+      className="relative flex whitespace-nowrap will-change-transform transform-gpu"
     >
       {textData.map((item, index) => (
         <Phrase key={index} src={item.src} text={item.text} />
@@ -73,7 +74,9 @@ const Phrase = ({ src, text }: any) => {
     <div className={"flex gap-4 md:gap-6 2xl:gap-7 pl-4 md:pl-6 2xl:pl-7 items-center uppercase"}>
       <h1 className="lg:text-[5vw] 2xl:text-[6vw] text-[10vw] font-1 px-1 text-zinc-700 border-y md:border-y-2 border-[#273B52] leading-tight">{text}</h1>
       <span className="relative h-[12vw] lg:h-[6vw] 2xl:h-[7vw] aspect-[1/1] overflow-hidden">
-        <img
+        <Image
+          height={400}
+          width={400}
           src={src}
           alt="image"
           className="md:rounded-3xl rounded-sm object-contain pointer h-full w-full"

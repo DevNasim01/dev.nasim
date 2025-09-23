@@ -44,7 +44,7 @@ export default function Lenis({ children }: SmoothScrollProps) {
       ref={lenisRef}
       options={{
         autoRaf: false,       // 🔑 disable Lenis’ internal RAF
-        lerp: 0.07,           // smooth easing
+        lerp: 0.04,           // smooth easing
         syncTouch: true,      
         syncTouchLerp: 0.1,  
         touchMultiplier: 0.7,

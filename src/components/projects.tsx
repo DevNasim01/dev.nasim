@@ -57,6 +57,7 @@ export default function Projects() {
             src="/pr-1.webp"
             alt="img"
             className="absolute h-[140%] lg:h-[120%] w-full left-0 parallax-content object-cover"
+            loading="lazy"
           />
         </ImageParallex>
 

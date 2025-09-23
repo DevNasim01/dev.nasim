@@ -160,3 +160,41 @@ border: 0px solid #000000;
 		transform: translateX(0px);
 	}
 } */
+
+/* Add to your global CSS for mobile performance */
+.footer-content {
+  backface-visibility: hidden;
+  perspective: 1000px;
+  transform: translateZ(0);
+}
+
+/* Optimize transitions */
+.pointer-inner-none-2 {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Reduce animation strain on mobile */
+@media (max-width: 768px) {
+  .footer-content {
+    transition-duration: 0.1s !important;
+  }
+  
+  .pointer-inner-none-2 {
+    transition-duration: 0.2s !important;
+  }
+}
+
+/* Force GPU acceleration */
+.transform-gpu {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-content,
+  .pointer-inner-none-2 {
+    transition: none !important;
+    animation: none !important;
+  }
+}

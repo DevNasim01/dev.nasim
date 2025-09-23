@@ -2,11 +2,13 @@
 
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
-import { useRef, useState, useEffect } from "react";
+import { useRef } from "react";
+import { useGSAP } from "@gsap/react";
 import React from "react";
 import Button from "./button";
 import useIsMobile from "@/hooks/useIsMobile";
 import dynamic from "next/dynamic";
+import Image from "next/image";
 
 const FadeIn = dynamic(() => import("./fade-in"), { ssr: false });
 const LetterPullup = dynamic(() => import("./LetterPullup"), { ssr: false });
@@ -18,22 +20,24 @@ export default function HorizontalScroll() {
   const isMobile = useIsMobile();
   const xPercent = isMobile ? -82 : -75;
 
-  useEffect(() => {
+  // Use useGSAP for automatic cleanup
+  useGSAP(() => {
     const timer = setTimeout(() => {
       if (section.current) {
         const scrollWidth = section.current.scrollWidth - window.innerWidth;
+
         if (scrollWidth > 0) {
           gsap.fromTo(
             section.current,
             { xPercent: 0 },
             {
-              xPercent: xPercent,
+              xPercent,
               duration: 2,
               ease: "none",
               scrollTrigger: {
                 trigger: section.current,
                 pin: true,
-                scrub: 1.4,
+                scrub: isMobile ? 0.8 : 1.4, // faster and smoother on mobile
                 start: "top top",
                 end: `+=${scrollWidth}`,
               },
@@ -42,23 +46,24 @@ export default function HorizontalScroll() {
         }
       }
     }, 2500);
-  
+
+    // Cleanup the timeout automatically
     return () => clearTimeout(timer);
   }, [xPercent]);
-  
 
   return (
-    <main id="what-i-do" className="overflow-x-hidden pointer-org bg-[#212321]">
+    <main id="what-i-do" className="overflow-x-hidden bg-[#212321]">
       <div
         ref={section}
-        className={`min-w-[600vw] lg:min-w-[400vw] h-svh bg-[#212321] relative flex will-change-transform justify-around `}
+        className="min-w-[600vw] lg:min-w-[400vw] h-svh bg-[#212321] relative flex justify-around transform-gpu will-change-transform"
       >
-        <section className=" min-w-[100vw] h-full flex flex-col justify-center items-center ">
+        {/* === First Section === */}
+        <section className="min-w-[100vw] h-full flex flex-col justify-center items-center">
           <div className="flex flex-col items-center justify-center">
             {isMobile ? (
               <>
                 <FadeIn className="w-full text-center text-[12vw] uppercase text-[#9B9E9B] font-1 leading-none">
-                  building websites{" "}
+                  building websites
                 </FadeIn>
                 <FadeIn className="w-full text-center text-[12vw] uppercase text-[#fe5c2fcf] font-1 opacity-70 tracking-normal relative -top-1 leading-none">
                   with latest technology
@@ -67,11 +72,11 @@ export default function HorizontalScroll() {
             ) : (
               <>
                 <LetterPullup
-                  words={"building websites"}
+                  words="building websites"
                   className="text-[10vw] uppercase text-[#9B9E9B]"
                 />
                 <LetterPullup
-                  words={"with latest technology"}
+                  words="with latest technology"
                   className="text-[10vw] uppercase text-[#fe5c2fcf] opacity-70 tracking-normal relative -top-5"
                 />
               </>
@@ -186,7 +191,9 @@ export default function HorizontalScroll() {
               href="https://gsap.com/"
             />
             <div className="absolute bottom-[-8%] md:bottom-[-4%] lg:bottom-[1vw] -left-[0.5vw] lg:h-[45%] h-[56%] md:w-[45%] w-[56%]">
-              <img
+              <Image
+                height={400}
+                width={400}
                 src="/gsap-bw.svg"
                 alt="gsap"
                 className=" h-full transition-all -z-10 duration-500"
@@ -211,7 +218,9 @@ export default function HorizontalScroll() {
               href="https://www.framer.com/motion/"
             />
             <div className="absolute top-[-12%] lg:-top-[1.8vw] md:-left-[4.5vw] -left-[1.8vw] lg:-left-[1.8vw] lg:h-[52%] md:w-[52%] h-[64%] w-[64%]">
-              <img
+              <Image
+                height={400}
+                width={400}
                 src="framer-motion-bw.svg"
                 alt="framer-motion"
                 className="h-full  transition-all -z-10 duration-500"

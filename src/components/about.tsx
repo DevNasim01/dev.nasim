@@ -5,6 +5,7 @@ import { FlipWords } from "./ui/flip-words";
 import { LinkPreview } from "./ui/link-preview";
 import useIsMobile from "@/hooks/useIsMobile";
 import dynamic from "next/dynamic";
+import Image from "next/image";
 
 const FadeIn = dynamic(() => import("./fade-in"), { ssr: false });
 const WobbleCard = dynamic(() => import("./ui/wobble-card"), { ssr: false });
@@ -67,7 +68,9 @@ export default function About() {
             </div>
 
             <ImageParallex className="h-[30vh] w-full relative overflow-hidden rounded-xl">
-              <img
+              <Image
+               height={400}
+               width={400}
                 src="/assets/me-2.jpg"
                 alt="img"
                 className="h-[150%] w-full pointer-inner-none absolute top-0 left-0 parallax-content object-center object-cover opacity-90"

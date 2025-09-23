@@ -2,6 +2,7 @@
 
 import { useRef, useCallback, useEffect } from "react";
 import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
 
 export default function Cursor() {
   const innerRef = useRef<HTMLDivElement | null>(null);
@@ -71,7 +72,7 @@ export default function Cursor() {
     }
   }, []);
 
-  useEffect(() => {
+  useGSAP(() => {
     window.addEventListener("mousemove", handleMouseMove);
     const elements = document.querySelectorAll<HTMLElement>(
       ".pointer, .pointer-none, .pointer-white, .pointer-inner-none, .pointer-org, .pointer-inner-none-2, .pointer-inner-none-white, .pointer-org-s, .pointer-inner-none-s"

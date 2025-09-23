@@ -1,3 +1,4 @@
+import Image from "next/image";
 import AnimatedLine from "./AnimatedLine";
 import ImageParallex from "./img-parallex-section";
 import useIsMobile from "@/hooks/useIsMobile";
@@ -16,7 +17,9 @@ const Detication = () => {
         <div className="w-3/4 flex h-[70vh] md:h-[90vh] lg:h-[95vh] flex-col lg:flex-row">
           <div className="lg:h-full w-full flex flex-col items-center justify-center lg:items-start lg:mt-[10vw] relative gap-5 lg:gap-0 lg:flex-row">
             {!isMobile && <ImageParallex className="h-[35%] w-1/2 rounded-3xl relative overflow-hidden">
-              <img
+              <Image
+                height={400}
+                width={400}
                 src="/img-3.webp"
                 alt="img"
                 className="h-[120%] w-full object-cover pointer-inner-none absolute top-0 left-0 parallax-content will-change-transform"
@@ -42,9 +45,11 @@ const Detication = () => {
           </div>
 
           <ImageParallex className="h-full w-full rounded-xl relative overflow-hidden lg:rounded-3xl">
-            <img
+            <Image
               src="/img-4.webp"
               alt="img"
+              width={500}
+              height={400}
               className="h-[140%] lg:h-[120%] w-full pointer-inner-none absolute top-0 left-0 parallax-content aspect-square will-change-transform"
             />
           </ImageParallex>

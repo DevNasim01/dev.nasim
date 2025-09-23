@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useMemo } from "react";
 import dynamic from "next/dynamic";
 import useIsMobile from "@/hooks/useIsMobile";
 
@@ -19,417 +19,102 @@ const World = dynamic(() => import("@/components/ui/globe").then((m) => m.World)
 });
 
 export function GlobeDemo() {
-  const [cachedSampleArcs, setCachedSampleArcs] = useState<Arc[]>([]);
   const isMobile = useIsMobile();
-
-  const globeConfig = useMemo(() => ({
-    pointSize: 4,
-    globeColor: "#062056",
-    showAtmosphere: true,
-    atmosphereColor: "#062056",
-    atmosphereAltitude: 0.1,
-    emissive: "#062056",
-    emissiveIntensity: 0.2,
-    shininess: 3,
-    polygonColor: "rgba(255,255,255,0.7)",
-    ambientLight: "#38bdf8",
-    directionalLeftLight: "#ffffff",
-    directionalTopLight: "#ffffff",
-    pointLight: "#ffffff",
-    arcTime: 1000,
-    arcLength: 0.7,
-    rings: 2,
-    maxRings: 4,
-    initialPosition: { lat: 22.3193, lng: 220.1694 },
-    autoRotate: true,
-    autoRotateSpeed: 0.5,
-    cameraZ: isMobile ? 600 : 400,
-  }), [isMobile])
-
-
   const colors = ["#06b6d4", "#3b82f6", "#6366f1"];
 
-  function generateSampleArcs(): Arc[] {
-    const sampleArcs = [
-      {
-        order: 1,
-        startLat: -19.885592,
-        startLng: -43.951191,
-        endLat: -22.9068,
-        endLng: -43.1729,
-        arcAlt: 0.1,
-        color: colors[Math.floor(Math.random() * colors.length)],
-      },
-      {
-        order: 1,
-        startLat: 28.6139,
-        startLng: 77.209,
-        endLat: 3.139,
-        endLng: 101.6869,
-        arcAlt: 0.2,
-        color: colors[Math.floor(Math.random() * (colors.length - 1))],
-      },
-      {
-        order: 1,
-        startLat: -19.885592,
-        startLng: -43.951191,
-        endLat: -1.303396,
-        endLng: 36.852443,
-        arcAlt: 0.5,
-        color: colors[Math.floor(Math.random() * (colors.length - 1))],
-      },
-      {
-        order: 2,
-        startLat: 1.3521,
-        startLng: 103.8198,
-        endLat: 35.6762,
-        endLng: 139.6503,
-        arcAlt: 0.2,
-        color: colors[Math.floor(Math.random() * (colors.length - 1))],
-      },
-      {
-        order: 2,
-        startLat: 51.5072,
-        startLng: -0.1276,
-        endLat: 3.139,
-        endLng: 101.6869,
-        arcAlt: 0.3,
-        color: colors[Math.floor(Math.random() * (colors.length - 1))],
-      },
-      {
-        order: 2,
-        startLat: -15.785493,
-        startLng: -47.909029,
-        endLat: 36.162809,
-        endLng: -115.119411,
-        arcAlt: 0.3,
-        color: colors[Math.floor(Math.random() * (colors.length - 1))],
-      },
-      {
-        order: 3,
-        startLat: -33.8688,
-        startLng: 151.2093,
-        endLat: 22.3193,
-        endLng: 114.1694,
-        arcAlt: 0.3,
-        color: colors[Math.floor(Math.random() * (colors.length - 1))],
-      },
-      {
-        order: 3,
-        startLat: 21.3099,
-        startLng: -157.8581,
-        endLat: 40.7128,
-        endLng: -74.006,
-        arcAlt: 0.3,
-        color: colors[Math.floor(Math.random() * (colors.length - 1))],
-      },
-      {
-        order: 3,
-        startLat: -6.2088,
-        startLng: 106.8456,
-        endLat: 51.5072,
-        endLng: -0.1276,
-        arcAlt: 0.3,
-        color: colors[Math.floor(Math.random() * (colors.length - 1))],
-      },
-      {
-        order: 4,
-        startLat: 11.986597,
-        startLng: 8.571831,
-        endLat: -15.595412,
-        endLng: -56.05918,
-        arcAlt: 0.5,
-        color: colors[Math.floor(Math.random() * (colors.length - 1))],
-      },
-      {
-        order: 4,
-        startLat: -34.6037,
-        startLng: -58.3816,
-        endLat: 22.3193,
-        endLng: 114.1694,
-        arcAlt: 0.7,
-        color: colors[Math.floor(Math.random() * (colors.length - 1))],
-      },
-      {
-        order: 4,
-        startLat: 51.5072,
-        startLng: -0.1276,
-        endLat: 48.8566,
-        endLng: -2.3522,
-        arcAlt: 0.1,
-        color: colors[Math.floor(Math.random() * (colors.length - 1))],
-      },
-      {
-        order: 5,
-        startLat: 14.5995,
-        startLng: 120.9842,
-        endLat: 51.5072,
-        endLng: -0.1276,
-        arcAlt: 0.3,
-        color: colors[Math.floor(Math.random() * (colors.length - 1))],
-      },
-      {
-        order: 5,
-        startLat: 1.3521,
-        startLng: 103.8198,
-        endLat: -33.8688,
-        endLng: 151.2093,
-        arcAlt: 0.2,
-        color: colors[Math.floor(Math.random() * (colors.length - 1))],
-      },
-      {
-        order: 5,
-        startLat: 34.0522,
-        startLng: -118.2437,
-        endLat: 48.8566,
-        endLng: -2.3522,
-        arcAlt: 0.2,
-        color: colors[Math.floor(Math.random() * (colors.length - 1))],
-      },
-      {
-        order: 6,
-        startLat: -15.432563,
-        startLng: 28.315853,
-        endLat: 1.094136,
-        endLng: -63.34546,
-        arcAlt: 0.7,
-        color: colors[Math.floor(Math.random() * (colors.length - 1))],
-      },
-      {
-        order: 6,
-        startLat: 37.5665,
-        startLng: 126.978,
-        endLat: 35.6762,
-        endLng: 139.6503,
-        arcAlt: 0.1,
-        color: colors[Math.floor(Math.random() * (colors.length - 1))],
-      },
-      {
-        order: 6,
-        startLat: 22.3193,
-        startLng: 114.1694,
-        endLat: 51.5072,
-        endLng: -0.1276,
-        arcAlt: 0.3,
-        color: colors[Math.floor(Math.random() * (colors.length - 1))],
-      },
-      {
-        order: 7,
-        startLat: -19.885592,
-        startLng: -43.951191,
-        endLat: -15.595412,
-        endLng: -56.05918,
-        arcAlt: 0.1,
-        color: colors[Math.floor(Math.random() * (colors.length - 1))],
-      },
-      {
-        order: 7,
-        startLat: 48.8566,
-        startLng: -2.3522,
-        endLat: 52.52,
-        endLng: 13.405,
-        arcAlt: 0.1,
-        color: colors[Math.floor(Math.random() * (colors.length - 1))],
-      },
-      {
-        order: 7,
-        startLat: 52.52,
-        startLng: 13.405,
-        endLat: 34.0522,
-        endLng: -118.2437,
-        arcAlt: 0.2,
-        color: colors[Math.floor(Math.random() * (colors.length - 1))],
-      },
-      {
-        order: 8,
-        startLat: -8.833221,
-        startLng: 13.264837,
-        endLat: -33.936138,
-        endLng: 18.436529,
-        arcAlt: 0.2,
-        color: colors[Math.floor(Math.random() * (colors.length - 1))],
-      },
-      {
-        order: 8,
-        startLat: 49.2827,
-        startLng: -123.1207,
-        endLat: 52.3676,
-        endLng: 4.9041,
-        arcAlt: 0.2,
-        color: colors[Math.floor(Math.random() * (colors.length - 1))],
-      },
-      {
-        order: 8,
-        startLat: 1.3521,
-        startLng: 103.8198,
-        endLat: 40.7128,
-        endLng: -74.006,
-        arcAlt: 0.5,
-        color: colors[Math.floor(Math.random() * (colors.length - 1))],
-      },
-      {
-        order: 9,
-        startLat: 51.5072,
-        startLng: -0.1276,
-        endLat: 34.0522,
-        endLng: -118.2437,
-        arcAlt: 0.2,
-        color: colors[Math.floor(Math.random() * (colors.length - 1))],
-      },
-      {
-        order: 9,
-        startLat: 22.3193,
-        startLng: 114.1694,
-        endLat: -22.9068,
-        endLng: -43.1729,
-        arcAlt: 0.7,
-        color: colors[Math.floor(Math.random() * (colors.length - 1))],
-      },
-      {
-        order: 9,
-        startLat: 1.3521,
-        startLng: 103.8198,
-        endLat: -34.6037,
-        endLng: -58.3816,
-        arcAlt: 0.5,
-        color: colors[Math.floor(Math.random() * (colors.length - 1))],
-      },
-      {
-        order: 10,
-        startLat: -22.9068,
-        startLng: -43.1729,
-        endLat: 28.6139,
-        endLng: 77.209,
-        arcAlt: 0.7,
-        color: colors[Math.floor(Math.random() * (colors.length - 1))],
-      },
-      {
-        order: 10,
-        startLat: 34.0522,
-        startLng: -118.2437,
-        endLat: 31.2304,
-        endLng: 121.4737,
-        arcAlt: 0.3,
-        color: colors[Math.floor(Math.random() * (colors.length - 1))],
-      },
-      {
-        order: 10,
-        startLat: -6.2088,
-        startLng: 106.8456,
-        endLat: 52.3676,
-        endLng: 4.9041,
-        arcAlt: 0.3,
-        color: colors[Math.floor(Math.random() * (colors.length - 1))],
-      },
-      {
-        order: 11,
-        startLat: 41.9028,
-        startLng: 12.4964,
-        endLat: 34.0522,
-        endLng: -118.2437,
-        arcAlt: 0.2,
-        color: colors[Math.floor(Math.random() * (colors.length - 1))],
-      },
-      {
-        order: 11,
-        startLat: -6.2088,
-        startLng: 106.8456,
-        endLat: 31.2304,
-        endLng: 121.4737,
-        arcAlt: 0.2,
-        color: colors[Math.floor(Math.random() * (colors.length - 1))],
-      },
-      {
-        order: 11,
-        startLat: 22.3193,
-        startLng: 114.1694,
-        endLat: 1.3521,
-        endLng: 103.8198,
-        arcAlt: 0.2,
-        color: colors[Math.floor(Math.random() * (colors.length - 1))],
-      },
-      {
-        order: 12,
-        startLat: 34.0522,
-        startLng: -118.2437,
-        endLat: 37.7749,
-        endLng: -122.4194,
-        arcAlt: 0.1,
-        color: colors[Math.floor(Math.random() * (colors.length - 1))],
-      },
-      {
-        order: 12,
-        startLat: 35.6762,
-        startLng: 139.6503,
-        endLat: 22.3193,
-        endLng: 114.1694,
-        arcAlt: 0.2,
-        color: colors[Math.floor(Math.random() * (colors.length - 1))],
-      },
-      {
-        order: 12,
-        startLat: 22.3193,
-        startLng: 114.1694,
-        endLat: 34.0522,
-        endLng: -118.2437,
-        arcAlt: 0.3,
-        color: colors[Math.floor(Math.random() * (colors.length - 1))],
-      },
-      {
-        order: 13,
-        startLat: 52.52,
-        startLng: 13.405,
-        endLat: 22.3193,
-        endLng: 114.1694,
-        arcAlt: 0.3,
-        color: colors[Math.floor(Math.random() * (colors.length - 1))],
-      },
-      {
-        order: 13,
-        startLat: 11.986597,
-        startLng: 8.571831,
-        endLat: 35.6762,
-        endLng: 139.6503,
-        arcAlt: 0.3,
-        color: colors[Math.floor(Math.random() * (colors.length - 1))],
-      },
-      {
-        order: 13,
-        startLat: -22.9068,
-        startLng: -43.1729,
-        endLat: -34.6037,
-        endLng: -58.3816,
-        arcAlt: 0.1,
-        color: colors[Math.floor(Math.random() * (colors.length - 1))],
-      },
-      {
-        order: 14,
-        startLat: -33.936138,
-        startLng: 18.436529,
-        endLat: 21.395643,
-        endLng: 39.883798,
-        arcAlt: 0.3,
-        color: colors[Math.floor(Math.random() * (colors.length - 1))],
-      },
-    ];
-    return sampleArcs;
-  }
-  
+  const globeConfig = useMemo(
+    () => ({
+      pointSize: 4,
+      globeColor: "#062056",
+      showAtmosphere: true,
+      atmosphereColor: "#062056",
+      atmosphereAltitude: 0.25,
+      emissive: "#062056",
+      emissiveIntensity: 0.2,
+      shininess: 3,
+      polygonColor: "rgba(255,255,255,0.7)",
+      ambientLight: "#38bdf8",
+      directionalLeftLight: "#ffffff",
+      directionalTopLight: "#ffffff",
+      pointLight: "#ffffff",
+      arcTime: 1500,
+      arcLength: 0.8,
+      rings: 3,
+      maxRings: 4,
+      initialPosition: { lat: 22.3193, lng: 220.1694 },
+      autoRotate: true,
+      autoRotateSpeed: 0.5,
+      cameraZ: isMobile ? 600 : 400,
+    }),
+    [isMobile]
+  );
 
-  useEffect(() => {
-    const storedSampleArcs = localStorage.getItem("sampleArcs");
-    if (storedSampleArcs) {
-      setCachedSampleArcs(JSON.parse(storedSampleArcs));
-    } else {
-      const newSampleArcs = generateSampleArcs();
-      localStorage.setItem("sampleArcs", JSON.stringify(newSampleArcs));
-      setCachedSampleArcs(newSampleArcs);
-    }
-  }, []);
+  // Define start and end coordinates for arcs
+  const arcCoordinates = useMemo(
+    () => [
+      { startLat: -19.88, startLng: -43.95, endLat: -22.90, endLng: -43.17 },
+      { startLat: 28.61, startLng: 77.20, endLat: 3.13, endLng: 101.68 },
+      { startLat: -19.88, startLng: -43.95, endLat: -1.30, endLng: 36.85 },
+      { startLat: 1.35, startLng: 103.81, endLat: 35.67, endLng: 139.65 },
+      { startLat: 51.50, startLng: -0.12, endLat: 3.13, endLng: 101.68 },
+      { startLat: -15.78, startLng: -47.90, endLat: 36.16, endLng: -115.11 },
+      { startLat: -33.86, startLng: 151.20, endLat: 22.31, endLng: 114.16 },
+      { startLat: 21.30, startLng: -157.85, endLat: 40.71, endLng: -74.00 },
+      { startLat: -6.20, startLng: 106.84, endLat: 51.50, endLng: -0.12 },
+      { startLat: 11.98, startLng: 8.57, endLat: -15.59, endLng: -56.05 },
+      { startLat: -34.60, startLng: -58.38, endLat: 22.31, endLng: 114.16 },
+      { startLat: 51.50, startLng: -0.12, endLat: 48.85, endLng: -2.35 },
+      { startLat: 14.59, startLng: 120.98, endLat: 51.50, endLng: -0.12 },
+      { startLat: 1.35, startLng: 103.81, endLat: -33.86, endLng: 151.20 },
+      { startLat: 34.05, startLng: -118.24, endLat: 48.85, endLng: -2.35 },
+      { startLat: -15.43, startLng: 28.31, endLat: 1.09, endLng: -63.34 },
+      { startLat: 37.56, startLng: 126.97, endLat: 35.67, endLng: 139.65 },
+      { startLat: 22.31, startLng: 114.16, endLat: 51.50, endLng: -0.12 },
+      { startLat: -19.88, startLng: -43.95, endLat: -15.59, endLng: -56.05 },
+      { startLat: 48.85, startLng: -2.35, endLat: 52.52, endLng: 13.40 },
+      { startLat: 52.52, startLng: 13.40, endLat: 34.05, endLng: -118.24 },
+      { startLat: -8.83, startLng: 13.26, endLat: -33.93, endLng: 18.43 },
+      { startLat: 49.28, startLng: -123.12, endLat: 52.36, endLng: 4.90 },
+      { startLat: 1.35, startLng: 103.81, endLat: 40.71, endLng: -74.00 },
+      { startLat: 51.50, startLng: -0.12, endLat: 34.05, endLng: -118.24 },
+      { startLat: 22.31, startLng: 114.16, endLat: -22.90, endLng: -43.17 },
+      { startLat: 1.35, startLng: 103.81, endLat: -34.60, endLng: -58.38 },
+      { startLat: -22.90, startLng: -43.17, endLat: 28.61, endLng: 77.20 },
+      { startLat: 34.05, startLng: -118.24, endLat: 31.23, endLng: 121.47 },
+      { startLat: -6.20, startLng: 106.84, endLat: 52.36, endLng: 4.90 },
+      { startLat: 41.90, startLng: 12.49, endLat: 34.05, endLng: -118.24 },
+      { startLat: -6.20, startLng: 106.84, endLat: 31.23, endLng: 121.47 },
+      { startLat: 22.31, startLng: 114.16, endLat: 1.35, endLng: 103.81 },
+      { startLat: 34.05, startLng: -118.24, endLat: 37.77, endLng: -122.41 },
+      { startLat: 35.67, startLng: 139.65, endLat: 22.31, endLng: 114.16 },
+      { startLat: 22.31, startLng: 114.16, endLat: 34.05, endLng: -118.24 },
+      { startLat: 52.52, startLng: 13.40, endLat: 22.31, endLng: 114.16 },
+      { startLat: 11.98, startLng: 8.57, endLat: 35.67, endLng: 139.65 },
+      { startLat: -22.90, startLng: -43.17, endLat: -34.60, endLng: -58.38 },
+      { startLat: -33.93, startLng: 18.43, endLat: 21.39, endLng: 39.88 },
+    ],
+    []
+  );
+
+  // Generate arcs dynamically
+  const cachedSampleArcs = useMemo(() => {
+    const stored = localStorage.getItem("sampleArcs");
+    if (stored) return JSON.parse(stored);
+
+    const arcs: Arc[] = arcCoordinates.map((coords, index) => ({
+      order: Math.floor(index / 4) + 1, // group by 4 arcs per order
+      ...coords,
+      arcAlt: parseFloat((Math.random() * 0.6 + 0.1).toFixed(2)), // 0.1-0.7
+      color: colors[Math.floor(Math.random() * colors.length)],
+    }));
+
+    localStorage.setItem("sampleArcs", JSON.stringify(arcs));
+    return arcs;
+  }, [arcCoordinates]);
 
   return (
-    <span className="z-10 h-full w-full">
-    <World data={cachedSampleArcs} globeConfig={globeConfig}/>
-    </span>
+    <div className="z-10 h-full w-full">
+      <World data={cachedSampleArcs} globeConfig={globeConfig} />
+    </div>
   );
 }

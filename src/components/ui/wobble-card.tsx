@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { cn } from "@/utils/cn";
+import Image from "next/image";
 
 export const WobbleCard = ({
   children,
@@ -68,7 +69,9 @@ export const WobbleCard = ({
 const Noise = () => {
   return (
     <div className="absolute inset-0 w-full h-full scale-[1.1]">
-      <img
+      <Image
+        height={400}
+        width={400}
         src="/assets/me.jpg"
         alt="photo"
         className="h-full w-full object-center object-cover"

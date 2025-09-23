@@ -1,5 +1,6 @@
 "use client";
 
+import Image from 'next/image';
 import React from 'react';
 
 export default function Illastration(){
@@ -9,7 +10,7 @@ export default function Illastration(){
   };
 
   return (
-    <img
+    <Image
     className='drop-shadow-2xl px-14 md:px-10 lg:px-0'
       src="/web.svg"
       alt="loading..."

@@ -82,6 +82,7 @@ const AnimatedLine: React.FC<AnimatedLineProps> = ({
           y2={calculatedHeight / 2}
           stroke={color}
           strokeWidth={calculatedHeight}
+          className="will-change-transform transform-gpu"
         />
       </svg>
     </div>

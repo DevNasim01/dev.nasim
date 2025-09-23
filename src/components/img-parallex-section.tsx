@@ -1,54 +1,60 @@
 "use client";
 
-import React, { useRef } from 'react';
-import gsap from 'gsap';
+import React, { useRef } from "react";
+import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from '@gsap/react';
+import { useGSAP } from "@gsap/react";
+
 gsap.registerPlugin(ScrollTrigger);
 
 interface ImageProp {
-    children: React.ReactNode;
-    className?: string;
+  children: React.ReactNode;
+  className?: string;
 }
 
 const ImageParallex: React.FC<ImageProp> = ({ children, className }) => {
-    const sectionRef = useRef<HTMLDivElement | null>(null);
+  const sectionRef = useRef<HTMLDivElement | null>(null);
 
-    useGSAP(() => {
-        const timeoutId = setTimeout(() => {
-            if (sectionRef.current) {
-                const element = sectionRef.current.querySelector(".parallax-content") as HTMLElement;
-                if (element) {
-                    const parentElement = element.parentElement as HTMLElement;
-                    const heightDiff = element.offsetHeight - parentElement.offsetHeight;
+  useGSAP(() => {
+    const timeoutId = setTimeout(() => {
+      if (!sectionRef.current) return;
 
-                    gsap.fromTo(
-                        element,
-                        { y: -heightDiff },
-                        {
-                            y: 0,
-                            ease: "none",
-                            scrollTrigger: {
-                                trigger: sectionRef.current,
-                                start: "top bottom", // Adjust to ensure the animation starts when needed
-                                end: "bottom top", // Adjust as necessary
-                                scrub: true,
-                                // markers: true, // Uncomment for debugging
-                            },
-                        }
-                    );
-                }
-            }
-        }, 3000); // Adjust the delay time as needed
+      const element = sectionRef.current.querySelector(
+        ".parallax-content"
+      ) as HTMLElement | null;
 
-        return () => clearTimeout(timeoutId); // Cleanup on component unmount
-    }, []); // Empty dependency array to run only once after mount
+      if (!element || !element.parentElement) return;
 
-    return (
-        <section className={className} ref={sectionRef}>
-            {children}
-        </section>
-    );
-}
+      const parentElement = element.parentElement as HTMLElement;
+      const heightDiff = element.scrollHeight - parentElement.clientHeight;
+
+      if (heightDiff > 0) {
+        gsap.fromTo(
+          element,
+          { y: -heightDiff, willChange: "transform", force3D: true },
+          {
+            y: 0,
+            ease: "none",
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 1, // smoother scrubbing
+              invalidateOnRefresh: true, // recalculates on resize/rotate
+            },
+          }
+        );
+      }
+    }, 3000);
+
+    return () => clearTimeout(timeoutId);
+  }, []);
+
+  return (
+    <section className={`${className || ""} transform-gpu`}  ref={sectionRef}>
+      {children}
+    </section>
+  );
+};
 
 export default ImageParallex;
