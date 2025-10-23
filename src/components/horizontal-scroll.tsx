@@ -55,7 +55,7 @@ export default function HorizontalScroll() {
     <main id="what-i-do" className="overflow-x-hidden bg-[#212321]">
       <div
         ref={section}
-        className="min-w-[600vw] lg:min-w-[400vw] h-svh bg-[#212321] relative flex justify-around transform-gpu will-change-transform"
+        className="min-w-[600vw] pointer-org lg:min-w-[400vw] h-svh bg-[#212321] relative flex justify-around transform-gpu will-change-transform"
       >
         {/* === First Section === */}
         <section className="min-w-[100vw] h-full flex flex-col justify-center items-center">

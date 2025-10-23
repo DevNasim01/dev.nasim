@@ -1,17 +1,16 @@
 "use client";
 
-import { useTransform, useScroll, motion } from "framer-motion";
-import { useEffect, useRef, useCallback, useMemo } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
 import { Link as ScrollLink } from "react-scroll";
 import Link from "next/link";
-import SocialLink from "./social-link";
 import dynamic from "next/dynamic";
+import SocialLink from "./social-link";
 
 const FadeIn = dynamic(() => import("./fade-in"), { ssr: false });
 
 export default function Footer() {
-  const ref = useRef<HTMLDivElement | null>(null);
-  const ticking = useRef(false);
+  const ref = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -21,59 +20,40 @@ export default function Footer() {
   const width = useTransform(scrollYProgress, [0.8, 1], ["94.5%", "101%"]);
   const borderRadius = useTransform(scrollYProgress, [0.7, 1], ["2rem", "0rem"]);
 
-  const scrollLinkProps = useMemo(() => ({
-    spy: true,
-    smooth: true,
-    className: "pointer-inner-none-2 lg:hover:drop-shadow-lg cursor-none hover:opacity-100 lg:hover:scale-110 transition-all duration-300 opacity-80",
-    activeClass: "active-link"
-  }), []);
+  const linksLeft = [
+    { to: "top", label: "Back to top", duration: 5000 },
+    { to: "about", label: "About", duration: 4500 },
+    { to: "what-i-do", label: "What i do", duration: 3200 },
+  ];
 
-  const handleScroll = useCallback(() => {
-    if (!ticking.current && ref.current) {
-      ticking.current = true;
-      requestAnimationFrame(() => {
-        ref.current!.style.willChange = 'transform';
-        ref.current!.style.transform = 'translateZ(0)';
-        ticking.current = false;
-      });
-    }
-  }, []);
+  const linksRight = [
+    { to: "project", label: "Project", duration: 1000, offset: 20 },
+    { to: "contact", label: "Contact", duration: 700 },
+    { to: "detication", label: "Detication", duration: 1500 },
+  ];
 
-  useEffect(() => {
-    const currentRef = ref.current;
+  const policyLinks = [
+    {
+      href: "https://www.termsfeed.com/live/77520890-966b-435b-a2a4-fc31ec31788b",
+      label: "Privacy Policy",
+    },
+    {
+      href: "https://www.termsfeed.com/live/d78acd19-159c-49bc-96c2-cd2359ebf098",
+      label: "Terms and Conditions",
+    },
+  ];
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-
-    // Cleanup will-change after 1 second
-    const cleanupTimer = setTimeout(() => {
-      if (currentRef) {
-        currentRef.style.willChange = 'auto';
-        currentRef.style.transform = 'none';
-      }
-    }, 1000);
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      clearTimeout(cleanupTimer);
-      if (currentRef) {
-        currentRef.style.willChange = 'auto';
-        currentRef.style.transform = 'none';
-      }
-    };
-  }, [handleScroll]);
+  const scrollLinkClass =
+    "pointer-inner-none-2 lg:hover:drop-shadow-lg cursor-none hover:opacity-100 lg:hover:scale-110 transition-all duration-300 opacity-80";
 
   return (
     <footer className="flex justify-center items-center overflow-hidden">
       <motion.div
         ref={ref}
-        className="footer-content h-svh items-center flex justify-center overflow-hidden relative transform-gpu"
-        style={{
-          width,
-          borderRadius,
-        }}
-        initial={false}
-        transition={{ type: "tween", duration: 0.3 }}
+        className="footer-content h-svh items-center flex justify-center overflow-hidden relative"
+        style={{ width, borderRadius }}
       >
+        {/* Left Section */}
         <div className="lg:w-[60%] w-[80%] h-full flex justify-end items-center flex-col">
           <div className="w-full h-[30%] lg:pt-[3.2vw] px-[2.2vw] font-2 flex flex-col justify-end gap-3 pb-4 lg:gap-0">
             <p className="lg:text-[1.7vw] md:text-[2.6vw] text-[4vw] font-semibold lg:ml-[8vw] lg:leading-relaxed leading-none lg:text-nowrap">
@@ -84,6 +64,7 @@ export default function Footer() {
               us today and let&apos;s kickstart your next project into high gear.
             </p>
           </div>
+
           <div className="bg-[#212321] h-full w-full rounded-tl-3xl flex justify-end lg:items-end items-center pointer-org">
             <div className="px-[1.7vw] py-[7vw] lg:pb-[5.8vw] text-white mb-[7vw] border-r h-fit flex flex-col items-end">
               <FadeIn>
@@ -98,35 +79,48 @@ export default function Footer() {
           </div>
         </div>
 
+        {/* Right Section */}
         <div className="w-full bg-[#212321] h-full rounded-tl-3xl pointer-org flex gap-[2.5vw] pl-[5vw] items-start pb-[12vw] lg:text-[1.4vw] md:text-[3.2vw] text-[4vw] flex-col">
-          <div className="h-[30%]"></div>
+          <div className="h-[30%]" />
           <div className="h-full flex flex-col justify-center lg:flex-row lg:items-end">
-            <div className="lg:p-[2vw] p-[4vw] lg:gap-[1.2vw] gap-[2vw] font-2 text-white flex flex-col">
-              <ScrollLink to="top" duration={500} {...scrollLinkProps}><FadeIn>Back to top</FadeIn></ScrollLink>
-              <ScrollLink to="about" duration={450} {...scrollLinkProps}><FadeIn>About</FadeIn></ScrollLink>
-              <ScrollLink to="what-i-do" duration={320} {...scrollLinkProps}><FadeIn>What i do</FadeIn></ScrollLink>
-            </div>
-            <div className="lg:p-[2vw] p-[4vw] lg:gap-[1.2vw] gap-[2vw] font-2 text-white flex flex-col">
-              <ScrollLink to="project" offset={20} duration={100} {...scrollLinkProps}><FadeIn>Project</FadeIn></ScrollLink>
-              <ScrollLink to="contact" duration={70} {...scrollLinkProps}><FadeIn>Contact</FadeIn></ScrollLink>
-              <ScrollLink to="detication" duration={150} {...scrollLinkProps}><FadeIn>Detication</FadeIn></ScrollLink>
-            </div>
-            <div className="lg:p-[2vw] p-[4vw] lg:gap-[1.2vw] gap-[1.5vw] font-2 text-white flex flex-col">
-              <Link target="_blank" href="https://www.termsfeed.com/live/77520890-966b-435b-a2a4-fc31ec31788b" className="pointer-inner-none-2 lg:hover:drop-shadow-lg cursor-none hover:opacity-100 lg:hover:scale-110 transition-all duration-300 opacity-80">
-                <FadeIn>Privacy Policy</FadeIn>
-              </Link>
-              <Link target="_blank" href="https://www.termsfeed.com/live/d78acd19-159c-49bc-96c2-cd2359ebf098" className="pointer-inner-none-2 lg:hover:drop-shadow-lg cursor-none hover:opacity-100 lg:hover:scale-110 transition-all duration-300 opacity-80">
-                <FadeIn>Terms and Conditions</FadeIn>
-              </Link>
-            </div>
+            {[linksLeft, linksRight, policyLinks].map((section, idx) => (
+              <div key={idx} className="lg:p-[2vw] p-[4vw] lg:gap-[1.2vw] gap-[2vw] font-2 text-white flex flex-col">
+                {section.map((link: any, i: number) =>
+                  link.to ? (
+                    <ScrollLink
+                      key={i}
+                      to={link.to}
+                      spy
+                      smooth
+                      duration={link.duration}
+                      offset={link.offset || 0}
+                      className={scrollLinkClass}
+                    >
+                      <FadeIn>{link.label}</FadeIn>
+                    </ScrollLink>
+                  ) : (
+                    <Link
+                      key={i}
+                      target="_blank"
+                      href={link.href}
+                      className={scrollLinkClass}
+                    >
+                      <FadeIn>{link.label}</FadeIn>
+                    </Link>
+                  )
+                )}
+              </div>
+            ))}
           </div>
         </div>
 
+        {/* Bottom Section */}
         <div className="w-[90%] lg:w-[80%] border-t absolute bottom-[7vw] flex pl-1 lg:pl-[5vw] lg:pr-[8vw] text-white lg:pt-[0.5vw] pt-[2vw] items-center justify-between z-0 pointer-org">
           <SocialLink />
           <div className="opacity-80 hover:opacity-100 transition-opacity duration-300 flex gap-2 items-center font-2 lg:text-[1.2vw] text-[2.8vw]">
             <span className="border-r px-2 flex gap-2 items-center">
-              <i className="fa-regular fa-copyright"></i>devNasim {new Date().getFullYear()}
+              <i className="fa-regular fa-copyright"></i>
+              devNasim {new Date().getFullYear()}
             </span>
             All rights reserved.
           </div>
