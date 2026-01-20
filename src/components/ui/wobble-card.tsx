@@ -43,7 +43,7 @@ export const WobbleCard = ({
       )}
     >
       <div
-        className="relative  h-full bg-slate-300  sm:mx-0 sm:rounded-xl overflow-hidden"
+        className="relative border-4 border-[#525252]  h-full bg-slate-300  sm:mx-0 sm:rounded-xl overflow-hidden"
         style={{
           boxShadow:
             "0 10px 32px rgba(34, 42, 53, 0.12), 0 1px 1px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(34, 42, 53, 0.05), 0 4px 6px rgba(34, 42, 53, 0.08), 0 24px 108px rgba(47, 48, 55, 0.10)",
@@ -72,7 +72,7 @@ const Noise = () => {
       <Image
         height={400}
         width={400}
-        src="/assets/me.jpg"
+        src="/assets/me.jpeg"
         alt="photo"
         className="h-full w-full object-center object-cover"
       />

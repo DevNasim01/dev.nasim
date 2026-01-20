@@ -16,18 +16,18 @@ export const projects = [
     github: "https://github.com/DevNasim01/Jobsy.git",
   },
   {
+  title: "BuzzIQ",
+  description:
+    "BuzzIQ: A full-stack quiz application built with React, Express.js, and MongoDB. It enables timed, subject-wise assessments with secure authentication, instant visual feedback, performance analytics, and digital certificate generation.",
+  link: "https://buzz-iq.vercel.app/",
+  github: "https://github.com/solanki03/BuzzIQ.git",
+},
+  {
     title: "Colors",
     description:
       "A color palette generator application allows you to create different and wonderful colors for your projects. Easily obtain hex codes for every color generated. Perfect for designers and developers looking to enhance their applications with beautiful and cohesive color schemes.",
     link: "https://colors-ten-beta.vercel.app/",
     github: "https://github.com/DevNasim01/Colors.git",
-  },
-  {
-    title: "NextIn",
-    description:
-      "NextIn: A sleek and innovative website that goes beyond traditional web design. Harness the power of animation to bring your site to life and captivate your audience with engaging and dynamic visual experiences.",
-    link: "https://devnasim01.github.io/NEXTin/",
-    github: "https://github.com/DevNasim01/NEXTin.git",
   },
 ];
 
