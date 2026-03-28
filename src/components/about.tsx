@@ -71,7 +71,7 @@ export default function About() {
               <Image
                height={400}
                width={400}
-                src="/assets/me-2.jpg"
+                src="/assets/me.jpeg"
                 alt="img"
                 className="h-[150%] w-full pointer-inner-none absolute top-0 left-0 parallax-content object-center object-cover opacity-90"
               />

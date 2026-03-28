@@ -51,6 +51,36 @@ export default function HorizontalScroll() {
     return () => clearTimeout(timer);
   }, [xPercent]);
 
+const techCards = [
+  {
+    title: "React.js",
+    description:
+      "React.js is a JavaScript library for building user interfaces, especially single-page applications. Developed by Facebook. it allows developers to create reusable components, making web applications more dynamic and performant.",
+    link: "https://react.dev/",
+  },
+  {
+    title: "Next.js",
+    description:
+      "Next.js is a React framework for building server-rendered and static web applications. It offers features like server-side rendering, and API routes, enhancing performance and SEO.",
+    link: "https://nextjs.org/",
+  },
+];
+
+const animationCards = [
+  {
+    title: "gsap",
+    description:
+      "GSAP (GreenSock Animation Platform) is a JavaScript library for high-performance animations, supporting various effects like tweens and timelines.",
+    link: "https://gsap.com/",
+  },
+  {
+    title: "Framer Motion",
+    description:
+      "Framer Motion is a React library for creating animations and interactions. It offers a simple API for smooth animations.",
+    link: "https://www.framer.com/motion/",
+  },
+];
+
   return (
     <main id="what-i-do" className="overflow-x-hidden bg-[#212321]">
       <div
@@ -89,20 +119,17 @@ export default function HorizontalScroll() {
         >
           <div className="bg-[#535852] lg:h-[75%] h-[64%] w-full lg:w-[40%] rounded-xl  md:rounded-3xl drop-shadow-xl lg:p-10 pt-[10vw] md:pt-[7vw] md:pr-[7vw] pr-[10vw] flex flex-col items-end relative con-1 pointer-inner-none overflow-hidden group">
             <h4 className="lg:text-[6vw] md:text-[12vw] text-[14vw] font-1 leading-none text-[#212321]">
-              React.js
+              {techCards[0].title}
             </h4>
             <p className="lg:w-[80%] w-[90%] font-2 text-right pt-1 text-[4vw] md:text-[3.6vw] lg:text-[1.5vw] text-[#DDDDDD] font-medium leading-snug">
-              React.js is a JavaScript library for building user interfaces,
-              especially single-page applications. Developed by Facebook. it
-              allows developers to create reusable components, making web
-              applications more dynamic and performant.
+              {techCards[0].description}
             </p>
             <Button
               text="Learn more"
               className="mt-4 md:mt-6 lg:mt-3 border-[#DDDDDD] p-2 md:py-4 md:px-8  text-[#DDDDDD] group-hover:text-[#212321] group-hover:border-[#9B9E9B] text-[3.7vw] md:text-[3.5vw]"
               innerDiv="bg-[#DDDDDD]"
               parent
-              href="https://react.dev/"
+              href={techCards[0].link}
             />
             <div className="absolute bottom-[1%] -left-[2%] lg:left-[2%] lg:w-[40%] w-[65%] md:w-1/2 px-2 -z-10">
               <svg
@@ -125,19 +152,17 @@ export default function HorizontalScroll() {
           </div>
           <div className="bg-[#535852] lg:h-[75%] h-[64%] w-full lg:w-[40%] rounded-xl lg:rounded-3xl drop-shadow-xl lg:p-10 pb-[10vw] md:pb-[7vw] md:pr-[7vw] pr-[10vw] flex flex-col items-end justify-end relative con-2 pointer-inner-none overflow-hidden group">
             <h4 className="lg:text-[6vw] md:text-[12vw] text-[14vw] font-1 leading-none text-[#212321]">
-              Next.js
+              {techCards[1].title}
             </h4>
             <p className="w-[80%] font-2 text-right pt-1 text-[4vw] md:text-[3.6vw] lg:text-[1.5vw] font-medium leading-snug text-[#DDDDDD]">
-              Next.js is a React framework for building server-rendered and
-              static web applications. It offers features like server-side
-              rendering, and API routes, enhancing performance and SEO.
+              {techCards[1].description}
             </p>
             <Button
               text="Learn more"
               className="mt-4 md:mt-6 lg:mt-3 border-[#DDDDDD] p-2 md:py-4 md:px-8 text-[#DDDDDD] group-hover:text-[#212321] group-hover:border-[#9B9E9B] text-[3.7vw] md:text-[3.5vw]"
               innerDiv="bg-[#DDDDDD]"
               parent
-              href="https://nextjs.org/"
+              href={techCards[1].link}
             />
             <div className="absolute -top-[8%] md:-top-[4%] lg:top-[3%] left-2 lg:-left-[3%] h-[62%] lg:h-[50%] w-[62%] md:w-1/2 lg:w-[50%]">
               <svg
@@ -175,20 +200,17 @@ export default function HorizontalScroll() {
         >
           <div className="bg-[#535852] lg:h-[75%] h-[64%] w-full lg:w-[40%] rounded-xl lg:rounded-3xl drop-shadow-xl lg:p-10 pt-[10vw] md:pt-[7vw] md:pr-[7vw] pr-[10vw] flex flex-col items-end relative con-1 pointer-inner-none overflow-hidden group">
             <h4 className="lg:text-[6vw] md:text-[12vw] text-[14vw] font-1 leading-none text-[#212321]">
-              gsap
+              {animationCards[0].title}
             </h4>
             <p className="w-[80%] font-2 text-right pt-1 text-[4vw] md:text-[3.6vw] lg:text-[1.5vw] leading-snug font-medium text-[#DDDDDD]">
-              GSAP (GreenSock Animation Platform) is a JavaScript library for
-              high-performance animations, supporting various effects like
-              tweens and timelines. It&apos;s known for smooth, reliable
-              animations and broad browser compatibility.
+              {animationCards[0].description}
             </p>
             <Button
               text="Learn more"
               className="mt-4 md:mt-6 lg:mt-3 border-[#DDDDDD] p-2 md:py-4 md:px-8 text-[#DDDDDD] group-hover:text-[#212321] group-hover:border-[#9B9E9B] text-[3.7vw] md:text-[3.5vw]"
               innerDiv="bg-[#DDDDDD]"
               parent
-              href="https://gsap.com/"
+              href={animationCards[0].link}
             />
             <div className="absolute bottom-[-8%] md:bottom-[-4%] lg:bottom-[1vw] -left-[0.5vw] lg:h-[45%] h-[56%] md:w-[45%] w-[56%]">
               <Image
@@ -202,20 +224,17 @@ export default function HorizontalScroll() {
           </div>
           <div className="bg-[#535852] lg:h-[75%] h-[64%] w-full lg:w-[40%] rounded-xl lg:rounded-3xl drop-shadow-xl lg:p-10 pb-[10vw] md:pb-[7vw] md:pr-[7vw] pr-[10vw] flex flex-col items-end justify-end relative con-2 pointer-inner-none overflow-hidden group">
             <h4 className="lg:text-[5.8vw] text-[12vw] font-1 leading-none text-[#212321]">
-              Framer Motion
+              {animationCards[1].title}
             </h4>
             <p className="w-[80%] font-2 text-right pt-1 text-[4vw] md:text-[3.6vw] lg:text-[1.5vw] font-medium leading-snug text-[#DDDDDD]">
-              Framer Motion is a React library for creating animations and
-              interactions. It offers a simple API for creating smooth,
-              high-performance animations with ease, making it ideal for modern
-              web applications.
+              {animationCards[1].description}
             </p>
             <Button
               text="Learn more"
               className="mt-4 md:mt-6 lg:mt-3 border-[#DDDDDD] p-2 md:py-4 md:px-8 text-[#DDDDDD] group-hover:text-[#212321] group-hover:border-[#9B9E9B] text-[3.7vw] md:text-[3.5vw]"
               innerDiv="bg-[#DDDDDD]"
               parent
-              href="https://www.framer.com/motion/"
+              href={animationCards[1].link}
             />
             <div className="absolute top-[-12%] lg:-top-[1.8vw] md:-left-[4.5vw] -left-[1.8vw] lg:-left-[1.8vw] lg:h-[52%] md:w-[52%] h-[64%] w-[64%]">
               <Image
