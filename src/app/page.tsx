@@ -1,60 +1,30 @@
-"use client";
-import AnimatedLine from "@/components/AnimatedLine";
-import Footer from "@/components/footer";
-import About from "@/components/about";
-import My_Skills from "@/components/my-skills";
-import AnimationLibrary from "@/components/animation-library";
-import HorizontalScroll from "@/components/horizontal-scroll";
-import Detication from "@/components/detication";
-import Projects from "@/components/projects";
-import dynamic from "next/dynamic";
-import useIsMobile from "@/hooks/useIsMobile";
-import { useEffect, useState } from "react";
+import Navbar from "@/components/ui/Navbar";
+import LandingHero from "@/components/sections/LandingHero";
+import AboutSection from "@/components/sections/AboutSection";
+import SkillsSection from "@/components/sections/SkillsSection";
+import WhatIDoSection from "@/components/sections/WhatIDoSection";
+import ProjectsSection from "@/components/sections/ProjectsSection";
+import ContactSection from "@/components/sections/ContactSection";
+import Footer from "@/components/sections/Footer";
+import ContactFooterShell from "@/components/sections/ContactFooterShell";
 
-const Toast = dynamic(() => import("@/components/tost"), { ssr: false });
-const Courser = dynamic(() => import("@/components/courser"), { ssr: false });
-const LandingPage = dynamic(() => import("@/components/landingPage"), { ssr: false });
-const MobileLandingPage = dynamic(
-  () => import("@/components/mobile-landing-page"),
-  { ssr: false }
-);
-
-export default function Home() {
-  const [isReady, setIsReady] = useState(false);
-  const isMobile = useIsMobile();
-
-  useEffect(() => {
-    setIsReady(true);
-  }, []);
-
-  if (!isReady) {
-    return (
-      <div className="h-dvh w-full bg-[#1c3451] flex items-center justify-center">
-        <div className="loader bg-transparent w-[40vw]"></div>
-      </div>
-    );
-  }
-
+export default function HomePage() {
   return (
-    <> 
-    {isMobile && <Toast />}
-      {!isMobile && <Courser />}
-      {isMobile ? <MobileLandingPage /> : <LandingPage />}
-      {isMobile ? <AnimatedLine /> : null}
+    <div className="min-h-screen w-full bg-[#F2F4F7] text-[#212321]">
+      <Navbar />
 
-      <About />
-      <AnimatedLine />
+      <main className="w-full overflow-x-clip">
+        <LandingHero />
+        <AboutSection />
+        <SkillsSection />
+        <WhatIDoSection />
+        <ProjectsSection />
 
-      <My_Skills />
-      <AnimatedLine />
-
-      <AnimationLibrary />
-
-      <HorizontalScroll />
-      <Detication />
-
-      <Projects />
-      <Footer />
-    </>
+        <ContactFooterShell>
+          <ContactSection />
+          <Footer />
+        </ContactFooterShell>
+      </main>
+    </div>
   );
 }
