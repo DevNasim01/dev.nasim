@@ -21,6 +21,7 @@ html {
   background-color: #F2F4F7;
   color: #212321;
   scroll-behavior: auto;
+  scrollbar-width: none;
 }
 
 body {
