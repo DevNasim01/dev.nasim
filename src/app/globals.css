@@ -1,80 +1,40 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  /* Define custom properties with fallback to vh */
-  --svh-unit: 1vh;
-  --dvh-unit: 1vh;
-  --lvh-unit: 1vh;
-
-  /* Check if the browser supports these units */
-  @supports (height: 100dvh) {
-    --dvh-unit: 1dvh;
-  }
-  @supports (height: 100svh) {
-    --svh-unit: 1svh;
-  }
-  @supports (height: 100lvh) {
-    --lvh-unit: 1lvh;
-  }
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --brand-navy: #273B52;
+  --brand-charcoal: #212321;
+  --brand-grey: #535852;
+  --brand-light: #F2F4F7;
+  --brand-offwhite: #F7FCFE;
+  --brand-silver: #D8D8D8;
+  --brand-accent: #D5502D;
 }
 
-/* Apply the custom properties as fallbacks */
-.h-dvh {
-  height: calc(var(--dvh-unit) * 100);
-}
-.h-svh {
-  height: calc(var(--svh-unit) * 100);
-}
-.h-lvh {
-  height: calc(var(--lvh-unit) * 100);
+html {
+  background-color: #F2F4F7;
+  color: #212321;
+  scroll-behavior: auto;
 }
 
-/* Fallback for arbitrary values like h-[50svh] */
-.h-\[50svh\] {
-  height: calc(var(--svh-unit) * 50);
-}
-.h-\[50dvh\] {
-  height: calc(var(--dvh-unit) * 50);
-}
-.h-\[50lvh\] {
-  height: calc(var(--lvh-unit) * 50);
-}
-
-/* Add more fallback utility classes as needed for other percentages */
-
-@font-face {
-  font-family: 'Bebas Neue Pro';
-  src: url('/fonts/FONTSPRINGDEMO-BebasNeueProBold.woff2') format('woff2'),
-      url('/fonts/FONTSPRINGDEMO-BebasNeueProBold.woff') format('woff');
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Overused Grotesk';
-  src: url('/fonts/OverusedGrotesk-Light.woff2') format('woff2'),
-      url('/fonts/OverusedGrotesk-Light.woff') format('woff');
-  font-style: normal;
-  font-display: swap;
-}
-
-html, body {
+body {
   overflow-x: hidden;
-  width: 100vw !important;
-  cursor: none;
-}
-.font-1{
-  font-family: "Bebas Neue Pro", sans-serif;
-  font-style: normal;
-}
-.font-2{
-  font-family: "Overused Grotesk";
-  font-style: normal;
+  width: 100%;
+  background-color: #F2F4F7;
+  color: #212321;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-html.lenis, html.lenis body {
+/* Lenis smooth scroll base */
+html.lenis,
+html.lenis body {
   height: auto;
 }
 
@@ -94,107 +54,54 @@ html.lenis, html.lenis body {
   pointer-events: none;
 }
 
-
-::-webkit-scrollbar{
-  width: 0px;
-}
-.con-1:hover svg, .con-1:hover .img{
-  transform: scale(1.1);
-  filter: drop-shadow(0 25px 100px rgba(0, 0, 0, 0.25));
+/* Subtle organic surface grain for dark architectural blocks */
+.bg-grain {
+  position: relative;
 }
 
-.con-2:hover svg, .con-2:hover img {
-  transform: scale(1.1);
-  filter: drop-shadow(0 25px 100px rgba(0, 0, 0, 0.25));
+.bg-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  border-radius: inherit;
+  z-index: 1;
 }
 
-.button:hover i{
-  transform: rotate(0);
-}
-.wp i{
-  transition: all 300ms ease-in-out;
-}
-.wp:hover i{
-  transform: scale(1.4);
-}
-/* HTML: <div class="loader"></div> */
-.loader {
-  aspect-ratio: 1;
-  --c:no-repeat linear-gradient(#fff 0 0);
-  background: var(--c), var(--c), var(--c);
-  animation: 
-    l15-1 1s infinite,
-    l15-2 1s infinite;
-}
-@keyframes l15-1 {
- 0%,100% {background-size:20% 100%}
- 33%,66% {background-size:20% 40%}
-}
-@keyframes l15-2 {
- 0%,33%   {background-position: 0    0,50% 100%,100% 100%}
- 66%,100% {background-position: 100% 0,0   100%,50%  100%}
+/* Accessible focus outline */
+:focus-visible {
+  outline: 2px solid #D5502D;
+  outline-offset: 3px;
 }
 
-.b1{
-  border-radius: 0px 35px 35px 0px;
--moz-border-radius: 0px 35px 35px 0px;
--webkit-border-radius: 0px 35px 35px 0px;
-border: 0px solid #000000;
-}
-/* .img{
-  box-shadow: 0 5px 15px 0px rgba(0,0,0,0.6);
-	transform: translateX(0px);
-	animation: float 6s ease-in-out infinite;
-}
-@keyframes float {
-	0% {
-		box-shadow: 0 5px 15px 0px rgba(0,0,0,0.6);
-		transform: translateX(0px);
-	}
-	50% {
-		box-shadow: 0 20px 15px 0px rgba(0,0,0,0.2);
-		transform: translateX(12px);
-	}
-	100% {
-		box-shadow: 0 5px 15px 0px rgba(0,0,0,0.6);
-		transform: translateX(0px);
-	}
-} */
-
-/* Add to your global CSS for mobile performance */
-.footer-content {
-  backface-visibility: hidden;
-  perspective: 1000px;
-  transform: translateZ(0);
+/* Minimal scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
 }
 
-/* Optimize transitions */
-.pointer-inner-none-2 {
-  transform: translateZ(0);
-  backface-visibility: hidden;
+::-webkit-scrollbar-track {
+  background: #F2F4F7;
 }
 
-/* Reduce animation strain on mobile */
-@media (max-width: 768px) {
-  .footer-content {
-    transition-duration: 0.1s !important;
-  }
-  
-  .pointer-inner-none-2 {
-    transition-duration: 0.2s !important;
-  }
+::-webkit-scrollbar-thumb {
+  background: rgba(39, 59, 82, 0.3);
+  border-radius: 9999px;
 }
 
-/* Force GPU acceleration */
-.transform-gpu {
-  transform: translateZ(0);
-  backface-visibility: hidden;
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(39, 59, 82, 0.5);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .footer-content,
-  .pointer-inner-none-2 {
-    transition: none !important;
-    animation: none !important;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

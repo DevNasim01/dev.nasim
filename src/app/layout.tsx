@@ -1,14 +1,46 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import Lenis from "@/components/Lenis";
-import Loader from "@/components/loader";
-
-const inter = Inter({ subsets: ["latin"] });
+import LenisProvider from "@/components/providers/LenisProvider";
+import ScrollProgress from "@/components/ui/ScrollProgress";
+import Preloader from "@/components/ui/Preloader";
+import DesktopNotice from "@/components/ui/DesktopNotice";
 
 export const metadata: Metadata = {
-  title: "dev.nasim",
-  description: "my protfolio websites",
+  title: "devNasim — Sk Nasim Ali | Web Developer & Software Engineer",
+  description:
+    "Portfolio of Sk Nasim Ali (devNasim) — Full-stack MERN and Next.js web developer focused on fast interfaces, clean architecture, and smooth motion.",
+  keywords: [
+    "Sk Nasim Ali",
+    "devNasim",
+    "Web Developer",
+    "Software Engineer",
+    "Next.js",
+    "React",
+    "GSAP",
+    "TypeScript",
+    "Portfolio",
+  ],
+  authors: [{ name: "Sk Nasim Ali" }],
+  openGraph: {
+    title: "devNasim — Sk Nasim Ali | Web Developer & Software Engineer",
+    description:
+      "Turning ideas into interactive realities. Explore featured projects, technical stack, and software engineering work by Sk Nasim Ali.",
+    type: "website",
+    locale: "en_US",
+    siteName: "devNasim",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "devNasim — Sk Nasim Ali | Web Developer & Software Engineer",
+    description:
+      "Turning ideas into interactive realities. Explore projects, engineering stack, and motion craft.",
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#273B52",
 };
 
 export default function RootLayout({
@@ -18,18 +50,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <head>
-        <link
-          rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-          integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
-          crossOrigin="anonymous"
-          referrerPolicy="no-referrer"
-        />
-      </head>
-      <body className={inter.className}>
-        <Loader /> <Lenis>{children}</Lenis>
-        </body>
+      <body className="font-sans bg-[#F2F4F7] text-[#212321] selection:bg-[#273B52] selection:text-[#F7FCFE]">
+        <Preloader />
+        <ScrollProgress />
+        <LenisProvider>{children}</LenisProvider>
+        <DesktopNotice />
+      </body>
     </html>
   );
 }
